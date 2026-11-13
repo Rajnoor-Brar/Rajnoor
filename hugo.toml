@@ -9,6 +9,10 @@ enableRobotsTXT = true
 # (fetch-depth: 0 in the workflows) or every page gets the newest commit's date.
 enableGitInfo = true
 
+[permalinks]
+  [permalinks.page]
+    projects = "/work/:contentbasename/"
+
 [frontmatter]
   lastmod = ["lastmod", ":git", "date"]
 

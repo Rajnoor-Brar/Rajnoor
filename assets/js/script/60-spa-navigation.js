@@ -20,8 +20,8 @@
   // up | down | left | right | fade — consumed by CSS via #page-content[data-nav-dir].
   // See assets/css/style/40-motion.css.
   function resolveMode(fromPath, toPath, fromNav, toNav, trigger, popDir) {
-    const fromGallery = fromPath === '/projects/' || fromPath === '/projects';
-    const toGallery   = toPath   === '/projects/' || toPath   === '/projects';
+    const fromGallery = fromPath === '/work/' || fromPath === '/work';
+    const toGallery   = toPath   === '/work/' || toPath   === '/work';
     const fromArt = seg(fromPath)[0] === 'projects' && seg(fromPath).length >= 2;
     const toArt   = seg(toPath)[0]   === 'projects' && seg(toPath).length   >= 2;
 

@@ -15,8 +15,8 @@
        projPrev                 Page|false   (adjacent in gallery sort order)
        projNext                 Page|false
 */}}
-{{- $isBundleLanding := and .IsSection (ne .RelPermalink "/projects/") -}}
-{{- $isChapter := and .Parent.IsSection (ne .Parent.RelPermalink "/projects/") -}}
+{{- $isBundleLanding := and .IsSection (ne .Path "/projects") -}}
+{{- $isChapter := and .Parent.IsSection (ne .Parent.Path "/projects") -}}
 {{- $isPartOfMultipageProject := or $isBundleLanding $isChapter -}}
 {{- $bundleRoot := false -}}
 {{- $chapters   := slice -}}

@@ -4,7 +4,8 @@ title: "Ellipsoidal Channel"
 active_nav: "projects"
 pageScript: "/js/projectScript.js"
 pageStyle: "/css/projectstyle.css"
-url: "/projects/ellipsoidal-channel"
+url: "/work/ellipsoidal-channel/"
+aliases: [/projects/ellipsoidal-channel/]
 
 description: "Plot an ellipsoidal channel in MATLAB"
 math: true

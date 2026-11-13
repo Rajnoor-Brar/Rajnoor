@@ -113,7 +113,7 @@
       {{ $ld := dict "@context" "https://schema.org" "@graph" (slice $person $website) }}
     <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
     {{ end }}
-    {{ if and $isProject (ne .RelPermalink "/projects/") }}
+    {{ if and $isProject (ne .Path "/projects") }}
       {{ $article := dict
            "@context" "https://schema.org"
            "@type" "TechArticle"
@@ -186,7 +186,7 @@
             <div id="command-console-tray" class="hide">
                 <nav id="navigation-panel" class="command-panel hide" aria-label="Site">
                     <div class="nav-item panel-item hover-grow"><a class="nav-link" id="home-nav" data-nav-key="home" href="/"><span class="nav-link__text">Home</span></a></div>
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="project-nav" data-nav-key="projects" href="/projects"><span class="nav-link__text">Projects</span></a></div>
+                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="project-nav" data-nav-key="projects" href="/work/"><span class="nav-link__text">Projects</span></a></div>
                     <div class="nav-item panel-item hover-grow"><a class="nav-link" id="cred-nav" data-nav-key="credentials" href="/credentials"><span class="nav-link__text">Credentials</span></a></div>
                     <div class="nav-item panel-item hover-grow"><a class="nav-link" id="about-nav" data-nav-key="about" href="/about"><span class="nav-link__text">About</span></a></div>
                     {{ if site.Params.features.notebook }}
