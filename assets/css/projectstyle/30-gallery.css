@@ -1,6 +1,91 @@
-/* ── Gallery page — filter toggle, filter panel, project groups, filter chips ─── */
+/* ── Work list (/work/) ─────────────────────────────────────────────────────
+   Default view: flat rows. Markup: layouts/projects/list.html.
 
+   The grouped card view and the tag filters are switched off but kept
+   (hugo.toml › params.features.projectGroups / projectFilters;
+   .plans/Issues.md I-02). Their rules sit below inside build-time checks, so
+   they are only in the built stylesheet while their flag is on. */
 
+.work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.work-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+}
+.work-row + .work-row { border-top: 1px solid var(--my-border-color); }
+.work-row:first-child { padding-top: 0; }
+
+.work-row__media {
+    flex: 0 0 7rem;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 2px;
+}
+.work-row__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+/* Thumbnails drawn on white get the same light mat as article plots. */
+html[data-bs-theme="dark"] .work-row__media { background: var(--my-mat); }
+
+.work-row__text { min-width: 0; }
+
+.work-row__title {
+    font-family: var(--my-font-title);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+.work-row__title a {
+    color: var(--my-black);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+/* The whole row is the link's hit area; the link's name stays the title. */
+.work-row__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.work-row:hover .work-row__title a,
+.work-row__title a:focus-visible { text-decoration: underline; }
+
+.work-row__desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--my-gray-2);
+    margin: 0.2rem 0 0;
+}
+
+.work-row__tags {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--my-gray-1);
+    margin: 0.35rem 0 0;
+}
+
+@media (max-width: 575.98px) {
+    .work-row { gap: 0.9rem; }
+    .work-row__media { flex-basis: 5rem; }
+}
+
+/* A row or card the filters have hidden (also used by the flat list). */
+.project-card-wrap.hidden { display: none; }
+
+{{ if site.Params.features.projectFilters }}
 /* ── Filter toggle button ───────────────────────────────────────────────── */
 .filter-toggle {
     display: flex;
@@ -63,6 +148,51 @@
     grid-template-rows: 1fr;
 }
 
+/* ── Filter chips ───────────────────────────────────────────────────────── */
+.filter-chip {
+    font-family: var(--my-font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--my-border-color);
+    background: var(--my-silver-1);
+    color: var(--my-gray-2);
+    cursor: pointer;
+    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, transform var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+
+.filter-chip:hover {
+    transform: scale(1.05);
+    border-color: var(--my-gray-2);
+}
+
+.filter-chip.active {
+    background: var(--my-black);
+    color: var(--my-white);
+    border-color: var(--my-black);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid var(--my-theme-accent);
+    outline-offset: 2px;
+}
+
+.filter-chip:active {
+    transform: scale(0.96);
+}
+
+.project-empty-state {
+    font-family: var(--my-font-title);
+    font-style: italic;
+    color: var(--my-gray-1);
+    text-align: center;
+    width: 100%;
+    padding: 2rem 0;
+}
+{{ end }}
+
+{{ if site.Params.features.projectGroups }}
 /* ── Project groups ─────────────────────────────────────────────────────── */
 .project-group {
     margin-bottom: 2.5rem;
@@ -109,56 +239,61 @@
     margin-bottom: 0;
 }
 
-/* ── Filter chips ───────────────────────────────────────────────────────── */
-.filter-chip {
-    font-family: var(--my-font-ui);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    padding: 0.3rem 0.85rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--my-border-color);
-    background: var(--my-silver-1);
-    color: var(--my-gray-2);
-    cursor: pointer;
-    transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, transform var(--motion-fast) ease, border-color var(--motion-fast) ease;
-}
-
-.filter-chip:hover {
-    transform: scale(1.05);
-    border-color: var(--my-gray-2);
-}
-
-.filter-chip.active {
-    background: var(--my-black);
-    color: var(--my-white);
-    border-color: var(--my-black);
-}
-
-.filter-chip:focus-visible {
-    outline: 2px solid var(--my-theme-accent);
-    outline-offset: 2px;
-}
-
-.filter-chip:active {
-    transform: scale(0.96);
-}
-
-.project-card-wrap {
+/* Card wrapper inside a group grid */
+.project-group .project-card-wrap {
     padding: 0;
     margin: 0;
     flex: 1 1 15rem;   /* two across in the text column, one on phones */
     max-width: 100%;
     transition: opacity var(--motion-base) ease, transform var(--motion-base) ease;
 }
-.project-card-wrap.hidden {
-    display: none;
+
+/* ── Project card (entire card surface is the link) ─────────────────────── */
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    /* White surface + soft hairline lift (mirrors the credentials cards), so the
+       card reads as a distinct object against the page background. overflow:hidden
+       clips the media image to the rounded top corners. */
+    background-color: var(--my-white);
+    border: 1px solid var(--my-border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-panel);
+    transition: transform var(--motion-fast) ease, box-shadow var(--motion-base) ease;
+}
+/* Lift (transform + shadow) comes from the central .card:hover/:focus-visible
+   rule in 40-motion.css; this keeps only the anchor-specific resets. */
+.project-card:hover,
+.project-card:focus-visible {
+    text-decoration: none;
+    color: inherit;
+}
+.project-card .card-title {
+    background: transparent;
+    color: var(--my-black);
+    font-family: var(--my-font-title);
+    margin: 0 0 0.4em 0;
+    transition: color var(--motion-fast) ease;
+}
+.project-card:hover .card-title {
+    color: var(--my-black);
 }
 
-.project-empty-state {
-    font-family: var(--my-font-title);
-    font-style: italic;
-    color: var(--my-gray-1);
-    text-align: center;
+/* Flex-center + overflow + img object-fit come from the .icon-frame utility;
+   this keeps the bespoke aspect-ratio and hairline divider. */
+.project-card__media {
+    aspect-ratio: 4 / 3;
     width: 100%;
-    padding: 2rem 0;
+    padding: 0;
+    margin:0;
+    border-bottom: 1px solid var(--my-border-color);
 }
+
+.project-card__media .card-img-top {
+    border-radius: 0;
+    margin: 0;
+}
+{{ end }}

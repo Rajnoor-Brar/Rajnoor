@@ -118,7 +118,7 @@
       {{ $ld := dict "@context" "https://schema.org" "@graph" (slice $person $website) }}
     <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
     {{ end }}
-    {{ if and $isProject (ne .RelPermalink "/projects/") }}
+    {{ if and $isProject (ne .Path "/projects") }}
       {{ $article := dict
            "@context" "https://schema.org"
            "@type" "TechArticle"

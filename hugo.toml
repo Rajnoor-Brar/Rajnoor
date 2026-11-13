@@ -12,6 +12,14 @@ enableGitInfo = true
 [frontmatter]
   lastmod = ["lastmod", ":git", "date"]
 
+# Project pages live in content/projects/ and are published under /work/.
+# The old /projects/… addresses redirect through `aliases` in each page's
+# front matter. :contentbasename is the file name, so a title change never
+# moves a URL.
+[permalinks]
+  [permalinks.page]
+    projects = "/work/:contentbasename/"
+
 [outputs]
   home    = ["html", "json"]   # json: search index for spotlight (B3)
   section = ["html", "rss"]   # rss: notebook feed
@@ -41,3 +49,8 @@ enableGitInfo = true
   # Switched off, code kept (see .plans/Issues.md I-01). While false,
   # assets/js/script/60-spa-navigation.js is left out of the built script.
   spaRouter          = false
+  # Switched off, code and data kept (see .plans/Issues.md I-02). The work
+  # list is a flat list of rows. projectGroups brings back the group headings
+  # and cards; projectFilters brings back the tag filter chips.
+  projectGroups      = false
+  projectFilters     = false

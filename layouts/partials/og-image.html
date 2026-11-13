@@ -18,7 +18,7 @@
   {{- $url = . -}}
   {{- $isCard = true -}}
 {{- else -}}
-  {{- $isProjectPage := and (eq .Section "projects") (ne .RelPermalink "/projects/") -}}
+  {{- $isProjectPage := and (eq .Section "projects") (ne .Path "/projects") -}}
   {{- $cardTitle := .Params.ogTitle | default .Title -}}
   {{- if $cardTitle -}}
     {{- $base := resources.Get "og/og-base.png" -}}

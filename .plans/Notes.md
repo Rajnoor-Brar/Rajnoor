@@ -72,6 +72,12 @@ Rejected: hand-written dates only (they go stale); git only (any reformatting co
 
 **N-23** · 2026-11-13 · **Code colours now come from `data/colors.yaml › code`** (they were defined but never applied; Prism's light-only theme was showing in dark mode). Five unused tokens were removed: `page-color`, `page-border`, `code-color`, `subtitle-color`, `abstract-bg`.
 
+**N-24** · 2026-11-13 · **Project URLs are `/work/<file name>/`**, set by `permalinks` in `hugo.toml` with `:contentbasename`, so renaming a title never moves a URL. Ellipsoidal Channel keeps its hand-written slug (`/work/ellipsoidal-channel/`). Every old `/projects/…` address redirects through `aliases`; the three unpublished Lambda addresses redirect to `/work/`. The content folder is still `content/projects/` and the internal key is still `projects` (D3).
+
+**N-25** · 2026-11-13 · **Starting values for the new flags in `data/projects.yaml`:** `featured: true` for Heimdall and Brookhaven (the two the design shows on Home); `portfolio: true` for all three published projects. Yours to change (I-19).
+
+**N-26** · 2026-11-13 · **List order is unchanged and has one source**, `partials/project-order.html`: groups in data order, then weight. The flat list, the grouped view and an article's previous/next links all read it.
+
 ---
 
 ## Conventions

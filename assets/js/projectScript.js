@@ -1,4 +1,7 @@
-// ── Project list: filter toggle + tag chips ──────────────────────────────────
+// ── Work list: filter toggle + tag chips ─────────────────────────────────────
+// SWITCHED OFF, KEPT (.plans/Issues.md I-02). The block below is only in the
+// built script while params.features.projectFilters is true.
+/* {{ if site.Params.features.projectFilters }} */
 (function () {
   const toggleBtn   = document.getElementById('filter-toggle');
   const filtersWrap = document.getElementById('project-filters-wrap');
@@ -51,7 +54,8 @@
     let totalVisible = 0;
 
     cards.forEach(card => {
-      const cardTags = (card.dataset.tags || '').split(' ').filter(Boolean);
+      // data-tags is "|"-separated: a tag may contain spaces ("Monte Carlo")
+      const cardTags = (card.dataset.tags || '').split('|').filter(Boolean);
       const matches  = activeTags.size === 0 ||
         [...activeTags].every(t => cardTags.includes(t));
       card.classList.toggle('hidden', !matches);
@@ -95,6 +99,7 @@
     });
   });
 })();
+/* {{ end }} */
 
 // ── Project detail: code-block toolkit (copy button + language chip) ─────
 // Buttons live inside each <pre>, so they need no cleanup registration.

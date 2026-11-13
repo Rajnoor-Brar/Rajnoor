@@ -16,10 +16,12 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **It will not work if simply switched on.** Not run since the margin shell landed. Known breaks: it swaps `#page-content` only, but Home and the other pages now have different chrome (pill vs margin), so a hop between them would leave the wrong navigation on screen; the pill's scripts (`js/console.js`) load on Home only; the active-nav marker moved to `assets/js/console/33-nav-rail.js`; page-console and scroll-arc hooks were removed. The file has `typeof` guards for the missing globals, untested.
 - **Closes when:** you either re-enable it (it then needs to swap the chrome too, and a test on every page type), or delete the file, the flag, the kept pieces above and the related CLAUDE.md sections. Revisit at phase 8.
 
-### I-02 · Project groups and tag filters are disabled, code and data kept · open (takes effect in phase 5)
-- **What:** `groups` and per-project `group` / `tags` in `data/projects.yaml`; group sections and filter chips in `layouts/projects/list.html`; filter code in `assets/js/projectScript.js`; styles in `assets/css/projectstyle/30-gallery.css`. To be gated by `params.features.projectGroups` and `params.features.projectFilters`, both false.
+### I-02 · Project groups and tag filters are disabled, code and data kept · open (in effect since phase 5)
+- **What:** flags `params.features.projectGroups` and `projectFilters` in `hugo.toml`, both false. Kept behind them: `groups`, `group` and `tags` in `data/projects.yaml` (groups still decide list order); the grouped markup and filter chips in `layouts/projects/list.html`; `partials/_internal/project-grid.html` and `partials/project-card.html`; the filter script in `assets/js/projectScript.js`; group, card and chip styles in `assets/css/projectstyle/30-gallery.css`. Script and styles are inside build-time checks, so they are not shipped while off.
+- **State:** a build with both flags on succeeds and the markup, script and styles appear. It was not looked at in a browser: the card grid was designed for a wide page and now sits in a 38rem column, so expect it to need restyling. The filters also work on the flat list (rows carry the same class and `data-tags`).
+- **Fixed on the way:** tags containing a space ("Monte Carlo") were split on spaces and could never match their chip; `data-tags` is now `|`-separated.
 - **Why kept:** your call (N-11). They become useful again when the list is long.
-- **Closes when:** the project count reaches about eight and they are switched on and restyled for the row layout, or they are deleted.
+- **Closes when:** the project count reaches about eight and they are switched on and restyled, or they are deleted.
 
 ### I-03 · Cleanup chain has no caller while the router is off · open
 - **What:** `window.__registerCleanup` in `assets/js/script/05-helpers.js` and its callers in `spotlight.js`, `homeScript.js`, `shortcutHints.js`, `credScript.js`. Harmless with full page loads, but dead.
@@ -29,6 +31,7 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** `content/projects/lambda/` (three stub pages) and its `show: false` entry in `projects.yaml`. Currently published and in the sitemap.
 - **Done:** `build: never` with cascade in `lambda/_index.html`; gone from the sitemap and the built site.
 - **Note (phase 4):** the three files still use the removed `longTitle` front-matter key; if they are republished, the long title should move to `subtitle`.
+- **Note (phase 5):** their old URLs redirect to `/work/`. If republished, the chapters would be flattened to `/work/probe/` and `/work/quickstart/` by the permalink rule; a multi-page project needs its own rule.
 - **Closes when:** deleted, or rewritten as history on the Heimdall page. Your call.
 
 ### I-05 · Notebook · parked
@@ -144,9 +147,9 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** Heimdall opens with "In short." and Brookhaven with "Abstract."; Ellipsoidal Channel goes from the title straight to "Introduction". On wide screens that leaves about 100 px of empty space between the title and the first heading, because headings start below the margin's contents list (N-22).
 - **Closes when:** it gets two or three sentences of abstract, or you accept the gap. The two run-in labels ("In short", "Abstract") could also be made the same word.
 
-### I-27 · Dark-mode plot mat not seen · open
+### I-27 · Dark-mode plot mat not seen · closed 2026-11-13
 - **What:** in dark mode, article images get a light mat (`--my-mat`, new token) and a small border. The rule is in place but was not checked by eye: the browser pane was hidden during phase 4 and lazy-loaded images did not load in it.
-- **Closes when:** Brookhaven and Ellipsoidal Channel are looked at in dark mode. If the Ellipsoidal images are transparent PNGs the mat colour may need adjusting.
+- **Closed by:** seen on Brookhaven in dark mode at phone width during phase 5: plots sit on a light mat with a thin border. Ellipsoidal Channel's images were not looked at in dark mode; that falls under I-29.
 
 ### I-28 · Sidenotes exist but no article uses one · open
 - **What:** `{{< sidenote >}}…{{< /sidenote >}}` is built and tested (a throwaway page for the shortcode, injected markup for the layout at both widths). None of the three articles has a note yet; which sentences deserve one is your call.

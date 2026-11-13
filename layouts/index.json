@@ -19,7 +19,10 @@
 {{ end }}
 
 {{ $entries := slice }}
-{{ range $p := site.RegularPages }}
+{{/* Regular pages, plus the work list (a section page, so not in RegularPages). */}}
+{{ $pages := site.RegularPages }}
+{{ with site.GetPage "/projects" }}{{ $pages = $pages | append . }}{{ end }}
+{{ range $p := $pages }}
   {{ $skip := false }}
   {{ $tags := $p.Params.tags | default slice }}
   {{ $show := $p.Params.show }}
@@ -54,7 +57,7 @@
 {
   "title":  {{ $e.page.Title | jsonify }},
   "url":    {{ $e.page.RelPermalink | jsonify }},
-  "kind":   {{ $e.page.Section | jsonify }},
+  "kind":   {{ (cond (eq $e.page.Section "projects") "work" $e.page.Section) | jsonify }},
   "tags":   {{ $e.tags | jsonify }},
   "desc":   {{ ($e.page.Params.description | default "") | jsonify }},
   "image":  {{ $e.image | jsonify }},

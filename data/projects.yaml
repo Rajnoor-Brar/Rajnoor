@@ -1,10 +1,21 @@
-# Gallery data for /projects/.
-# groups: section headers displayed in gallery order (by weight).
-# projects: one entry per project.
+# Project data for the work list (/work/), Home and /portfolio.
 #
-# projects.path is resolved via site.GetPage so url: overrides in frontmatter
-# are honoured automatically. projects.weight is gallery sort order;
-# chapter-page weights stay in frontmatter.
+# projects: one entry per project.
+#   path       content path, resolved with site.GetPage (so URL overrides in
+#              front matter are honoured)
+#   show       false hides the project everywhere
+#   featured   true lists it on Home
+#   portfolio  true lists it on /portfolio
+#   weight     order within its group
+#   group      slug of an entry in `groups`
+#   tags       shown as plain text on the work list; search uses them too
+#   cardImage, cardImage_light, cardImage_dark, cardTitle, cardText
+#              thumbnail, name and one sentence
+#
+# groups: section headings for the grouped view of the work list. That view is
+# switched off (hugo.toml, features.projectGroups; .plans/Issues.md I-02), but
+# groups still decide the order: groups in the order written here, then weight.
+# Chapter-page weights stay in front matter.
 
 groups:
   - slug: simulations
@@ -26,6 +37,8 @@ projects:
   - slug: heimdall
     path: /projects/heimdall
     show: true
+    featured: true
+    portfolio: true
     weight: 10
     group: simulations
     tags: ["Python", "C++", "HEP", "Monte Carlo"]
@@ -38,6 +51,8 @@ projects:
   - slug: brookhaven
     path: /projects/brookhaven
     show: true
+    featured: true
+    portfolio: true
     weight: 20
     group: simulations
     tags: ["C++", "HEP", "Monte Carlo", "Rivet"]
@@ -48,6 +63,8 @@ projects:
   - slug: ellipsoidal-channel
     path: /projects/Ellipsoidal_Channel
     show: true
+    featured: false
+    portfolio: true
     weight: 10
     group: experimentation
     tags: ["MATLAB", "Visualisation"]
@@ -58,6 +75,8 @@ projects:
   - slug: lambda
     path: /projects/lambda
     show: false
+    featured: false
+    portfolio: false
     weight: 5
     group: experimentation
     tags: []

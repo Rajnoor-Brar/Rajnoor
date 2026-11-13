@@ -4,6 +4,8 @@ title: "Heimdall"
 subtitle: "A runner for Monte Carlo studies in particle physics"
 description: "Generators, Rivet and plots as supervised processes, chained by a TOML: sweeps, identity-based reruns, and curves scored against data."
 active_nav: "projects"
+aliases:
+  - /projects/heimdall/
 pageScript: "/js/projectScript.js"
 pageStyle: "/css/projectstyle.css"
 ---
@@ -106,7 +108,7 @@ pageStyle: "/css/projectstyle.css"
 <p>
   A study lives in its own <em>work dir</em>, usually its own git repository. An <em>errand</em> file
   declares the tools, the quantities that can vary, and named configurations that pick which ones
-  do. This one is abridged from <a href="/projects/brookhaven/">Brookhaven</a>, the photoproduction
+  do. This one is abridged from <a href="/work/brookhaven/">Brookhaven</a>, the photoproduction
   study that runs on Heimdall:
 </p>
 <pre class="language-toml"><code class="language-toml">[errand]
@@ -247,6 +249,6 @@ vary = ["generator", "energies"]   # 2 x 8 = 16 points
   <div class="callout__title">Links</div>
   <p>
     <a href="https://github.com/Rajnoor-Brar/Heimdall" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> Rajnoor-Brar/Heimdall</a> — source, docs and issue log ·
-    <a href="/projects/brookhaven/">Brookhaven</a> — the study that runs on it
+    <a href="/work/brookhaven/">Brookhaven</a> — the study that runs on it
   </p>
 </div>

@@ -12,7 +12,7 @@
 #          signature at the top of the margin is the Home link
 items:
   - { key: home,        label: Home,        href: "/",             id: home-nav, home: true }
-  - { key: projects,    label: Projects,    href: "/projects/",    id: project-nav }
+  - { key: projects,    label: Work,        href: "/work/",        id: project-nav }
   - { key: credentials, label: Credentials, href: "/credentials/", id: cred-nav }
   - { key: about,       label: About,       href: "/about/",       id: about-nav }
   - { key: notebook,    label: Notebook,    href: "/notebook/",    id: notebook-nav, feature: notebook }

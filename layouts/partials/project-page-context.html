@@ -1,8 +1,9 @@
-{{/* project-page-context.html — returns multi-page project state for a page under /projects/.
+{{/* project-page-context.html — returns multi-page project state for a page in content/projects/.
      Call once at the top of layouts/projects/default.html; read fields off the returned dict.
 
-     A "chapter" is a page under a sub-section of /projects/ (e.g. /projects/lambda/probe/).
-     A "bundle landing" is the _index of such a sub-section (e.g. /projects/lambda/).
+     A "chapter" is a page in a sub-folder of content/projects/ (e.g. lambda/probe).
+     A "bundle landing" is the _index of such a sub-folder (e.g. lambda/_index).
+     Tests use .Path (the content path), not the URL: URLs are /work/… (hugo.toml).
 
      Returned dict keys:
        isBundleLanding          bool
@@ -12,11 +13,11 @@
        chapters                 Pages|slice  (Params.show=true, unordered)
        chapterPrev              Page|false
        chapterNext              Page|false
-       projPrev                 Page|false   (adjacent in gallery sort order)
+       projPrev                 Page|false   (adjacent in list order, partials/project-order.html)
        projNext                 Page|false
 */}}
-{{- $isBundleLanding := and .IsSection (ne .RelPermalink "/projects/") -}}
-{{- $isChapter := and .Parent.IsSection (ne .Parent.RelPermalink "/projects/") -}}
+{{- $isBundleLanding := and .IsSection (ne .Path "/projects") -}}
+{{- $isChapter := and .Parent.IsSection (ne .Parent.Path "/projects") -}}
 {{- $isPartOfMultipageProject := or $isBundleLanding $isChapter -}}
 {{- $bundleRoot := false -}}
 {{- $chapters   := slice -}}
@@ -54,20 +55,7 @@
 
 {{- $currentProject := . -}}
 {{- if $isChapter -}}{{- $currentProject = .Parent -}}{{- end -}}
-{{- /* Gallery order, as layouts/projects/list.html draws it: groups in data order,
-       weight within a group, then the "Other" entries whose group is not listed. */ -}}
-{{- $visible := where site.Data.projects.projects "show" true -}}
-{{- $sortedEntries := slice -}}
-{{- $knownSlugs := slice -}}
-{{- range $g := site.Data.projects.groups -}}
-  {{- $knownSlugs = $knownSlugs | append $g.slug -}}
-  {{- range sort (where $visible "group" $g.slug) "weight" -}}
-    {{- $sortedEntries = $sortedEntries | append . -}}
-  {{- end -}}
-{{- end -}}
-{{- range sort $visible "weight" -}}
-  {{- if not (in $knownSlugs .group) -}}{{- $sortedEntries = $sortedEntries | append . -}}{{- end -}}
-{{- end -}}
+{{- $sortedEntries := partial "project-order.html" . -}}
 {{- $projIdx := -1 -}}
 {{- range $i, $entry := $sortedEntries -}}
   {{- with site.GetPage $entry.path -}}

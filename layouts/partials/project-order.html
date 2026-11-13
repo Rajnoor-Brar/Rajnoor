@@ -1,0 +1,22 @@
+{{/* project-order.html — the visible projects in list order, as a slice of
+     entries from data/projects.yaml › projects.
+
+     Order: groups in data order, weight within a group, then entries whose
+     group is not listed. This is the order the grouped list draws
+     (features.projectGroups) and the flat list keeps, so prev/next on an
+     article always follows the page the reader came from.
+
+     Used by layouts/projects/list.html and partials/project-page-context.html. */}}
+{{- $visible := where site.Data.projects.projects "show" true -}}
+{{- $sorted := slice -}}
+{{- $knownSlugs := slice -}}
+{{- range $g := site.Data.projects.groups -}}
+  {{- $knownSlugs = $knownSlugs | append $g.slug -}}
+  {{- range sort (where $visible "group" $g.slug) "weight" -}}
+    {{- $sorted = $sorted | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- range sort $visible "weight" -}}
+  {{- if not (in $knownSlugs .group) -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+{{- end -}}
+{{- return $sorted -}}
