@@ -1,10 +1,12 @@
 {{- /* og-image.html — resolves the Open Graph image for a page.
 
-     Project pages get a build-time branded card: the project title is wrapped
-     and composited (with the wordmark, an eyebrow and the domain) onto
-     assets/og/og-base.png via images.Text + the committed Spectral TTFs — no
-     network or external tooling, so CI reproduces it. Everything else falls
-     back to the site mark. Frontmatter `ogImage:` overrides all.
+     Every page gets a build-time branded card: its title (or frontmatter
+     `ogTitle:`) is wrapped and composited (with the wordmark, the domain and,
+     on project pages, a "PROJECT" eyebrow) onto assets/og/og-base.png via
+     images.Text + the committed Spectral TTFs — no network or external
+     tooling, so CI reproduces it. Link-preview scrapers do not render SVG, so
+     the SVG site mark is only the fallback if the card assets are missing.
+     Frontmatter `ogImage:` overrides all.
 
      Returns a dict: { url, isCard } — url is site-relative; the caller runs it
      through absURL. isCard drives summary_large_image vs summary. */ -}}
@@ -16,7 +18,9 @@
   {{- $url = . -}}
   {{- $isCard = true -}}
 {{- else -}}
-  {{- if and (eq .Section "projects") (ne .RelPermalink "/projects/") -}}
+  {{- $isProjectPage := and (eq .Section "projects") (ne .RelPermalink "/projects/") -}}
+  {{- $cardTitle := .Params.ogTitle | default .Title -}}
+  {{- if $cardTitle -}}
     {{- $base := resources.Get "og/og-base.png" -}}
     {{- $fontTitle := resources.Get "fonts/Spectral-SemiBold.ttf" -}}
     {{- $fontUI := resources.Get "fonts/Spectral-Regular.ttf" -}}
@@ -25,7 +29,7 @@
       {{- $maxChars := 22 -}}
       {{- $lines := slice -}}
       {{- $cur := "" -}}
-      {{- range $w := split .Title " " -}}
+      {{- range $w := split $cardTitle " " -}}
         {{- $try := cond (eq $cur "") $w (printf "%s %s" $cur $w) -}}
         {{- if gt (len $try) $maxChars -}}
           {{- if ne $cur "" -}}{{- $lines = $lines | append $cur -}}{{- end -}}
@@ -37,12 +41,17 @@
       {{- if ne $cur "" -}}{{- $lines = $lines | append $cur -}}{{- end -}}
       {{- if gt (len $lines) 3 -}}{{- $lines = first 3 $lines -}}{{- end -}}
       {{- $wrapped := delimit $lines "\n" -}}
+      {{- /* Anchor the title block to the bottom so a three-line title cannot
+             run into the domain line: each line is 70px type + 20px spacing. */ -}}
+      {{- $titleY := sub 476 (mul (len $lines) 90) -}}
       {{- $filters := slice
             (images.Text "Rajnoor" (dict "font" $fontTitle "size" 40 "color" "#222222" "x" 72 "y" 64))
-            (images.Text "PROJECT" (dict "font" $fontUI "size" 26 "color" "#0047AB" "x" 74 "y" 238))
-            (images.Text $wrapped (dict "font" $fontTitle "size" 70 "color" "#1a1a1a" "x" 72 "y" 286 "linespacing" 20))
+            (images.Text $wrapped (dict "font" $fontTitle "size" 70 "color" "#1a1a1a" "x" 72 "y" $titleY "linespacing" 20))
             (images.Text "rajnoor.in" (dict "font" $fontUI "size" 26 "color" "#8a8a8a" "x" 74 "y" 540))
       -}}
+      {{- if $isProjectPage -}}
+        {{- $filters = $filters | append (images.Text "PROJECT" (dict "font" $fontUI "size" 26 "color" "#0047AB" "x" 74 "y" (sub $titleY 48))) -}}
+      {{- end -}}
       {{- $url = ($base.Filter $filters).RelPermalink -}}
       {{- $isCard = true -}}
     {{- end -}}
@@ -53,8 +62,8 @@
      render; the generated card is already 1200 and lives under a hashed
      permalink resources.Get can't resolve, so this is a no-op for it. */ -}}
 {{- with resources.Get (strings.TrimPrefix "/" $url) -}}
-  {{- if and (eq .MediaType.MainType "image") (not (in (slice "svg+xml" "gif") .MediaType.SubType)) (gt .Width 1200) -}}
-    {{- $url = (.Resize "1200x").RelPermalink -}}
+  {{- if and (eq .MediaType.MainType "image") (not (in (slice "svg" "svg+xml" "gif") .MediaType.SubType)) -}}
+    {{- if gt .Width 1200 -}}{{- $url = (.Resize "1200x").RelPermalink -}}{{- end -}}
   {{- end -}}
 {{- end -}}
 
