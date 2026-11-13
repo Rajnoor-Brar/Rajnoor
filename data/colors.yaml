@@ -3,9 +3,6 @@
 # Edit here — never hard-code hex in stylesheets.
 
 tokens:
-  - name: bb-color-mode
-    light: "99"
-    dark: "00"
 
   - name: bs-body-bg
     light: "#f9f9f9"
@@ -76,11 +73,6 @@ tokens:
   - name: my-theme-day
     light: "#FCA61C"
     dark: "#FCA61C"
-
-  # Gold accent — the upper (6–10) tier of the skill proficiency meter.
-  - name: my-gold
-    light: "#C9971F"
-    dark: "#E4BC45"
 
   - name: my-error
     light: "#c0392b"

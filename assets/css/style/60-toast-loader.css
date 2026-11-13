@@ -1,4 +1,4 @@
-/* ── Toast notification + page loader ────────────────────────────────────────────── */
+/* ── Toast notification ────────────────────────────────────────────── */
 
 #toast {
   position: fixed;
@@ -46,6 +46,8 @@
   #toast { transition-duration: 0.01ms !important; }
 }
 
+/* Router progress arc (router switched off; Issues.md I-01). */
+{{ if site.Params.features.spaRouter }}
 #nav-arc {
   position: fixed;
   inset: 0;
@@ -84,5 +86,4 @@
   #nav-arc { transition-duration: 0.01ms !important; }
   #nav-arc circle { animation: none; }
 }
-
-
+{{ end }}

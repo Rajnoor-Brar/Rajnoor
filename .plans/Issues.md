@@ -67,9 +67,10 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **Closes when:** a `title` hint on the mini-map is added, or the arrow keys are dropped.
 - **Closed by:** the corner mini-map has a `title` that names the arrow keys.
 
-### I-12 · CLAUDE.md is out of date · open (phase 8)
+### I-12 · CLAUDE.md is out of date · closed 2026-11-14 (phase 8)
 - **What:** lists six files in `projectstyle/` (there are eight); calls `img.html` "always safe" (it failed on an SVG on 2026-11-13); will describe removed systems after the redesign.
 - **Closes when:** rewritten to match the tree at the end of phase 8.
+- **Closed by:** CLAUDE.md rewritten for the new structure: chrome, margin shell, pages, data files (incl. the portfolio rule), flags, Home intro, current tokens and keys.
 
 ### I-13 · Hugo version differs between local and CI · open
 - **What:** local `0.154.5`, CI pins `0.154.0`. The pin now lives in two files, `hugo.yml` and `build-check.yml`, and must be changed in both.
@@ -182,7 +183,12 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** the browser pane was hidden for all of phase 7, so it rendered no frames and could not focus the pill. Checked instead: the timeline in headless Chrome at 0.7 s (words drawn) and 1.9 s (content in); typing, caret stop and the end of the intro with real timers by firing the start event by hand; skip on a key press; no replay within 12 h; the timer fallback when frames stall (content at 3.7 s); no sideways scroll at 375 px; Home with every script removed. Not checked by eye: the pill opening, the search button inside it, the words fading out, and the typing as one smooth sequence.
 - **Closes when:** Home is watched once in a normal browser window, first visit and repeat visit, and the pill opened.
 
-### I-35 · The pill's toast styles and variants are unused · phase 8
+### I-35 · The pill's toast styles and variants are unused · closed 2026-11-14 (phase 8)
 - **What:** nothing calls `showToast` now except image-load failures, the copy-code failure and the switched-off filters. `data/toast.yaml` variants `theme-day`, `theme-night`, `success` and `neutral` are probably dead.
 - **Closes when:** phase 8 removes what has no caller.
+- **Closed by:** removed the `success`, `error`, `theme-day` and `theme-night` toast variants; `neutral` (default), `info` (filters) and `warning` (image and copy failures) remain.
+
+### I-36 · Two static files with no reference in the site · open
+- **What:** `static/sparks.png` and `static/keety_head.svg` (the root copy; the favicon uses `static/favicon/keety_head.svg`) are not referenced by any template, stylesheet or content. They may be linked from outside (old shares, profiles), so I left them.
+- **Closes when:** you confirm nothing outside links to them, then delete them.
 

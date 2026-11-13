@@ -105,6 +105,12 @@ Why: the old hero hid all content behind about 8 s of JavaScript. Rejected: keep
 
 **N-38** · 2026-11-13 · **The pill:** visible and resting at the first paint (no fade-in, R drawn); the `?` button is replaced by a search button; the corner mini-map's `title` names the arrow keys; hidden when scripts are off, since it cannot open without them. Removed: the shortcuts overlay (markup, `shortcutHints.js`, CSS, flag, `--z-hints`), the one-time "discover" pulse on the signature (and its `rj_signature_pulse_seen` key), the theme-change toast, the "Search ready / retrying / slow / unavailable" toasts (the search panel still says when the index fails to load, with a Retry button), and the unused `[data-rj-copy]` handler.
 
+**N-39** · 2026-11-14 · **I-01 (router) and I-02 (groups, filters) stay switched off and kept**, as you decided in N-11. Phase 8 did not reopen that; it only made the router's styles compile out with its flag, as its script already did, so nothing of it ships while it is off.
+
+**N-40** · 2026-11-14 · **Removed as dead (no reference left anywhere):** colour tokens `bb-color-mode`, `my-gold`; font roles `my-font-subtitle`, `-nav`, `-button`, `-form`, `-lede`, `-caption`; motion `loader-fade`, `loader-reduced`; `z-critical`; `shadow-sm`; `glow-sm`, `glow-lg`; four toast variants; utilities `.nowrap`, `.flex-center`, `.truncate`; two empty asset folders. Kept although no stylesheet names it: `bs-body-bg` (Bootstrap's own CSS reads it) and `my-shadow-color` (the shadow tokens use it). Old storage keys in visitors' browsers (font size, contents mode and the like) are left alone: nothing reads them and they are a few bytes.
+
+**N-41** · 2026-11-14 · **Optional D5 (build-time math) and D6 (drop Bootstrap CSS, icon fonts → SVG, self-host fonts) not done.** They stay parked (I-09). Reason: each is a separate, riskier change with its own testing, and none blocks the redesign.
+
 ---
 
 ## Conventions

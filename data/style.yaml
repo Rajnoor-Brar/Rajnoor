@@ -8,9 +8,6 @@ fonts:
   - token: my-font-title
     typeface: '"Spectral", serif'
 
-  - token: my-font-subtitle
-    typeface: 'var(--my-font-title)'
-
   - token: my-font-subtitle-alt
     typeface: 'var(--my-font-title)'
 
@@ -29,22 +26,7 @@ fonts:
   - token: my-font-hero
     typeface: 'var(--my-font-title)'
 
-  - token: my-font-nav
-    typeface: 'var(--my-font-title)'
-
-  - token: my-font-button
-    typeface: 'var(--my-font-ui)'
-
   - token: my-font-date
-    typeface: 'var(--my-font-ui)'
-
-  - token: my-font-form
-    typeface: 'var(--my-font-ui)'
-
-  - token: my-font-lede
-    typeface: 'var(--my-font-subtitle-alt)'
-    
-  - token: my-font-caption
     typeface: 'var(--my-font-ui)'
 
 motion:
@@ -60,8 +42,6 @@ motion:
   hero-in: 0.4s          # home content fades in after the words
   cursor-blink: 0.8s     # caret blink on the typed name
   rotate: 1s             # .rotate utility spin
-  loader-fade: 0.45s     # page-loader fade-out
-  loader-reduced: 3s     # spinner period under prefers-reduced-motion
 
 # Corner radius scale. Hairline radii (1px/2px) stay inline at their use
 # sites — they're not part of this semantic scale.
@@ -76,11 +56,8 @@ z_index:
   fixed: 10
   overlay: 1400
   toast: 1501
-  critical: 9000
 
 shadows:
-  - size: sm
-    value: '0 0 8px 0 var(--my-shadow-color)'
   - size: md
     value: '0 0 10px 0 var(--my-shadow-color)'
   - size: lg
@@ -92,9 +69,5 @@ shadows:
     value: 'var(--my-border-color) 0px 3px 6px'
 
 glows:
-  - size: sm
-    value: 'var(--my-theme-accent) 0 0 1px'
   - size: md
     value: 'var(--my-theme-accent) 0 0 4px'
-  - size: lg
-    value: 'var(--my-theme-accent) 0 0 8px'

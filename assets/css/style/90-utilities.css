@@ -1,23 +1,6 @@
 /* ── Shared semantic utilities ───────────────────────────────────────────────
-   Small, single-purpose classes for field-level property clusters that were
-   previously copy-pasted across credStyle.css, projectstyle/*, and the global
-   bundle. Loads last in the css/style bundle, so it's available site-wide. */
-
-/* Field text helpers */
-.nowrap   { white-space: nowrap; }
-.truncate {
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Flex centering */
-.flex-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+   Small, single-purpose classes shared across pages. Loads last in the
+   css/style bundle, so it's available site-wide. */
 
 /* Skip-to-content link — visually hidden (Bootstrap's .visually-hidden-focusable)
    until keyboard-focused, then surfaces as a small frosted panel above all chrome. */

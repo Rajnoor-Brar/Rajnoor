@@ -40,6 +40,7 @@
 }
 ::view-transition-group(root) { animation-duration: var(--motion-base); }
 
+{{ if site.Params.features.spaRouter }}
 /* ── SPA page transitions (router switched off; kept with it, Issues.md I-01) ───────────────────────────────────────────────────
    Three-phase sequence per navigation:
      1. Old content exits  + arc draws in   (page-leaving class)
@@ -94,6 +95,7 @@
 #page-content[data-nav-dir="right"].page-leaving  .breadcrumb-row { animation: bc-dip-out var(--motion-base) ease-in  both; }
 #page-content[data-nav-dir="left"].page-entering  .breadcrumb-row,
 #page-content[data-nav-dir="right"].page-entering .breadcrumb-row { animation: bc-dip-in  var(--motion-base) ease-out both; }
+{{ end }}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
