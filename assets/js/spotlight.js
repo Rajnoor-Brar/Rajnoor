@@ -1,4 +1,4 @@
-// ── Spotlight — fuzzy page search overlay (Shift+Space) ──────────────────────
+// ── Spotlight — fuzzy page search overlay (/ or Shift+Space) ──────────────────────
 // Gated by window.__features.spotlight — only loaded when flag is on.
 (function () {
   if (!window.__features?.spotlight) return;
@@ -11,17 +11,7 @@
   // ── State ──────────────────────────────────────────────────────────────────
   let pages       = null;   // fetched once, cached
   let activeIndex = -1;
-  let searchReadyAnnounced = false;
   let lastFocused = null;   // element focused before open — restored on close
-
-  // Toast copy sourced from data/script.yaml › spotlight.toasts (single source
-  // of truth). cfgToast maps a { message, duration, variant } config onto showToast.
-  const TOASTS = {{ site.Data.script.spotlight.toasts | jsonify }};
-  function cfgToast(cfg) {
-    if (cfg && cfg.message && typeof showToast === 'function') {
-      showToast(cfg.message, { duration: cfg.duration, variant: cfg.variant });
-    }
-  }
 
   // ── Open / close ──────────────────────────────────────────────────────────
   // While the modal is open the page behind it is inert'd — screen readers
@@ -57,10 +47,7 @@
   }
 
   // ── Index fetch ────────────────────────────────────────────────────────────
-  async function fetchIndex(isRetry) {
-    if (isRetry && typeof showToast === 'function') {
-      cfgToast(TOASTS.retry);
-    }
+  async function fetchIndex() {
     list.innerHTML = '<li class="spotlight-overlay__status">Loading…</li>';
     const controller = new AbortController();
     const timeoutId  = setTimeout(() => controller.abort('timeout'), 8000);
@@ -70,10 +57,6 @@
       if (!res.ok) throw new Error(res.status);
       pages = await res.json();
       renderResults(input.value);
-      if (!searchReadyAnnounced && typeof showToast === 'function') {
-        cfgToast(TOASTS.ready);
-        searchReadyAnnounced = true;
-      }
     } catch (e) {
       clearTimeout(timeoutId);
       if (e.name === 'AbortError') {
@@ -84,10 +67,7 @@
           '<button class="spotlight-overlay__retry">Retry</button>' +
           '</li>';
         list.querySelector('.spotlight-overlay__retry')
-            ?.addEventListener('click', () => fetchIndex(true), { once: true });
-        if (typeof showToast === 'function') {
-          cfgToast(TOASTS.slow);
-        }
+            ?.addEventListener('click', () => fetchIndex(), { once: true });
       } else {
         list.innerHTML =
           '<li class="spotlight-overlay__status spotlight-overlay__status--error">' +
@@ -95,10 +75,7 @@
           '<button class="spotlight-overlay__retry">Retry</button>' +
           '</li>';
         list.querySelector('.spotlight-overlay__retry')
-            ?.addEventListener('click', () => fetchIndex(true), { once: true });
-        if (typeof showToast === 'function') {
-          cfgToast(TOASTS.unavailable);
-        }
+            ?.addEventListener('click', () => fetchIndex(), { once: true });
       }
     }
   }

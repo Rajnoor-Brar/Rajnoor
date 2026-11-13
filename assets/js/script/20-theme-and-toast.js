@@ -89,21 +89,14 @@ function themeToggleEventMaker(){
             document.documentElement.classList.add('theme-transitioning');
             void document.documentElement.offsetWidth;
             setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 350);
-
-            let nextThemeLabel;
-            let toastTheme;
             if (currentTheme === "light") {
                 themeIcon.innerText = "dark_mode";
                 localStorage.setItem("theme", "dark");
                 setTheme("dark");
-                nextThemeLabel = "Dark";
-                toastTheme = 'theme-night';
             }
             else if (currentTheme === "dark") {
                 localStorage.setItem("theme", "auto");
                 setAutoTheme();
-                nextThemeLabel = "Auto";
-                toastTheme = 'neutral';
             }
             else {
                 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -111,11 +104,7 @@ function themeToggleEventMaker(){
                 themeIcon.innerText = "light_mode";
                 localStorage.setItem("theme", "light");
                 setTheme("light");
-                nextThemeLabel = "Light";
-                toastTheme = 'theme-day';
             }
-
-            showToast("Theme: " + nextThemeLabel, { duration: 'short', variant: toastTheme });
 
             setTimeout(() => {
                 themeIcon.classList.remove("rotate");
@@ -224,20 +213,6 @@ function copyTextToClipboard(text) {
     }
   });
 }
-
-document.addEventListener('click', function (e) {
-  var copyControl = e.target.closest('[data-rj-copy]');
-  if (!copyControl) return;
-  e.preventDefault();
-  var value = copyControl.getAttribute('data-rj-copy');
-  if (!value) return;
-
-  copyTextToClipboard(value).then(function () {
-    showToast('Copied ID', { duration: 'short', variant: 'success' });
-  }).catch(function () {
-    showToast('Could not copy ID', { duration: 'long', variant: 'error' });
-  });
-});
 
 function setTheme(mode) {
     const metaThemeColor = document.querySelector("meta[name=theme-color]");

@@ -38,7 +38,7 @@
 }
 
 #theme-toggle:active,
-#shortcuts-toggle:active {
+#search-toggle:active {
   transform: scale(0.96);
 }
 
@@ -64,9 +64,6 @@
   box-shadow: var(--shadow-panel);
   padding: calc(var(--signature-height)/4);
   padding-bottom: calc(var(--signature-height)/5.5);
-  opacity:0;
-  animation: fadeIn var(--motion-signature-fade) ease-in-out forwards;
-  animation-delay: 0s;
   z-index: var(--z-pill);
   backdrop-filter: blur(20px);
   transition: width var(--signature-bg-duration) ease;
@@ -106,9 +103,9 @@
   transition-duration: var(--motion-base);
 }
 
+/* The R is the pill's resting state: drawn from the first paint. */
 #NameR1{
-  animation: writeStroke var(--motion-signature-draw) ease forwards;
-  animation-delay: var(--motion-signature-delay);
+  stroke-dashoffset: 0;
 }
 
 #NameA{transition-delay: 0.25s; transition-duration: var(--motion-base);}

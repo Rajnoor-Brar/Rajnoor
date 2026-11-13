@@ -1,0 +1,83 @@
+{{/* Home. Chrome: the signature pill (baseof.html, chrome: pill).
+
+     Everything a visitor needs is plain HTML: the name, two sentences, the
+     featured projects, links to every section, and the Now line. Nothing
+     waits on JavaScript.
+
+     The handwriting ("getting things done") is an intro played over that
+     content, in CSS (assets/css/homeStyle.css):
+       1. the inline script below adds .hero-play to <html> before first
+          paint, unless the intro was seen in the last 12 hours or the visitor
+          asked for reduced motion;
+       2. under .hero-play the words draw, fade out, and the content fades in;
+       3. assets/js/homeScript.js only adds the extras: skip on any key,
+          click, scroll or touch, the typed name, and the "seen" timestamp.
+     If that script never loads, the CSS still reveals the content.
+
+     Data: data/heroPhrases.yaml (words, name, intro), data/projects.yaml
+     (featured: true), data/now.yaml, data/nav.yaml. */}}
+{{ define "main" }}
+{{- $hero := site.Data.heroPhrases -}}
+<script>
+  (function () {
+    try {
+      var seen = parseInt(localStorage.getItem("rj_hero_seen_at"), 10);
+      var fresh = isFinite(seen) && (Date.now() - seen) < {{ site.Data.script.home.timing.anim_ttl_ms }};
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!fresh && !calm) document.documentElement.classList.add("hero-play");
+    } catch (e) { /* storage blocked: no intro, content shows at once */ }
+  })();
+</script>
+
+<div id="gtd-stage" class="gtd-stage" aria-hidden="true">
+  {{ range $hero.calligraphy }}
+  <div id="{{ .id }}" class="gtd-stage__word">
+    <svg viewBox="{{ .viewBox }}" xmlns="http://www.w3.org/2000/svg" class="gtd-stage__svg" focusable="false">
+      {{/* fill-opacity as an attribute: the glyph stays invisible until the
+           stylesheet applies, instead of flashing solid black. */}}
+      <path class="gtd-path" d="{{ .pathData }}" transform="{{ .transform }}" pathLength="1" fill-opacity="0"/>
+    </svg>
+  </div>
+  {{ end }}
+</div>
+
+<div class="home">
+
+  <h1 class="home__name" id="home-name">{{ $hero.typography.header }}</h1>
+  <p class="home__intro">{{ $hero.typography.intro }}</p>
+
+  {{- $featured := where (partial "project-order.html" .) "featured" true -}}
+  {{ with $featured }}
+  <ul class="home__work" aria-label="Selected work">
+    {{ range . }}
+      {{- $entry := . -}}
+      {{ with site.GetPage $entry.path }}
+    <li class="home__work-row">
+      <a class="home__work-name" href="{{ .RelPermalink }}">{{ $entry.cardTitle }}</a>
+      <span class="home__work-text">{{ $entry.cardText | strings.TrimRight "." }}.</span>
+    </li>
+      {{ end }}
+    {{ end }}
+  </ul>
+  {{ end }}
+
+  <nav aria-label="Pages">
+    <ul class="home__links">
+      {{- range site.Data.nav.items }}
+      {{- if and (not .home) (or (not .feature) (index site.Params.features .feature)) }}
+      <li><a href="{{ .href }}">{{ if eq .key "projects" }}All work{{ else }}{{ .label }}{{ end }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </nav>
+
+  {{ if and site.Params.features.now site.Data.now.items }}
+  <p class="home__now">
+    <a href="/about/#now">Now</a>:
+    {{- range $i, $item := first 3 site.Data.now.items }}{{ if $i }};{{ end }} {{ $item.verb }} {{ $item.phrase | safeHTML }}{{ end }}.
+    {{- with site.Data.now.updated }} <span class="home__now-date">{{ . }}</span>{{ end }}
+  </p>
+  {{ end }}
+
+</div>
+{{ end }}

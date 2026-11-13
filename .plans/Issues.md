@@ -62,9 +62,10 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** mostly `homeStyle.css`, `20-command-panels.css`, `70-images.css`. More than the policy in CLAUDE.md implies.
 - **Closes when:** reviewed after I-09, since many exist to override Bootstrap.
 
-### I-11 · Corner-move arrow keys become undocumented · open (phase 7)
+### I-11 · Corner-move arrow keys become undocumented · closed 2026-11-13 (phase 7)
 - **What:** the shortcuts overlay is removed (N-09) but arrow-key corner moving stays. Nothing will tell a visitor the keys exist.
 - **Closes when:** a `title` hint on the mini-map is added, or the arrow keys are dropped.
+- **Closed by:** the corner mini-map has a `title` that names the arrow keys.
 
 ### I-12 · CLAUDE.md is out of date · open (phase 8)
 - **What:** lists six files in `projectstyle/` (there are eight); calls `img.html` "always safe" (it failed on an SVG on 2026-11-13); will describe removed systems after the redesign.
@@ -126,17 +127,19 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** in a hidden browser tab the About page stayed faded out. Probably the same frozen-animation artefact as the pill, but content should not start invisible.
 - **Closed by:** phase 3. About is plain text in the margin shell; the entrance animation and the full-height stage are gone.
 
-### I-22 · Shortcuts overlay now exists on Home only · open (phase 7)
+### I-22 · Shortcuts overlay now exists on Home only · closed 2026-11-13 (phase 7)
 - **What:** since phase 3 the `?` overlay and its script ship only with the pill, because it documents the pill's keys. It is deleted in phase 7 (N-09).
 - **Closes when:** phase 7 removes it.
+- **Closed by:** the shortcuts overlay, its script, styles, `?` button, `shortcutHints` flag and `--z-hints` token are deleted.
 
 ### I-23 · Subpages are in the margin shell but still carry old page designs · closed 2026-11-13 (phase 6)
 - **What:** the article keeps its bordered panel and centred title; the project list keeps cards, groups and the filter toggle; Credentials and Now still exist as pages; the nav words are still Projects / Credentials / About / Now.
 - **Closes when:** phases 4 (articles), 5 (work list) and 6 (portfolio, About) land.
 
-### I-24 · "Search ready" toast still appears on first spotlight open · open (phase 7)
+### I-24 · "Search ready" toast still appears on first spotlight open · closed 2026-11-13 (phase 7)
 - **What:** the design keeps toasts for failures only. The confirmation toasts go in phase 7.
 - **Closes when:** phase 7.
+- **Closed by:** search and the theme switch no longer show toasts; failures still show inside the search panel itself.
 
 ### I-25 · "Revised" dates follow git · open
 - **What:** an article's "Revised" line is the date of the last commit that touched its file, unless `lastmod:` is set in its front matter (N-20). Any commit to the file moves the date, including a reformat. Heimdall and Brookhaven currently read 13 November 2026; Ellipsoidal Channel is pinned to 4 June 2026.
@@ -160,7 +163,7 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **Closes when:** the three articles are read through once in both themes at both widths.
 
 ### I-30 · Drafted copy on About and `/portfolio` · blocked on you
-- **What:** I wrote the two About paragraphs (`content/about.html`) and the portfolio abstract (`data/portfolio.yaml › abstract`) from what the site already says. They are drafts in your voice, not yours. Also check N-28 and N-29: the language words, "CGPA", and the renamed exam titles are my readings of your data.
+- **What:** I wrote the two About paragraphs (`content/about.html`), the portfolio abstract (`data/portfolio.yaml › abstract`) and the two-sentence Home intro (`data/heroPhrases.yaml › typography › intro`) from what the site already says. They are drafts in your voice, not yours. Also check N-28 and N-29: the language words, "CGPA", and the renamed exam titles are my readings of your data.
 - **Closes when:** you have rewritten or approved them.
 
 ### I-31 · Print checked in headless Chrome only · open
@@ -171,6 +174,15 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** nothing warns when `/portfolio` spills onto a second page. With today's flags it fills about 90% of one page; turning the four certificates on will probably push it over.
 - **Closes when:** you accept two pages, or trim after adding items.
 
-### I-33 · Home still shows the old Now line and layout · phase 7
+### I-33 · Home still shows the old Now line and layout · closed 2026-11-13 (phase 7)
 - **What:** the Now line on Home now links to `/about/#now` but keeps its old styling and inline style block; Home is rebuilt in phase 7.
+- **Closed by:** Home rebuilt; the Now line is part of the new layout.
+
+### I-34 · Home intro timing checked by script and headless frames, not watched · open
+- **What:** the browser pane was hidden for all of phase 7, so it rendered no frames and could not focus the pill. Checked instead: the timeline in headless Chrome at 0.7 s (words drawn) and 1.9 s (content in); typing, caret stop and the end of the intro with real timers by firing the start event by hand; skip on a key press; no replay within 12 h; the timer fallback when frames stall (content at 3.7 s); no sideways scroll at 375 px; Home with every script removed. Not checked by eye: the pill opening, the search button inside it, the words fading out, and the typing as one smooth sequence.
+- **Closes when:** Home is watched once in a normal browser window, first visit and repeat visit, and the pill opened.
+
+### I-35 · The pill's toast styles and variants are unused · phase 8
+- **What:** nothing calls `showToast` now except image-load failures, the copy-code failure and the switched-off filters. `data/toast.yaml` variants `theme-day`, `theme-night`, `success` and `neutral` are probably dead.
+- **Closes when:** phase 8 removes what has no caller.
 

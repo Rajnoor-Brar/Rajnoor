@@ -3,21 +3,10 @@
 
 home:
   timing:
-    anim_ttl_ms: 43200000      # 12h re-show TTL for hero + signature pulse
-    unwrite_delay: 3800        # delay before GTD paths start un-drawing
-    unwrite_interval: 600      # stagger between path un-draws
-    header_type_speed: 100     # ms/char for "I am Rajnoor"
-    line_type_speed: 20        # ms/char for the bio lines
-    now_reveal_delay: 900      # pause before the now-snippet fades in
-    pulse_delay: 600           # delay before signature discover-pulse
-    pulse_clear: 2600          # remove discover-pulse after animation
-
-spotlight:
-  toasts:
-    retry:       { message: "Retrying search",      duration: short, variant: info }
-    ready:       { message: "Search ready",         duration: short, variant: success }
-    slow:        { message: "Search took too long", duration: long,  variant: warning }
-    unavailable: { message: "Search unavailable",   duration: long,  variant: error }
+    anim_ttl_ms: 43200000      # the handwriting intro replays after 12 h
+    header_type_speed: 45      # ms per letter for the typed name
+    caret_rest: 700            # ms the caret stays after the last letter
+    fallback_margin: 1500      # ms after the intro's length before a timer ends it anyway
 
 console:
   panel_open_ms: 100           # stagger between panel open/close steps

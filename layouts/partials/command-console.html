@@ -2,7 +2,7 @@
      Context: the page. Behaviour: assets/js/console/*.js (loaded as
      js/console.js by baseof.html only when this partial is rendered).
      Destinations come from data/nav.yaml, shared with partials/margin.html. */}}
-<div id="command-console" tabindex="0" role="button" aria-label="Site navigation" aria-expanded="false">
+<div id="command-console" class="js-only" tabindex="0" role="button" aria-label="Site navigation" aria-expanded="false">
     <div id="signature-panel">
         {{ partial "signature.html" (dict "id" "signature" "animated" true) }}
     </div>
@@ -22,13 +22,13 @@
                 <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true"> light_mode </span>
             </button>
 
-            {{ if site.Params.features.shortcutHints }}
-            <button id="shortcuts-toggle" type="button" aria-label="Show keyboard shortcuts" class="action-item panel-item hover-grow">
-                <span class="material-symbols-rounded" aria-hidden="true">question_mark</span>
+            {{ if site.Params.features.spotlight }}
+            <button id="search-toggle" type="button" data-rj-spotlight aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (press /)" class="action-item panel-item hover-grow">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
             </button>
             {{ end }}
 
-            <div id="corner-picker" class="action-item panel-item" role="group" aria-label="Move signature to corner">
+            <div id="corner-picker" class="action-item panel-item" role="group" aria-label="Move signature to corner" title="Move the signature to a corner. The arrow keys do the same while it has focus.">
                 <button class="corner-picker__dot" data-corner="TL" type="button" aria-label="Move to top-left"></button>
                 <button class="corner-picker__dot" data-corner="TR" type="button" aria-label="Move to top-right"></button>
                 <button class="corner-picker__dot" data-corner="BL" type="button" aria-label="Move to bottom-left"></button>

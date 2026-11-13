@@ -28,7 +28,7 @@
     <meta name="author" content="Rajnoor Brar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "spotlight": {{ site.Params.features.spotlight }}, "spaRouter": {{ site.Params.features.spaRouter }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
+    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "spotlight": {{ site.Params.features.spotlight }}, "spaRouter": {{ site.Params.features.spaRouter }} }'>
 
     {{/* og:image — every page gets a build-time branded title card
          (see partials/og-image.html). */}}
@@ -66,11 +66,10 @@
     {{ $families := slice "Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600" }}
     {{ if or $isProject $isNotebook }}{{ $families = $families | append "Inconsolata:wght@400..700" }}{{ end }}
     <link href="{{ printf "https://fonts.googleapis.com/css2?family=%s&display=swap" (delimit $families "&family=") | safeURL }}" rel="stylesheet">
-    {{/* Icon fonts for the pill's action row (theme icon, "?" button) and the
-         shortcuts overlay. Only pages with the pill need them. */}}
+    {{/* Icon font for the pill's action row (theme icon, search). Only pages
+         with the pill need it. */}}
     {{ if eq $chrome "pill" }}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode,light_mode&display=block" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,100..600,0..1&icon_names=keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,question_mark,shift&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode,light_mode,search&display=block" />
     {{ end }}
 
     <link rel="icon" type="image/svg+xml" href="/favicon/keety_head.svg">
@@ -211,37 +210,6 @@
       </div>
     </div>
     {{ partial "assets/js.html" (dict "src" "js/spotlight.js" "defer" true) }}
-    {{ end }}
-
-    {{/* Shortcuts overlay: documents the pill's keys, so it ships with the pill. */}}
-    {{ if and (eq $chrome "pill") site.Params.features.shortcutHints }}
-    <div id="shortcuts-overlay" class="shortcuts-overlay" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
-      <div class="shortcuts-overlay__panel">
-        <h2 class="shortcuts-overlay__title">Keyboard shortcuts</h2>
-
-        <div class="shortcuts-overlay__section">
-          <p class="shortcuts-overlay__section-label">Everywhere</p>
-          <ul class="shortcuts-overlay__list">
-            <li><kbd>?</kbd><span>Show / hide this overlay</span></li>
-            <li><kbd>Esc</kbd><span>Close panels &amp; overlays</span></li>
-            <li><kbd>Alt</kbd> <kbd>T</kbd><span>Cycle theme</span></li>
-            {{ if site.Params.features.spotlight }}
-            <li><kbd><span class="material-symbols-rounded sym-hollow" aria-hidden="true">shift</span><span class="visually-hidden">Shift</span></kbd> <kbd>Space</kbd><span>Spotlight</span></li>
-            {{ end }}
-          </ul>
-        </div>
-
-        <div class="shortcuts-overlay__section">
-          <p class="shortcuts-overlay__section-label">Signature open</p>
-          <ul class="shortcuts-overlay__list">
-            <li><kbd><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_left</span><span class="visually-hidden">Left arrow</span></kbd> <kbd><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_right</span><span class="visually-hidden">Right arrow</span></kbd> <kbd><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_up</span><span class="visually-hidden">Up arrow</span></kbd> <kbd><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span><span class="visually-hidden">Down arrow</span></kbd><span>Move to corner</span></li>
-          </ul>
-        </div>
-
-        <button class="shortcuts-overlay__close" aria-label="Close shortcuts">✕</button>
-      </div>
-    </div>
-    {{ partial "assets/js.html" (dict "src" "js/shortcutHints.js" "defer" true) }}
     {{ end }}
 
     <div id="toast" aria-live="polite" aria-atomic="true"></div>

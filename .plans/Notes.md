@@ -96,6 +96,15 @@ Rejected: the content file's git date (it never changes); the newest date on the
 
 **N-34** · 2026-11-13 · **Deleted with the Credentials page:** the three `cred*` partials, `credentialsList`, `credScript.js`, `credStyle.css`, `nowStyle.css`, `data/labels.yaml`, the band colours, the credentials spacing tokens and the 32 logo files in `assets/resources/creds/` (nothing draws them now; they are in git history).
 
+**N-35** · 2026-11-13 · **Home is one static column** (`layouts/index.html`, replacing `homeHero.html`): name, two-sentence intro, featured projects (`featured: true`), links to every section, Now line. All of it is in the HTML; with scripts off it is a plain page.
+
+**N-36** · 2026-11-13 · **The handwriting intro is CSS over the finished page,** not a sequence that builds it. A tiny inline script adds `.hero-play` to `<html>` before first paint unless the intro was seen in the last 12 hours or reduced motion is on; under that class the words draw (1.1 s), hold until 1.4 s, fade (0.3 s) and the content fades in (0.4 s), so content is fully on screen at about 2.1 s. `homeScript.js` only adds skip (any key, click, wheel, touch), the typed name (caret stops when done) and the "seen" timestamp. Durations are `data/style.yaml › motion` (`hero-*`).
+Why: the old hero hid all content behind about 8 s of JavaScript. Rejected: keeping the typed bio lines (they repeated the intro).
+
+**N-37** · 2026-11-13 · **A timer ends the intro if the CSS animation stalls.** CSS animations only advance while the browser paints, so a tab opened in the background, or a stalled renderer, would otherwise show a blank page. The timer fires at the intro's length plus 1.5 s (`data/script.yaml › home.timing.fallback_margin`). Found because the browser pane, hidden, painted no frames and the content stayed invisible.
+
+**N-38** · 2026-11-13 · **The pill:** visible and resting at the first paint (no fade-in, R drawn); the `?` button is replaced by a search button; the corner mini-map's `title` names the arrow keys; hidden when scripts are off, since it cannot open without them. Removed: the shortcuts overlay (markup, `shortcutHints.js`, CSS, flag, `--z-hints`), the one-time "discover" pulse on the signature (and its `rj_signature_pulse_seen` key), the theme-change toast, the "Search ready / retrying / slow / unavailable" toasts (the search panel still says when the index fails to load, with a Retry button), and the unused `[data-rj-copy]` handler.
+
 ---
 
 ## Conventions

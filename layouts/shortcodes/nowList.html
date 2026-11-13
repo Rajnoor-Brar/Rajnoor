@@ -1,11 +1,7 @@
-{{/* Renders data/now.yaml. Off as a whole when params.features.now is false.
-     Variant (first argument):
-       "section"  the Now section on /about/ (margin label, lines, date)
-       "snippet"  the line on Home, linking to that section */}}
-{{ $variant := .Get 0 }}
+{{/* The Now section on /about/, from data/now.yaml: margin label, lines, date.
+     Off when params.features.now is false. (Home and /portfolio write their
+     own one-line versions in their templates.) */}}
 {{ if and site.Params.features.now site.Data.now.items }}
-
-{{ if eq $variant "section" }}
 <section class="sheet-section now" id="now" aria-labelledby="now-label">
   <h2 class="sheet-label m" id="now-label">Now</h2>
   <ul class="now__list">
@@ -18,19 +14,4 @@
   </ul>
   {{ with site.Data.now.updated }}<p class="now__updated">Updated {{ . }}.</p>{{ end }}
 </section>
-
-{{ else if eq $variant "snippet" }}
-<a id="now" class="about-now" href="/about/#now" aria-label="Now: what I am currently up to">
-  <div class="d-block">
-    {{ range $i, $item := first 3 site.Data.now.items }}
-    <span class="{{ if eq $i 0 }}d-inline{{ else }}d-none d-md-inline{{ end }}">
-      {{ if gt $i 0 }}<span class="now-sep">·</span>{{ end }}
-      <span class="now-snippet__item"{{ with $item.description }} title="{{ . }}"{{ end }}><em>{{ $item.verb }}</em> {{ $item.phrase | safeHTML }}</span>
-      <br class="d-inline d-md-none">
-    </span>
-    {{ end }}
-  </div>
-</a>
-{{ end }}
-
 {{ end }}

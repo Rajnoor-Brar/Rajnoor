@@ -1,4 +1,4 @@
-/* ── Controls — WCAG touch targets, shortcuts toggle, corner targets, hover-grow ─── */
+/* ── Controls — WCAG touch targets, search button, corner targets, hover-grow ─── */
 
 /* ── Touch target extension (WCAG 2.5.5 — minimum 44×44 px) ───────────────
    The visual size of these controls (~36 px) is intentional, so we don't
@@ -14,24 +14,19 @@
   background: transparent;
 }
 
-#shortcuts-toggle {
+#search-toggle {
   background-color: transparent !important;
   border: none;
   padding: 0;
-  font-size: 1.4rem;
   line-height: 1;
   color: var(--bs-body-color);
   touch-action: manipulation;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
   transition: text-shadow var(--motion-fast) ease, transform var(--motion-fast) ease;
 }
-#shortcuts-toggle .material-symbols-rounded {
-  font-variation-settings: 'wght' 300;
-}
-#shortcuts-toggle:hover {
-  text-shadow: var(--glow-sm);
-}
-html[data-bs-theme="dark"] #shortcuts-toggle:hover {
-  text-shadow: var(--glow-lg);
+#search-toggle:hover {
+  text-shadow: var(--glow-md);
 }
 
 #corner-targets {

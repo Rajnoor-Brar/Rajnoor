@@ -1,13 +1,11 @@
-# Home hero phrases for the home page.
-# typography: typed header + bio lines (shared by homeHero.html and homeScript.js).
-# calligraphy: SVG hand-lettered path data rendered by homeHero.html.
+# Home page words (layouts/index.html, assets/js/homeScript.js).
+# typography   the name line and the two-sentence intro under it
+# calligraphy  the hand-lettered intro words, as SVG path data
 
 typography:
   header: "I'm Rajnoor"
-  lines:
-    - "Mastering Physics at IIT Mandi"
-    - "while also exploring the depths of Mathematics and Computation as a personal venture"
-    - "I am a dedicated learner driven by a relentless pursuit of knowledge and a commitment to innovative thinking and scientific rigour."
+  # DRAFT: written for you to replace (.plans/Issues.md I-30).
+  intro: "I am a physics master's student at IIT Mandi. I build tools for simulating particle collisions, and write up the mathematics behind them."
 
 calligraphy:
   - id: "getting"

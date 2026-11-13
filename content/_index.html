@@ -1,5 +1,4 @@
 ---
-layout: default
 title: "Rajnoor"
 active_nav: "home"
 pageScript: "/js/homeScript.js"
@@ -8,21 +7,3 @@ url: "/"
 description: "Rajnoor Brar, physics master's student at IIT Mandi. Simulation tools for particle physics, and the mathematics behind them."
 ogTitle: "Physics student. Simulation tools for particle physics."
 ---
-<div id="hero" class="">
-
-    {{< homeHero >}}
-
-    {{< nowList "snippet" >}}
-
-    <!-- Progressive enhancement: the bio (#about) ships hidden and is revealed by
-         homeScript.js's typed-hero animation. Without JS it would stay invisible,
-         so reveal it statically and drop the intro calligraphy. Inert when JS is on. -->
-    <noscript><style>
-      #gtd-stage { display: none !important; }
-      #about { display: block !important; opacity: 1 !important; transform: none !important; }
-      #about .about-line { opacity: 1 !important; transform: none !important; }
-      #now.about-now { opacity: 1 !important; transform: none !important; }
-      #about-header.blink-cursor { animation: none !important; }
-    </style></noscript>
-
-</div>

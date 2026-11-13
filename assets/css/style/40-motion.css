@@ -1,20 +1,5 @@
 /* ── Motion — shared keyframes, card + page-content transitions, reduced-motion ─── */
 
-@keyframes writeStroke {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes rotateAnim {
   0%   { transform: rotate(0deg);   animation-timing-function: ease-in;  }
   50%  { transform: rotate(180deg); animation-timing-function: ease-out; }
@@ -35,24 +20,6 @@
 .icon-swap {
   animation: iconSwap var(--motion-slow) ease;
 }
-
-@keyframes discoverPulse {
-  0%   { box-shadow: 0 0 0    0 var(--my-theme-accent); }
-  35%  { box-shadow: 0 0 12px 0 var(--my-theme-accent); }
-  70%  { box-shadow: 0 0 6px  0 var(--my-theme-accent); }
-  100% { box-shadow: 0 0 0    0 transparent; }
-}
-/* #signature-panel has animation: fadeIn on the ID rule (specificity 1,0,0).
-   A plain .discover-pulse class (0,1,0) would lose the cascade and never run.
-   Combining ID + class (1,1,0) wins, and listing fadeIn with a negative delay
-   equal to its duration instantly completes it — keeping opacity at 1 via
-   the forwards fill — while discoverPulse runs freely on box-shadow. */
-#signature-panel.discover-pulse {
-  animation:
-    fadeIn var(--motion-signature-fade) ease-in-out calc(-1 * var(--motion-signature-fade)) forwards,
-    discoverPulse var(--motion-discover-pulse) ease-out 1;
-}
-
 
 .card {
   transition: box-shadow var(--motion-base) ease, transform var(--motion-base) ease;

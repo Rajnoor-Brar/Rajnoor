@@ -1,7 +1,7 @@
 /* ── About ──────────────────────────────────────────────────────────────────
    Plain text in the sheet's column: who, contact, Now. Section labels are
    .sheet-label (css/style/75-sheet.css). Markup: content/about.html and
-   shortcodes/nowList.html ("section"). */
+   shortcodes/nowList.html. */
 
 .about-page .page-head__title { margin-bottom: 1.25rem; }
 

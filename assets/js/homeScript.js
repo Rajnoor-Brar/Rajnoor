@@ -1,140 +1,91 @@
-function initHomePage() {
-  const timers = [];
-  const intervals = [];
-
-  const HERO = {{ site.Data.heroPhrases.typography | jsonify }};
+// Home: extras for the handwriting intro. The intro itself is CSS and runs
+// only while <html> has .hero-play (set by the inline script in
+// layouts/index.html, styled in assets/css/homeStyle.css). This script adds:
+//   - skip: any key, click, wheel or touch ends the intro at once
+//   - the name typed out as the content fades in; the caret stops when done
+//   - rj_hero_seen_at, so the intro is not replayed for 12 hours
+//   - a timer that ends the intro if the CSS animation stalls
+(function () {
   const T = {{ site.Data.script.home.timing | jsonify }};
+  const root = document.documentElement;
+  if (!root.classList.contains('hero-play')) return;
 
-  // Register cleanup so SPA nav can cancel before leaving
-  window.__registerCleanup(function () {
-    timers.forEach(clearTimeout);
-    intervals.forEach(clearInterval);
-    timers.length = 0;
-    intervals.length = 0;
-  });
+  const home = document.querySelector('.home');
+  const name = document.getElementById('home-name');
+  if (!home) { root.classList.remove('hero-play'); return; }
 
-  const gtdPaths = document.querySelectorAll(".gtd-path");
-  const about = document.getElementById("about");
-  const header = document.getElementById("about-header");
-  const lines = document.querySelectorAll(".about-line");
-  const nowBlock = document.getElementById("now");
+  let typeTimer = null;
+  let done = false;
+  const skipEvents = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
 
-  // Bio header/lines flip edge with the signature corner; the now-block is
-  // centered as a hero footer and stays put regardless of corner.
-  const nowHorz = localStorage.getItem("navHorz");
-  if (header) header.classList.add((nowHorz === "left") ? "right" : "left");
-
-  // Animation re-shows after a TTL (T.anim_ttl_ms). Stored as Date.now() in localStorage.
-  const isFresh = (key) => {
-    const t = parseInt(localStorage.getItem(key), 10);
-    return Number.isFinite(t) && (Date.now() - t) < T.anim_ttl_ms;
-  };
-  const stampFresh = (key) => {
-    try { localStorage.setItem(key, String(Date.now())); } catch (e) { /* quota/disabled — non-fatal */ }
-  };
-  const heroFresh = isFresh("rj_hero_seen_at");
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (heroFresh || reduceMotion) {
-    const gtdContainer = document.getElementById("gtd-stage");
-    if (gtdContainer) gtdContainer.classList.add("d-none");
-    if (about) {
-      about.classList.remove("d-none");
-      about.classList.add("visible");
+  function untype() {
+    clearInterval(typeTimer);
+    if (name && name.dataset.text) {
+      name.textContent = name.dataset.text;
+      name.classList.remove('home__name--typing');
     }
-    if (header) header.textContent = HERO.header;
-    lines.forEach((line, i) => {
-      line.classList.add("typed");
-      line.textContent = HERO.lines[i] || "";
-    });
-    if (nowBlock) nowBlock.classList.add("typed");
-    return;
   }
 
-  const unwriteDelay = T.unwrite_delay;
-  const unwriteInterval = T.unwrite_interval;
+  // End the intro: content fully shown, nothing animating.
+  function finish() {
+    if (done) return;
+    done = true;
+    untype();
+    root.classList.remove('hero-play');
+    skipEvents.forEach(function (type) { window.removeEventListener(type, finish, true); });
+    try { localStorage.setItem('rj_hero_seen_at', String(Date.now())); } catch (e) { /* non-fatal */ }
+  }
 
-  const unwriteGTD = () => {
-    gtdPaths.forEach((path) => {
-      const t = setTimeout(() => {
-        path.classList.remove("draw");
-        path.classList.add("undraw");
-      }, unwriteInterval);
-      timers.push(t);
-    });
+  function typeName() {
+    if (!name || done) return;
+    const text = name.textContent;
+    name.dataset.text = text;
+    const typed = document.createElement('span');
+    const rest = document.createElement('span');
+    typed.className = 'home__typed';
+    rest.className = 'home__untyped';
+    rest.textContent = text;
+    name.textContent = '';
+    name.append(typed, rest);
+    name.classList.add('home__name--typing');
 
-    const t2 = setTimeout(() => {
-      const gtdContainer = document.getElementById("gtd-stage");
-      if (gtdContainer) gtdContainer.classList.add("d-none");
-      startAboutTyping();
-    }, 3 * gtdPaths.length * unwriteInterval);
-    timers.push(t2);
-  };
-
-  const typeText = (element, text, speed, callback) => {
-    element.textContent = "";
     let i = 0;
-    const iv = setInterval(() => {
-      element.textContent += text.charAt(i);
-      i++;
-      if (i === text.length) {
-        clearInterval(iv);
-        intervals.splice(intervals.indexOf(iv), 1);
-        if (callback) callback();
+    typeTimer = setInterval(function () {
+      i += 1;
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
+      if (i >= text.length) {
+        clearInterval(typeTimer);
+        // Let the caret blink a moment at the end of the name, then stop it.
+        typeTimer = setTimeout(finish, T.caret_rest);
       }
-    }, speed || 80);
-    intervals.push(iv);
+    }, T.header_type_speed);
+  }
+
+  skipEvents.forEach(function (type) {
+    window.addEventListener(type, finish, { capture: true, passive: true });
+  });
+
+  // Safety net. The content is revealed by a CSS animation, and animations
+  // only advance while the browser paints frames; a page opened in a
+  // background tab, or a renderer that stalls, would otherwise sit blank.
+  // A timer runs regardless, so the content is never held back for longer
+  // than the intro's length plus a margin.
+  const cssTime = function (name) {
+    const v = getComputedStyle(root).getPropertyValue(name).trim();
+    const n = parseFloat(v);
+    if (!Number.isFinite(n)) return 0;
+    return v.endsWith('ms') ? n : n * 1000;
   };
+  const introLength = cssTime('--motion-hero-hold') + cssTime('--motion-hero-out') + cssTime('--motion-hero-in');
+  setTimeout(finish, introLength + T.fallback_margin);
 
-  const startAboutTyping = () => {
-    if (!about) return;
-    about.classList.remove("d-none");
-    about.classList.add("visible");
-    typeText(header, HERO.header, T.header_type_speed, typeLinesSequentially);
-  };
-
-  const typeLinesSequentially = () => {
-    const texts = HERO.lines;
-    lines.forEach(line => line.textContent = "");
-
-    const typeNext = (i) => {
-      if (i >= lines.length) {
-        // Pause, then fade in the "now" snippet — a deliberate "by the way…"
-        const tNow = setTimeout(() => {
-          if (nowBlock) nowBlock.classList.add("typed");
-          stampFresh("rj_hero_seen_at");
-
-
-          // Discover-pulse on the signature pill only once per browser profile.
-          // Unlike the hero's timestamp, this marker deliberately never expires.
-          const signatureShown = localStorage.getItem("rj_signature_pulse_seen") !== null;
-          const pill = document.getElementById("signature-panel");
-          if (!signatureShown && pill && !reduceMotion) {
-            const tPulse = setTimeout(() => {
-              pill.classList.add("discover-pulse");
-              // Remove after the animation completes
-              const tClear = setTimeout(() => pill.classList.remove("discover-pulse"), T.pulse_clear);
-              timers.push(tClear);
-              stampFresh("rj_signature_pulse_seen");
-            }, T.pulse_delay);
-            timers.push(tPulse);
-          }
-        }, T.now_reveal_delay);
-        timers.push(tNow);
-        return;
-      }
-      lines[i].classList.add("typed");
-      typeText(lines[i], texts[i], T.line_type_speed, () => typeNext(i + 1));
-    };
-    typeNext(0);
-  };
-
-  timers.push(setTimeout(unwriteGTD, unwriteDelay));
-}
-
-// Run immediately on SPA re-entry; wait for DOM on first hard load
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initHomePage);
-} else {
-  initHomePage();
-}
+  // The content's fade-in starts after the words have gone.
+  home.addEventListener('animationstart', function (e) {
+    if (e.target === home && e.animationName === 'heroIn') typeName();
+  });
+  home.addEventListener('animationend', function (e) {
+    // No name to type (or typing already over): the fade-in ending is the end.
+    if (e.target === home && e.animationName === 'heroIn' && !typeTimer) finish();
+  });
+})();
