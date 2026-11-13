@@ -1,0 +1,124 @@
+# Notes: decisions log
+
+What was decided, when, and why. Newest at the bottom. Open work lives in `Issues.md`; this file only records decisions so nobody re-argues them.
+
+Format: **N-nn** · date · decision. Then why, and what was rejected.
+
+---
+
+## Site redesign (started 2026-11-13)
+
+Source documents: `site_audit/` (the audit), `site_redesign/design_plan.md` (design, revision 2), `site_redesign/working_plan.md` (phases).
+
+**N-01** · 2026-11-13 · **Rethink the site rather than repair it** ("Path 2" in `site_audit/12-verdict.md`).
+Why: the audit found the site minimalist in content and heavy in mechanism. Rejected: Path 1, keeping the design and polishing it.
+
+**N-02** · 2026-11-13 · **The site is not a single page.** The one-sheet "preprint" layout from revision 1 becomes `/portfolio`, a pseudo-CV to send to people.
+Why: you were not excited by a one-page site. Rejected: revision 1's home-as-whole-site.
+
+**N-03** · 2026-11-13 · **Three sections: Home, Work, About, plus `/portfolio`.** Credentials and Now stop being pages.
+Rejected: keeping today's five pages; adding Notebook as a fourth section now.
+
+**N-04** · 2026-11-13 · **Home keeps the handwriting hero**, trimmed to about 2 s and skippable, followed by intro and work links.
+Rejected: plain intro with no animation (my recommendation); collision-event hero; signature-as-hero.
+
+**N-05** · 2026-11-13 · **Navigation: signature pill on Home, margin column on every other page.**
+Rejected: margin everywhere (my recommendation); pill everywhere; plain top row. Known cost: two navigation systems (see I-11 context in `Issues.md` and `design_plan.md` §9).
+
+**N-06** · 2026-11-13 · **Look: margin with sidenotes, and Spectral as the only text face.** Colours stay as today.
+Rejected by you: paper/blackboard palette, signature at the foot of the page.
+
+**N-07** · 2026-11-13 · **`/portfolio` is a web page that prints**, built from the data files.
+Rejected: a committed PDF (second copy to maintain); screen-only page.
+
+**N-08** · 2026-11-13 · **`/portfolio` lists projects, papers, education and exam ranks, technical skills and languages. Every item has a YAML bool, `portfolio: true|false`, that decides whether it appears.**
+Skills and languages are plain lists (no dot meters, no band pills). edX certificates start with the flag off.
+
+**N-09** · 2026-11-13 · **Kept: corner moving and spotlight search. Removed: shortcuts overlay and article reading controls** (text-size and figure-width sliders, TOC mode cycle).
+I recommended cutting corner moving to drag only; you kept all of it.
+
+**N-10** · 2026-11-13 · **Sidenotes are typeset only.** No handwritten notes, so no accent colour for them.
+
+**N-11** · 2026-11-13 · **The SPA router (D1) and project groups and tag filters (D2) are disabled, not deleted.** Their code and data stay in the repo behind feature flags, off.
+Why: you want the option to bring them back. My default had been to delete both. Scope: this applies to D1 and D2 only; other removals in the plan are still deletions unless you extend this rule. Tracked as I-01 and I-02.
+
+**N-12** · 2026-11-13 · **Defaults accepted without change:** D3 `/work/` URLs via Hugo permalinks with redirects; D4 colours unchanged plus a plot mat; D5 KaTeX stays in the browser; D6 Bootstrap CSS, icon fonts and font hosting as an optional last phase; D7 Now as a section on About plus a line on Home; D8 text theme switch at the foot of the margin; D9 `/cv/` redirects to `/portfolio/`.
+(You answered "no preference" on D4–D9 and did not select D3.)
+
+**N-13** · 2026-11-13 · **`.plans/Notes.md` and `.plans/Issues.md` are the running record**: decisions here, things to remove or clean later there.
+
+**N-14** · 2026-11-13 · **The margin folds below Bootstrap `lg` (992 px), not at 56rem as the design said.**
+Why: the project rule is Bootstrap breakpoints only. The sheet is 54.5rem wide, so `lg` is the first breakpoint that fits it.
+
+**N-15** · 2026-11-13 · **The margin theme switch has two states, not three.** It names the other mode ("Dark" on a light page). Choosing the mode your system already prefers stores `auto`, so the page follows the system again; choosing the other stores it explicitly. The pill on Home keeps the three-step icon cycle. Both write the same `theme` key.
+Why: a text switch cannot show "auto" without explaining it. Rejected: a three-word cycle in the margin.
+
+**N-16** · 2026-11-13 · **Page chrome is a front-matter choice: `chrome: pill | margin | none`.** Default is `pill` on Home and `margin` elsewhere; the 404 sets `none` (design plan, pages table).
+
+**N-17** · 2026-11-13 · **Pulled forward from phase 4 into phase 3:** deleting the page console, the text-size and figure-width sliders, the contents-mode cycle, the chapter strip and the scroll arc (markup, scripts, styles, `data/script.yaml › project.sliders`).
+Why: their markup left the article template in phase 3; keeping scripts and styles for elements that no longer exist for one phase had no benefit. Consequence: between phase 3 and phase 4 an article has no contents list.
+
+**N-18** · 2026-11-13 · **Navigation destinations live in `data/nav.yaml`, read by both the pill and the margin.** The pill's scripts are a separate bundle (`assets/js/console/` → `js/console.js`) loaded only where the pill is rendered. The nav words stay Projects / Credentials / About / Now until phases 5 and 6 create the pages that replace them.
+
+**N-19** · 2026-11-13 · **Article front matter: short `title`, the long sentence as `subtitle`, no `author`, no `longTitle`.** For Ellipsoidal Channel the old long title became the subtitle and the old subtitle ("A detailed analysis of Theory and Code") was dropped.
+Why: the h1 is the project's name; the sentence under it says what the article does. The old subtitle said nothing the title did not.
+
+**N-20** · 2026-11-13 · **"Revised" dates come from git** (`enableGitInfo`), with a front-matter `lastmod:` winning when set. Ellipsoidal Channel is pinned to 2026-06-04, its last text change; this redesign only changed its layout. Both workflows now fetch full history, which the dates need.
+Rejected: hand-written dates only (they go stale); git only (any reformatting commit would move the date).
+
+**N-21** · 2026-11-13 · **Sections are numbered by CSS, not in the content.** Every `<h2 id>` in an article is a section: the number hangs in the margin and the margin's contents list is built from the same headings at build time. A heading written "Short name: explanation" is listed by its short name.
+
+**N-22** · 2026-11-13 · **A section heading always starts below the margin head** (`clear: left`), so its hanging number cannot overlap the contents list. Cost: an article that goes straight from title to first heading shows a gap there on wide screens (I-26).
+
+**N-23** · 2026-11-13 · **Code colours now come from `data/colors.yaml › code`** (they were defined but never applied; Prism's light-only theme was showing in dark mode). Five unused tokens were removed: `page-color`, `page-border`, `code-color`, `subtitle-color`, `abstract-bg`.
+
+**N-24** · 2026-11-13 · **Project URLs are `/work/<file name>/`**, set by `permalinks` in `hugo.toml` with `:contentbasename`, so renaming a title never moves a URL. Ellipsoidal Channel keeps its hand-written slug (`/work/ellipsoidal-channel/`). Every old `/projects/…` address redirects through `aliases`; the three unpublished Lambda addresses redirect to `/work/`. The content folder is still `content/projects/` and the internal key is still `projects` (D3).
+
+**N-25** · 2026-11-13 · **Starting values for the new flags in `data/projects.yaml`:** `featured: true` for Heimdall and Brookhaven (the two the design shows on Home); `portfolio: true` for all three published projects. Yours to change (I-19).
+
+**N-26** · 2026-11-13 · **List order is unchanged and has one source**, `partials/project-order.html`: groups in data order, then weight. The flat list, the grouped view and an article's previous/next links all read it.
+
+**N-27** · 2026-11-13 · **`/portfolio` data model.** `data/portfolio.yaml` holds name, affiliation, the revised date, abstract, contact lines and the section list (order and margin labels). `data/credentials.yaml` is a list of sections with a `key` and a `type` (`publication`, `record`, `skill`, `language`); `show:` became `portfolio:`. An item is on the page only when its flag is true, and a section with nothing on is left out with its heading. A project also needs `show: true`, because the page links to it.
+Tested: turning one edX certificate on, LaTeX off and Brookhaven off changed exactly those three things.
+
+**N-28** · 2026-11-13 · **Skills and languages are plain two-column lists.** `level` and `band` are gone. A skill lists the projects it was `used_in` (links) and an optional `note`; a language has a `note`. I turned the old bands into words: Punjabi "native", Hindi "fluent", English "IELTS band 8" (you had rated English one step below Hindi; the test score says it more exactly). The IELTS certificate entry is therefore off, like the three edX ones.
+
+**N-29** · 2026-11-13 · **Wording changes I made in the data, for you to check:** "IIT GATE 2026" → "GATE 2026"; "AIR" → "All India Rank"; "B.Sc (Hons)" → "B.Sc. (Hons)"; "Matlab" → "MATLAB"; the 8.85 is labelled "CGPA"; exams are listed newest first; Heimdall's card sentence now ends "chained by one TOML file" (it stopped at "a TOML"). The paper title carries `<i>q</i>` instead of KaTeX markup, so `/portfolio` loads no math library.
+
+**N-30** · 2026-11-13 · **The date under the name is written by hand** (`data/portfolio.yaml › revised`). The page is built from data files, and Hugo has no git dates for those.
+Rejected: the content file's git date (it never changes); the newest date on the site (an article edit would move the CV's date).
+
+**N-31** · 2026-11-13 · **On paper `/portfolio` is one A4 page.** The margin, its labels and the signature are kept; navigation, Search and the theme switch are not. The contact lines move under the name and the Contact section is dropped; each project prints its address after its name. Print colours are named outright (black, gray), the same exception as the article print sheet.
+
+**N-32** · 2026-11-13 · **Margin labels are a shared component** (`.sheet-label` in `.sheet-section`, `75-sheet.css`), used by `/portfolio` and About. Below `lg` a label becomes a heading above its section.
+
+**N-33** · 2026-11-13 · **About is two paragraphs, Contact and Now.** The feature flag `nowPage` is renamed `now` and covers all three places Now appears (About, Home, the portfolio margin note); `nowExpanded` is deleted with the page it served. `/now/` redirects to `/about/`, `/credentials/` and `/cv/` to `/portfolio/`. Navigation is Work, About, Portfolio.
+
+**N-34** · 2026-11-13 · **Deleted with the Credentials page:** the three `cred*` partials, `credentialsList`, `credScript.js`, `credStyle.css`, `nowStyle.css`, `data/labels.yaml`, the band colours, the credentials spacing tokens and the 32 logo files in `assets/resources/creds/` (nothing draws them now; they are in git history).
+
+**N-35** · 2026-11-13 · **Home is one static column** (`layouts/index.html`, replacing `homeHero.html`): name, two-sentence intro, featured projects (`featured: true`), links to every section, Now line. All of it is in the HTML; with scripts off it is a plain page.
+
+**N-36** · 2026-11-13 · **The handwriting intro is CSS over the finished page,** not a sequence that builds it. A tiny inline script adds `.hero-play` to `<html>` before first paint unless the intro was seen in the last 12 hours or reduced motion is on; under that class the words draw (1.1 s), hold until 1.4 s, fade (0.3 s) and the content fades in (0.4 s), so content is fully on screen at about 2.1 s. `homeScript.js` only adds skip (any key, click, wheel, touch), the typed name (caret stops when done) and the "seen" timestamp. Durations are `data/style.yaml › motion` (`hero-*`).
+Why: the old hero hid all content behind about 8 s of JavaScript. Rejected: keeping the typed bio lines (they repeated the intro).
+
+**N-37** · 2026-11-13 · **A timer ends the intro if the CSS animation stalls.** CSS animations only advance while the browser paints, so a tab opened in the background, or a stalled renderer, would otherwise show a blank page. The timer fires at the intro's length plus 1.5 s (`data/script.yaml › home.timing.fallback_margin`). Found because the browser pane, hidden, painted no frames and the content stayed invisible.
+
+**N-38** · 2026-11-13 · **The pill:** visible and resting at the first paint (no fade-in, R drawn); the `?` button is replaced by a search button; the corner mini-map's `title` names the arrow keys; hidden when scripts are off, since it cannot open without them. Removed: the shortcuts overlay (markup, `shortcutHints.js`, CSS, flag, `--z-hints`), the one-time "discover" pulse on the signature (and its `rj_signature_pulse_seen` key), the theme-change toast, the "Search ready / retrying / slow / unavailable" toasts (the search panel still says when the index fails to load, with a Retry button), and the unused `[data-rj-copy]` handler.
+
+**N-39** · 2026-11-14 · **I-01 (router) and I-02 (groups, filters) stay switched off and kept**, as you decided in N-11. Phase 8 did not reopen that; it only made the router's styles compile out with its flag, as its script already did, so nothing of it ships while it is off.
+
+**N-40** · 2026-11-14 · **Removed as dead (no reference left anywhere):** colour tokens `bb-color-mode`, `my-gold`; font roles `my-font-subtitle`, `-nav`, `-button`, `-form`, `-lede`, `-caption`; motion `loader-fade`, `loader-reduced`; `z-critical`; `shadow-sm`; `glow-sm`, `glow-lg`; four toast variants; utilities `.nowrap`, `.flex-center`, `.truncate`; two empty asset folders. Kept although no stylesheet names it: `bs-body-bg` (Bootstrap's own CSS reads it) and `my-shadow-color` (the shadow tokens use it). Old storage keys in visitors' browsers (font size, contents mode and the like) are left alone: nothing reads them and they are a few bytes.
+
+**N-41** · 2026-11-14 · **Optional D5 (build-time math) and D6 (drop Bootstrap CSS, icon fonts → SVG, self-host fonts) not done.** They stay parked (I-09). Reason: each is a separate, riskier change with its own testing, and none blocks the redesign.
+
+## Revision 3 (2026-11-14)
+
+**N-42** · 2026-11-14 · **The redesign's look is dropped; the old site's structure and layouts come back.** Work continues on branch `classic`, started from `main`; branch `redesign` is kept as it is. Kept from the redesign: `/portfolio`, the article format with a margin contents panel, `/work/` addresses, Now inside About, and the non-visual fixes. Projects and Credentials merge into one page (gallery, then credentials). Home keeps the old hero and gains a faint fast-forward button. Plan: `site_redesign/revision_3.md`.
+Supersedes N-04 (trimmed hero), N-05 (margin navigation), N-06 (margin look and Spectral everywhere), N-09 (shortcuts overlay removal), N-35 to N-38 (new Home). The redesign's records above stay as history.
+
+---
+
+## Conventions
+
+- A decision that reverses an earlier one gets a new entry that names the one it replaces; the old entry is not edited.
+- Anything switched off but kept in the tree must have an entry in `Issues.md` with a condition for deleting or re-enabling it.
