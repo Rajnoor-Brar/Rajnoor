@@ -122,7 +122,7 @@
       {{ $article := dict
            "@context" "https://schema.org"
            "@type" "TechArticle"
-           "headline" (.Params.longTitle | default .Title)
+           "headline" .Title
            "description" (.Params.description | default "")
            "url" .Permalink
            "image" ($ogImage | absURL)

@@ -28,6 +28,7 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 ### I-04 · Lambda stub pages · open (unpublished 2026-11-13, files kept)
 - **What:** `content/projects/lambda/` (three stub pages) and its `show: false` entry in `projects.yaml`. Currently published and in the sitemap.
 - **Done:** `build: never` with cascade in `lambda/_index.html`; gone from the sitemap and the built site.
+- **Note (phase 4):** the three files still use the removed `longTitle` front-matter key; if they are republished, the long title should move to `subtitle`.
 - **Closes when:** deleted, or rewritten as history on the Heimdall page. Your call.
 
 ### I-05 · Notebook · parked
@@ -89,9 +90,9 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** `content/projects/Ellipsoidal_Channel.md` has `load("curves.txt", "~ascii")`; MATLAB's flag is `-ascii`.
 - **Closes when:** you confirm against your working script and the article is corrected or left.
 
-### I-17 · Wide equations overflow on phones · open (phase 4)
+### I-17 · Wide equations overflow on phones · closed 2026-11-13
 - **What:** the matrices in the Ellipsoidal article are wider than a phone column. They will scroll inside their own box; a readable version needs hand-chosen line breaks.
-- **Closes when:** each wide equation is checked at 375 px and broken or left to scroll on purpose.
+- **Closed by:** phase 4. At 375 px, 2 of the 19 display equations (the matrices) are wider than the column and scroll inside their own box; the page itself does not scroll sideways. They are left to scroll on purpose. Also fixed: the Markdown table in the same article was cut off at the page edge on phones; it now scrolls in its own box.
 
 ### I-18 · Never tested · open
 - **What:** Safari, Firefox, a real phone, a screen reader, print, widths above 1024 px, and animation timing (the audit's browser pane froze CSS animations).
@@ -133,3 +134,24 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 ### I-24 · "Search ready" toast still appears on first spotlight open · open (phase 7)
 - **What:** the design keeps toasts for failures only. The confirmation toasts go in phase 7.
 - **Closes when:** phase 7.
+
+### I-25 · "Revised" dates follow git · open
+- **What:** an article's "Revised" line is the date of the last commit that touched its file, unless `lastmod:` is set in its front matter (N-20). Any commit to the file moves the date, including a reformat. Heimdall and Brookhaven currently read 13 November 2026; Ellipsoidal Channel is pinned to 4 June 2026.
+- **Also:** a clone without full history gives every page the newest commit's date. Both workflows now set `fetch-depth: 0`; that change has not run on GitHub.
+- **Closes when:** you are happy with the dates shown, or pin each article with `lastmod:`.
+
+### I-26 · Ellipsoidal Channel has no abstract · open (yours to write)
+- **What:** Heimdall opens with "In short." and Brookhaven with "Abstract."; Ellipsoidal Channel goes from the title straight to "Introduction". On wide screens that leaves about 100 px of empty space between the title and the first heading, because headings start below the margin's contents list (N-22).
+- **Closes when:** it gets two or three sentences of abstract, or you accept the gap. The two run-in labels ("In short", "Abstract") could also be made the same word.
+
+### I-27 · Dark-mode plot mat not seen · open
+- **What:** in dark mode, article images get a light mat (`--my-mat`, new token) and a small border. The rule is in place but was not checked by eye: the browser pane was hidden during phase 4 and lazy-loaded images did not load in it.
+- **Closes when:** Brookhaven and Ellipsoidal Channel are looked at in dark mode. If the Ellipsoidal images are transparent PNGs the mat colour may need adjusting.
+
+### I-28 · Sidenotes exist but no article uses one · open
+- **What:** `{{< sidenote >}}…{{< /sidenote >}}` is built and tested (a throwaway page for the shortcode, injected markup for the layout at both widths). None of the three articles has a note yet; which sentences deserve one is your call.
+- **Closes when:** at least one real note is written and read in place.
+
+### I-29 · Phase 4 was checked by measurement, not by eye, below the first screen · open
+- **What:** the first screens of Heimdall were seen in light mode at desktop width. After that the browser pane was hidden, so the rest (Brookhaven, Ellipsoidal, dark mode, 375 px) was verified from computed styles and element positions: no sideways page scroll, nothing outside the text column, numbers and contents match, code colours applied. That catches breakage, not ugliness.
+- **Closes when:** the three articles are read through once in both themes at both widths.

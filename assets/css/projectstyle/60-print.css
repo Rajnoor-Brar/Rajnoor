@@ -14,7 +14,7 @@
   #nav-arc,
   #spotlight-overlay,
   #shortcuts-overlay,
-  .project-nav-quad,
+  .article-nav,
   .pg-code-copy,
   .pg-code-lang,
   .skip-link {
@@ -26,29 +26,19 @@
     color: black;
   }
 
-  /* Article surface → plain page, full width, no card framing */
-  .page {
+  /* One column on paper: the margin's contents go, the signature stays. */
+  .sheet {
+    max-width: none;
     padding: 0;
-    max-width: 100%;
   }
-  .header {
-    max-width: 100%;
-    margin-bottom: 1.5rem;
-  }
+  .sheet::before,
+  .sheet-head__contents { display: none; }
+  .m { float: none; width: auto; margin: 0; text-align: left; }
+  .article h2[id]::before { position: static; margin-right: 0.5em; }
   .article {
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    border: none;
-    background: transparent;
     color: black;
     font-size: 11pt;
     line-height: 1.5;
-    text-align: left;
-  }
-  .abstract {
-    background: transparent;
-    border: 1px solid gray;
   }
 
   /* Keep atomic blocks whole; don't strand headings at a page foot */
@@ -57,8 +47,7 @@
     page-break-inside: avoid;
   }
   h1, h2, h3,
-  .article h2, .article h3,
-  .section > .title, .sub-section > .title {
+  .article h2, .article h3 {
     break-after: avoid;
     page-break-after: avoid;
   }

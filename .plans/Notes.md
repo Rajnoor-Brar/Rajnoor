@@ -60,6 +60,18 @@ Why: their markup left the article template in phase 3; keeping scripts and styl
 
 **N-18** · 2026-11-13 · **Navigation destinations live in `data/nav.yaml`, read by both the pill and the margin.** The pill's scripts are a separate bundle (`assets/js/console/` → `js/console.js`) loaded only where the pill is rendered. The nav words stay Projects / Credentials / About / Now until phases 5 and 6 create the pages that replace them.
 
+**N-19** · 2026-11-13 · **Article front matter: short `title`, the long sentence as `subtitle`, no `author`, no `longTitle`.** For Ellipsoidal Channel the old long title became the subtitle and the old subtitle ("A detailed analysis of Theory and Code") was dropped.
+Why: the h1 is the project's name; the sentence under it says what the article does. The old subtitle said nothing the title did not.
+
+**N-20** · 2026-11-13 · **"Revised" dates come from git** (`enableGitInfo`), with a front-matter `lastmod:` winning when set. Ellipsoidal Channel is pinned to 2026-06-04, its last text change; this redesign only changed its layout. Both workflows now fetch full history, which the dates need.
+Rejected: hand-written dates only (they go stale); git only (any reformatting commit would move the date).
+
+**N-21** · 2026-11-13 · **Sections are numbered by CSS, not in the content.** Every `<h2 id>` in an article is a section: the number hangs in the margin and the margin's contents list is built from the same headings at build time. A heading written "Short name: explanation" is listed by its short name.
+
+**N-22** · 2026-11-13 · **A section heading always starts below the margin head** (`clear: left`), so its hanging number cannot overlap the contents list. Cost: an article that goes straight from title to first heading shows a gap there on wide screens (I-26).
+
+**N-23** · 2026-11-13 · **Code colours now come from `data/colors.yaml › code`** (they were defined but never applied; Prism's light-only theme was showing in dark mode). Five unused tokens were removed: `page-color`, `page-border`, `code-color`, `subtitle-color`, `abstract-bg`.
+
 ---
 
 ## Conventions

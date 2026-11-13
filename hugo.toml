@@ -3,6 +3,14 @@ languageCode = 'en-us'
 title = 'Rajnoor'
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
+# "Revised" dates on articles (and <lastmod> in the sitemap) come from the last
+# git commit that touched the file. A `lastmod:` in a page's front matter wins,
+# for pinning the date when a commit only reformats. CI must fetch full history
+# (fetch-depth: 0 in the workflows) or every page gets the newest commit's date.
+enableGitInfo = true
+
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date"]
 
 [outputs]
   home    = ["html", "json"]   # json: search index for spotlight (B3)

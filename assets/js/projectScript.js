@@ -102,11 +102,8 @@
   const article = document.querySelector('.article');
   if (!article) return;
 
-  const COPY_ICON  = '<i class="bi bi-clipboard" aria-hidden="true"></i>';
-  const DONE_ICON  = '<i class="bi bi-clipboard-check" aria-hidden="true"></i>';
-
   // Clipboard copy (async API + legacy textarea fallback) is provided globally by
-  // the script.js bundle as copyTextToClipboard() — reuse it instead of a duplicate.
+  // the script.js bundle as copyTextToClipboard().
 
   article.querySelectorAll('pre').forEach((pre) => {
     if (pre.querySelector('.pg-code-copy')) return; // idempotent on re-runs
@@ -124,17 +121,16 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pg-code-copy';
-    btn.setAttribute('aria-label', 'Copy code');
-    btn.innerHTML = COPY_ICON;
+    btn.textContent = 'Copy';
     btn.addEventListener('click', async () => {
       try {
         await copyTextToClipboard(code.innerText);
+        // The label itself confirms; a toast is kept for the failure only.
         btn.classList.add('copied');
-        btn.innerHTML = DONE_ICON;
-        if (typeof showToast === 'function') showToast('Code copied', { duration: 'short', variant: 'success' });
+        btn.textContent = 'Copied';
         setTimeout(() => {
           btn.classList.remove('copied');
-          btn.innerHTML = COPY_ICON;
+          btn.textContent = 'Copy';
         }, 1600);
       } catch (e) {
         if (typeof showToast === 'function') showToast('Copy failed', { duration: 'short', variant: 'warning' });

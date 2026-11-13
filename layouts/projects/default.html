@@ -1,3 +1,15 @@
+{{/* A project article, inside the margin shell (baseof.html, chrome: margin).
+
+     Front matter read here:
+       title     short name; the h1
+       subtitle  one sentence under the title (optional)
+       lastmod   optional; pins the "Revised" date. Without it the date of the
+                 last git commit that touched the file is used (hugo.toml).
+       language  optional default Prism language for code blocks without one
+
+     The margin gets the contents list (see "margin-contents" below). Section
+     numbers hang in the margin from CSS counters on the article's h2s
+     (projectstyle/20-article.css), so content files carry no numbering. */}}
 {{ define "main" }}
 
   {{- $ctx := partial "project-page-context.html" . -}}
@@ -6,72 +18,48 @@
        kept so re-enabling it needs no template change). */}}
   <div class="page-body">
 
-{{/* Article */}}
+  <article class="article{{ with .Params.language }} language-{{ . }}{{ end }}">
 
-  {{ with .Params.longTitle }}
-  <div class="page{{ with $.Params.language }} language-{{ . }}{{ end }} line-numbers">
-    <div class="header">
-      <div class="title">{{ . }}</div>
-      {{ with $.Params.subtitle }}<div class="subtitle">{{ . }}</div>{{ end }}
-      {{ with $.Params.author }}<div class="author">{{ . }}</div>{{ end }}
-    </div>
-    <div class="article">
-      {{ $.Content }}
-    </div>
-  </div>
-  {{ else }}
-  {{ .Content }}
-  {{ end }}
+    <header class="title-block">
+      <h1 class="title-block__title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="title-block__sub">{{ . }}</p>{{ end }}
+      {{ if not .Lastmod.IsZero }}
+      <p class="title-block__meta">Revised <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
+      {{ end }}
+    </header>
 
-  {{/* ── Four-button bottom nav: outer = prev/next project across the
-      gallery, inner = prev/next chapter within current bundle.
-      Skipped entirely when there is nowhere to navigate (lone visible
-      project, single chapter) — otherwise the placeholder row reserves
-      a tall empty band beneath the article. ── */}}
+    {{ .Content }}
+
+  </article>
+
+  {{/* Previous / next: plain links. Chapters first on a multi-page project,
+       then the neighbouring projects in list order. */}}
   {{ if or $ctx.projPrev $ctx.projNext $ctx.chapterPrev $ctx.chapterNext }}
-  <nav class="project-nav-quad" aria-label="Project navigation">
-    {{ if $ctx.projPrev }}
-    <a class="project-nav-quad__btn project-nav-quad__btn--outer-prev"
-      href="{{ $ctx.projPrev.RelPermalink }}"
-      aria-label="Previous project: {{ $ctx.projPrev.Title }}">
-      <span class="project-nav-quad__arrow" aria-hidden="true">«</span>
-      <span class="project-nav-quad__label truncate">{{ $ctx.projPrev.Title }}</span>
-    </a>
-    {{ else }}<span class="project-nav-quad__btn project-nav-quad__btn--placeholder" aria-hidden="true"></span>{{ end }}
-
-    {{ if $ctx.chapterPrev }}
-    <a class="project-nav-quad__btn project-nav-quad__btn--inner-prev"
-      href="{{ $ctx.chapterPrev.RelPermalink }}"
-      aria-label="Previous chapter: {{ $ctx.chapterPrev.Title }}">
-      <span class="project-nav-quad__arrow" aria-hidden="true">‹</span>
-      <span class="project-nav-quad__label truncate">{{ $ctx.chapterPrev.Title }}</span>
-    </a>
-    {{ else if $ctx.isPartOfMultipageProject }}<span class="project-nav-quad__btn project-nav-quad__btn--placeholder" aria-hidden="true"></span>{{ end }}
-
-    {{ if $ctx.chapterNext }}
-    <a class="project-nav-quad__btn project-nav-quad__btn--inner-next"
-      href="{{ $ctx.chapterNext.RelPermalink }}"
-      aria-label="Next chapter: {{ $ctx.chapterNext.Title }}">
-      <span class="project-nav-quad__label truncate">{{ $ctx.chapterNext.Title }}</span>
-      <span class="project-nav-quad__arrow" aria-hidden="true">›</span>
-    </a>
-    {{ else if $ctx.isPartOfMultipageProject }}<span class="project-nav-quad__btn project-nav-quad__btn--placeholder" aria-hidden="true"></span>{{ end }}
-
-    {{ if $ctx.projNext }}
-    <a class="project-nav-quad__btn project-nav-quad__btn--outer-next"
-      href="{{ $ctx.projNext.RelPermalink }}"
-      aria-label="Next project: {{ $ctx.projNext.Title }}">
-      <span class="project-nav-quad__label truncate">{{ $ctx.projNext.Title }}</span>
-      <span class="project-nav-quad__arrow" aria-hidden="true">»</span>
-    </a>
-    {{ else }}<span class="project-nav-quad__btn project-nav-quad__btn--placeholder" aria-hidden="true"></span>{{ end }}
+  <nav class="article-nav" aria-label="More projects">
+    {{ if or $ctx.chapterPrev $ctx.chapterNext }}
+    <p class="article-nav__row">
+      {{ with $ctx.chapterPrev }}<a class="article-nav__prev" rel="prev" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> {{ .Title }}</a>{{ end }}
+      {{ with $ctx.chapterNext }}<a class="article-nav__next" rel="next" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+    </p>
+    {{ end }}
+    {{ if or $ctx.projPrev $ctx.projNext }}
+    <p class="article-nav__row">
+      {{ with $ctx.projPrev }}<a class="article-nav__prev" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> <span class="visually-hidden">Previous project: </span>{{ .Title }}</a>{{ end }}
+      {{ with $ctx.projNext }}<a class="article-nav__next" href="{{ .RelPermalink }}"><span class="visually-hidden">Next project: </span>{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+    </p>
+    {{ end }}
   </nav>
   {{ end }}
+
   </div>{{/* .page-body */}}
 {{ end }}
 
-{{/* Chapters of a multi-page project, listed in the margin under the nav.
-     (Section contents join them here in phase 4.) */}}
+{{/* ── Margin: chapters (multi-page projects) and this page's sections ──────
+     Sections are read from the rendered content at build time: every
+     <h2 id="…"> becomes a numbered entry. The numbers match the ones CSS hangs
+     beside the headings because both count h2s in document order. A heading
+     that reads "Short name: longer explanation" is listed by its short name;
+     the full text stays in the link's title. */}}
 {{ define "margin-contents" }}
   {{- $ctx := partial "project-page-context.html" . -}}
   {{ if $ctx.isPartOfMultipageProject }}
@@ -82,6 +70,19 @@
       <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
       {{ end }}
     </ul>
+  </nav>
+  {{ end }}
+
+  {{- $sections := findRESubmatch `(?s)<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>` .Content -}}
+  {{ if ge (len $sections) 2 }}
+  <nav class="sheet-head__contents" aria-label="On this page">
+    <ol>
+      {{- range $i, $m := $sections }}
+      {{- $full := index $m 2 | plainify | htmlUnescape | strings.TrimSpace }}
+      {{- $short := index (split $full ":") 0 | strings.TrimSpace }}
+      <li><a href="#{{ index $m 1 }}"{{ if ne $short $full }} title="{{ $full }}"{{ end }}><span class="sheet-head__num">{{ add $i 1 }}</span> {{ $short }}</a></li>
+      {{- end }}
+    </ol>
   </nav>
   {{ end }}
 {{ end }}
