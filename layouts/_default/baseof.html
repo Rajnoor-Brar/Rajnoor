@@ -27,8 +27,8 @@
     <link rel="canonical" href="{{ .Permalink }}">
     <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "scrollArc": {{ site.Params.features.scrollArc }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
 
-    {{/* og:image — project pages get a build-time branded title card; other
-         pages fall back to the site mark (see partials/og-image.html). */}}
+    {{/* og:image — every page gets a build-time branded title card
+         (see partials/og-image.html). */}}
     {{ $og := partial "og-image.html" . }}
     {{ $ogImage := $og.url }}
     {{ $ogIsCard := $og.isCard }}
@@ -223,7 +223,6 @@
           {{ block "main" . }}{{ .Content }}{{ end }}
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous" defer></script>
 
     {{ if $needsLibs }}
     <script defer data-lib="katex-js" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>

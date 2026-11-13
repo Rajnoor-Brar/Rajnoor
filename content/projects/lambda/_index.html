@@ -5,6 +5,14 @@ longTitle: "Lambda — Reconstruction Pipeline"
 active_nav: "projects"
 pageScript: "/js/projectScript.js"
 pageStyle: "/css/projectstyle.css"
+# Unpublished: stub pages (Issues.md I-04). Remove this block to build them again.
+build:
+  render: never
+  list: never
+cascade:
+  - build:
+      render: never
+      list: never
 description: "A multi-threaded ROOT/Pythia framework for Λ-baryon reconstruction. Pipeline: probe events → analysis callbacks → record histograms."
 
 ---

@@ -3,4 +3,13 @@ title: "Notebook"
 active_nav: "notebook"
 pageStyle: "/css/notebookStyle.css"
 description: "Field notes on physics, math, and computation."
+# Unpublished until there are real entries (Issues.md I-05). Remove this block
+# and set params.features.notebook = true to build the section again.
+build:
+  render: never
+  list: never
+cascade:
+  - build:
+      render: never
+      list: never
 ---
