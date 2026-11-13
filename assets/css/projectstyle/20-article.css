@@ -81,7 +81,7 @@
 }
 
 .katex {
-    font-size: 0.8em;
+    font-size: 1em;
     white-space: normal !important;
 }
 
@@ -100,6 +100,7 @@
 
 .header .subtitle {
     font-family: var(--my-font-subtitle);
+    font-style: italic;
     font-size: clamp(1.25rem, 2.5vw, 1.5rem);
     color: var(--subtitle-color);
 }
@@ -113,9 +114,9 @@
 .article {
     font-family: var(--my-font-article);
     font-size: var(--rj-article-fs, 1.1rem);
-    text-align: justify;
-    hyphens: auto; /* justify without hyphenation opens word-spacing rivers */
-    color:var(--my-black);
+    text-align: left;
+    hyphens: manual;
+    line-height: 1.6;
     overflow-x: auto;
     word-wrap: break-word;
     white-space: normal;
@@ -273,10 +274,14 @@ pre[class*="language-"] {
     background-color: var(--code-color);
     border-radius: 0.5rem;
     overflow-x: auto;
-    font-size: 0.7em;
+    font-family: var(--my-font-code);
+    font-size: 0.84em;
     text-shadow: none;
 }
+/* Prism's theme sets its own font-family on these selectors; restate the
+   site's code font at the same specificity so it actually applies. */
 code[class*="language-"], :not(pre)>code[class*="language-"]{
+    font-family: var(--my-font-code);
     padding-inline: 4px;
     background-color: var(--code-color);
     color:var(--my-black);
@@ -367,9 +372,9 @@ code[class*="language-"], :not(pre)>code[class*="language-"]{
     top: 0.45rem;
     right: 2.6rem;
     font-family: var(--my-font-ui);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-style: italic;
+    text-transform: lowercase;
     color: var(--my-gray-1);
     user-select: none;
     pointer-events: none;

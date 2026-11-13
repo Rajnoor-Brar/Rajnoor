@@ -39,7 +39,8 @@
 
 .about-page__lede {
   font-family: var(--my-font-lede);
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   color: var(--my-gray-2);
   margin: 0;
 }

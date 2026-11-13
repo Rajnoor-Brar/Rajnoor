@@ -95,7 +95,7 @@
 .project-group__title {
     font-family: var(--my-font-title);
     font-size: clamp(1.25rem, 3vw, 1.75rem);
-    font-weight: 300;
+    font-weight: 400;
     color: var(--bs-body-color);
     margin-bottom: 0.25rem;
     padding-bottom: 0.5rem;
@@ -114,9 +114,8 @@
 /* ── Filter chips ───────────────────────────────────────────────────────── */
 .filter-chip {
     font-family: var(--my-font-ui);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
     padding: 0.3rem 0.85rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--my-border-color);

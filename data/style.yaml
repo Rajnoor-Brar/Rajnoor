@@ -1,24 +1,27 @@
 # Non-colour design tokens injected into CSS via resources.ExecuteAsTemplate.
 # Colour tokens live in data/colors.yaml.
 
+# One text family (Spectral) and one monospace (Inconsolata). The role tokens
+# below all resolve to my-font-title; they are kept so a role can be
+# re-pointed in one place without touching the stylesheets.
 fonts:
   - token: my-font-title
     typeface: '"Spectral", serif'
 
   - token: my-font-subtitle
-    typeface: '"Instrument Serif", serif'
+    typeface: 'var(--my-font-title)'
 
   - token: my-font-subtitle-alt
-    typeface: '"Edu SA Beginner", cursive'
+    typeface: 'var(--my-font-title)'
 
   - token: my-font-article
-    typeface: '"Slabo 27px", serif'
+    typeface: 'var(--my-font-title)'
 
   - token: my-font-article-alt
-    typeface: '"Quicksand", sans-serif'
+    typeface: 'var(--my-font-title)'
 
   - token: my-font-ui
-    typeface: '"Montserrat", sans-serif'
+    typeface: 'var(--my-font-title)'
 
   - token: my-font-code
     typeface: '"Inconsolata", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'

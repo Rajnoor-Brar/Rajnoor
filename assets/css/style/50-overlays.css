@@ -89,10 +89,9 @@
 
 .spotlight-overlay__kind {
   font-family: var(--my-font-ui);
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  font-size: 0.8125rem;
+  font-style: italic;
+  text-transform: lowercase;
   color: var(--my-gray-1);
   background: var(--my-silver-1);
   border-radius: var(--radius-sm);
@@ -119,7 +118,7 @@
   color: var(--my-error);
   cursor: pointer;
   font-family: var(--my-font-ui);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   padding: 0.15rem 0.6rem;
   margin-left: 0.4rem;
   transition: opacity var(--motion-fast) ease;
