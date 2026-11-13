@@ -1,28 +1,41 @@
 ---
 layout: default
 title: "About Rajnoor"
+description: "Who I am, how to reach me, and what I am doing now."
 active_nav: "about"
 pageStyle: "/css/aboutStyle.css"
-url: "/about"
-description: "About me, plus links."
+url: "/about/"
+aliases:
+  - /now/
 ---
 <article class="about-page">
 
-  <header class="about-page__header">
-    <h1 class="page-head__title">About</h1>
-    <p class="about-page__lede">
-      Master's student in Physics at IIT Mandi. I write code and crunch numbers as well.
-    </p>
-  </header>
+  <h1 class="page-head__title">About</h1>
 
-  <section class="about-links" aria-label="Find me elsewhere">
-    <ul>
-      <li><a href="https://github.com/Rajnoor-Brar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/rajnoor" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href="mailto:rajnoor@proton.me">Email</a></li>
-      <li><a href="https://www.instagram.com/rajnoorbrar" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-    </ul>
+  <p>
+    I am a master's student in physics at IIT Mandi. Most of what I build is
+    for particle physics: tools that run Monte Carlo event generators, and
+    studies that test them against measured data.
+  </p>
+  <p>
+    Before this I studied at Lovely Professional University, where I
+    co-authored two papers on how intense laser beams focus themselves in
+    plasma. I like writing up the mathematics behind my work, and some of that
+    is <a href="/work/">on this site</a>. The short version of all of it is
+    the <a href="/portfolio/">portfolio</a>.
+  </p>
+
+  <section class="sheet-section" id="contact" aria-labelledby="contact-label">
+    <h2 class="sheet-label m" id="contact-label">Contact</h2>
+    <p>
+      Write to me at <a href="mailto:rajnoor@proton.me">rajnoor@proton.me</a>.
+      My code is on <a href="https://github.com/Rajnoor-Brar">GitHub</a>, and I
+      am on <a href="https://www.linkedin.com/in/rajnoor">LinkedIn</a> and
+      <a href="https://www.instagram.com/rajnoorbrar">Instagram</a>.
+    </p>
   </section>
+
+  {{< nowList "section" >}}
 
   <p class="about-credits">&copy; 2026 Rajnoor. All rights reserved.</p>
 

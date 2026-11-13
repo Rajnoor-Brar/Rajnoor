@@ -42,8 +42,9 @@ enableGitInfo = true
 
 [params.features]
   notebook           = false
-  nowPage            = true
-  nowExpanded        = false
+  # Now: the section on /about/, the line on Home, the margin note on
+  # /portfolio (data/now.yaml).
+  now                = true
   spotlight          = true
   shortcutHints      = true
   # Switched off, code kept (see .plans/Issues.md I-01). While false,

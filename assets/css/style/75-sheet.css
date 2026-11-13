@@ -5,6 +5,7 @@
    .sheet        the centred column: left padding = margin + gutter
    .m            anything that lives in the margin: floated into that padding
    .sheet-head   signature, nav words, Search, page contents (is also .m)
+   .sheet-label  a section's name in the margin (is also .m), in .sheet-section
    .sheet-foot   theme switch, at the foot of the margin
 
    Below lg the margin folds into a row at the top and .m items drop inline. */
@@ -151,6 +152,22 @@
   padding-top: 0.3rem;
 }
 
+/* ── Margin label: a section's name, beside its first line (also .m).
+      .sheet-section clears earlier margin items so the two always line up. */
+.sheet-section {
+  clear: left;
+  margin-top: 2.25rem;
+}
+
+.sheet-label {
+  font-family: var(--my-font-ui);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--my-gray-2);
+  padding-top: 0.2rem;   /* drops the label onto the first text baseline */
+}
+
 /* ── Page head: the h1 of a list-style page ───────────────────────────────── */
 
 .page-head {
@@ -232,6 +249,17 @@ html[data-bs-theme="light"] .sheet-foot__to-light { display: none; }
     padding: 0 0 0 0.8rem;
     border-left: 1px solid var(--my-gray-1);
     font-size: 0.9375rem;
+  }
+
+  /* Folded: the label is a heading above its section */
+  .sheet-section { margin-top: 2rem; }
+  .sheet-label {
+    font-family: var(--my-font-title);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--my-black);
+    padding-top: 0;
+    margin-bottom: 0.5rem;
   }
 
   .sheet-foot {

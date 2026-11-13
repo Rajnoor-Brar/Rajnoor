@@ -130,7 +130,7 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** since phase 3 the `?` overlay and its script ship only with the pill, because it documents the pill's keys. It is deleted in phase 7 (N-09).
 - **Closes when:** phase 7 removes it.
 
-### I-23 · Subpages are in the margin shell but still carry old page designs · open (phases 4–6)
+### I-23 · Subpages are in the margin shell but still carry old page designs · closed 2026-11-13 (phase 6)
 - **What:** the article keeps its bordered panel and centred title; the project list keeps cards, groups and the filter toggle; Credentials and Now still exist as pages; the nav words are still Projects / Credentials / About / Now.
 - **Closes when:** phases 4 (articles), 5 (work list) and 6 (portfolio, About) land.
 
@@ -158,3 +158,19 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 ### I-29 · Phase 4 was checked by measurement, not by eye, below the first screen · open
 - **What:** the first screens of Heimdall were seen in light mode at desktop width. After that the browser pane was hidden, so the rest (Brookhaven, Ellipsoidal, dark mode, 375 px) was verified from computed styles and element positions: no sideways page scroll, nothing outside the text column, numbers and contents match, code colours applied. That catches breakage, not ugliness.
 - **Closes when:** the three articles are read through once in both themes at both widths.
+
+### I-30 · Drafted copy on About and `/portfolio` · blocked on you
+- **What:** I wrote the two About paragraphs (`content/about.html`) and the portfolio abstract (`data/portfolio.yaml › abstract`) from what the site already says. They are drafts in your voice, not yours. Also check N-28 and N-29: the language words, "CGPA", and the renamed exam titles are my readings of your data.
+- **Closes when:** you have rewritten or approved them.
+
+### I-31 · Print checked in headless Chrome only · open
+- **What:** `/portfolio` prints to one A4 page in Chrome's PDF output. Not tried: Safari, Firefox, a real printer, Letter paper. Chrome's PDF showed a thin gray strip at the foot of the page; it comes from a page background, which browsers leave out of a normal print, and I did not track it down.
+- **Closes when:** printed once from the browser you actually use.
+
+### I-32 · The CV grows past one page silently · open
+- **What:** nothing warns when `/portfolio` spills onto a second page. With today's flags it fills about 90% of one page; turning the four certificates on will probably push it over.
+- **Closes when:** you accept two pages, or trim after adding items.
+
+### I-33 · Home still shows the old Now line and layout · phase 7
+- **What:** the Now line on Home now links to `/about/#now` but keeps its old styling and inline style block; Home is rebuilt in phase 7.
+

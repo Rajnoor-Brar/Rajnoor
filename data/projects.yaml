@@ -5,7 +5,7 @@
 #              front matter are honoured)
 #   show       false hides the project everywhere
 #   featured   true lists it on Home
-#   portfolio  true lists it on /portfolio
+#   portfolio  true lists it on /portfolio (it must also have show: true)
 #   weight     order within its group
 #   group      slug of an entry in `groups`
 #   tags       shown as plain text on the work list; search uses them too
@@ -46,7 +46,7 @@ projects:
     cardImage_light: "/resources/Heimdall/card_light.svg"
     cardImage_dark: "/resources/Heimdall/card_dark.svg"
     cardTitle: "Heimdall"
-    cardText: "A runner for Monte Carlo studies in particle physics: generators, Rivet and plots as supervised processes, chained by a TOML"
+    cardText: "A runner for Monte Carlo studies in particle physics: generators, Rivet and plots as supervised processes, chained by one TOML file"
 
   - slug: brookhaven
     path: /projects/brookhaven

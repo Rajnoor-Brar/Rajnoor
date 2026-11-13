@@ -13,7 +13,6 @@
 items:
   - { key: home,        label: Home,        href: "/",             id: home-nav, home: true }
   - { key: projects,    label: Work,        href: "/work/",        id: project-nav }
-  - { key: credentials, label: Credentials, href: "/credentials/", id: cred-nav }
   - { key: about,       label: About,       href: "/about/",       id: about-nav }
+  - { key: portfolio,   label: Portfolio,   href: "/portfolio/",   id: portfolio-nav }
   - { key: notebook,    label: Notebook,    href: "/notebook/",    id: notebook-nav, feature: notebook }
-  - { key: now,         label: Now,         href: "/now/",         id: now-nav,      feature: nowPage }

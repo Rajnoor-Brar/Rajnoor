@@ -28,7 +28,7 @@
     <meta name="author" content="Rajnoor Brar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "spaRouter": {{ site.Params.features.spaRouter }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
+    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "spotlight": {{ site.Params.features.spotlight }}, "spaRouter": {{ site.Params.features.spaRouter }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
 
     {{/* og:image — every page gets a build-time branded title card
          (see partials/og-image.html). */}}
@@ -53,8 +53,6 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     {{ $activeNav := .Params.active_nav | default "" }}
     {{ $isHome := eq $activeNav "home" }}
-    {{ $isAbout := eq $activeNav "about" }}
-    {{ $isNow := eq $activeNav "now" }}
     {{ $isProject := eq $activeNav "projects" }}
     {{ $isNotebook := eq .Section "notebook" }}
     {{/* Page chrome — which navigation the page gets:
@@ -81,10 +79,9 @@
     <link rel="apple-touch-icon" href="/favicon/keety_head_256.png">
 
     {{/* KaTeX + Prism are article-page concerns — don't ship them to home /
-         about / now / 404. Credentials stays in: publication titles and
-         abstracts carry inline math. The data-lib keys are read by the SPA
+         about / portfolio / 404. The data-lib keys are read by the SPA
          router (60-spa-navigation.js, switched off) to lazy-inject them. */}}
-    {{ $needsLibs := or $isProject $isNotebook (eq $activeNav "credentials") }}
+    {{ $needsLibs := or $isProject $isNotebook }}
     {{ if $needsLibs }}
     <link rel="stylesheet" data-lib="prism-css" href="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/themes/prism.min.css" integrity="sha512-/mZ1FHPkg6EKcxo0fKXF51ak6Cr2ocgDi5ytaTBjsQZIH/RNs6GF6+oId/vPe3eJB836T36nXwVh/WBl/cWT4w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" data-lib="katex-css" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">

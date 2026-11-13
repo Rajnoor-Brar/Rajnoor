@@ -99,7 +99,7 @@
     const p = path.replace(/[?#].*/, '');
     if (p === '/' || p === '') return 'home';
     const first = p.replace(/^\//, '').split('/')[0];
-    const map = { projects: 'projects', notebook: 'notebook', about: 'about', now: 'now', credentials: 'credentials' };
+    const map = { projects: 'projects', notebook: 'notebook', about: 'about', portfolio: 'portfolio' };
     return map[first] || '';
   }
 

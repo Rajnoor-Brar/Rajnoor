@@ -5,7 +5,6 @@
          projects' `show` lives in data/projects.yaml — see lookup below)
        - skip the 404 page
        - skip empty pages (no description and no title)
-       - skip /now/ when the nowPage feature flag is off
        - skip notebook section when the notebook feature flag is off
 */}}
 
@@ -45,7 +44,6 @@
   {{ if eq $show false }}{{ $skip = true }}{{ end }}
   {{ if eq $p.RelPermalink "/404.html" }}{{ $skip = true }}{{ end }}
   {{ if and (not $p.Params.description) (not $p.Title) }}{{ $skip = true }}{{ end }}
-  {{ if and (eq $p.RelPermalink "/now/") (not site.Params.features.nowPage) }}{{ $skip = true }}{{ end }}
   {{ if and (eq $p.Section "notebook") (not site.Params.features.notebook) }}{{ $skip = true }}{{ end }}
   {{ if not $skip }}
     {{ $entries = $entries | append (dict "page" $p "tags" $tags "image" $image "weight" $weight) }}

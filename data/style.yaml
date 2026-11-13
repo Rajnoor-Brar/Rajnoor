@@ -101,11 +101,3 @@ glows:
     value: 'var(--my-theme-accent) 0 0 4px'
   - size: lg
     value: 'var(--my-theme-accent) 0 0 8px'
-
-# Credentials-page spacing knobs (read directly by assets/css/credStyle.css via
-# ExecuteAsTemplate, emitted as page-scoped --cred-* custom properties). Tune the
-# breathing room of the surfaced cards and the skill-pill row here.
-credentials:
-  card_gap: '3rem'        # gap between certificate / publication cards
-  card_padding: '0.9rem'  # internal padding inside each card (Bootstrap p-2 was 0.5rem)
-  skill_gap: '0.75rem'    # gap between skill pills

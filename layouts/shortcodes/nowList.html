@@ -1,39 +1,26 @@
-{{/* Renders data/now.yaml. Variant: "full" (page list) or "snippet" (home slice). */}}
+{{/* Renders data/now.yaml. Off as a whole when params.features.now is false.
+     Variant (first argument):
+       "section"  the Now section on /about/ (margin label, lines, date)
+       "snippet"  the line on Home, linking to that section */}}
 {{ $variant := .Get 0 }}
+{{ if and site.Params.features.now site.Data.now.items }}
 
-{{ if eq $variant "full" }}
-<div class="now-page">
-
-  <header class="now-header mb-5">
-    <h1 class="now-title">Now</h1>
-    {{ with site.Data.now.updated }}
-    <p class="now-updated">Updated <time>{{ . }}</time>.</p>
-    {{ end }}
-  </header>
-
-  <ul class="now-items list-unstyled">
+{{ if eq $variant "section" }}
+<section class="sheet-section now" id="now" aria-labelledby="now-label">
+  <h2 class="sheet-label m" id="now-label">Now</h2>
+  <ul class="now__list">
     {{ range site.Data.now.items }}
-    <li class="now-item__row">
-      {{ if .description }}
-      <details class="now-item__details"{{ if site.Params.features.nowExpanded }} open{{ end }}>
-        <summary class="now-item__summary">
-          <span class="now-item__verb"><em>{{ .verb }}</em></span>
-          <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
-        </summary>
-        <p class="now-item__description">{{ .description }}</p>
-      </details>
-      {{ else }}
-      <span class="now-item__verb"><em>{{ .verb }}</em></span>
-      <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
-      {{ end }}
+    <li class="now__item">
+      <span class="now__line"><i>{{ .verb }}</i> {{ .phrase | safeHTML }}</span>
+      {{ with .description }}<span class="now__desc">{{ . }}</span>{{ end }}
     </li>
     {{ end }}
   </ul>
-</div>
+  {{ with site.Data.now.updated }}<p class="now__updated">Updated {{ . }}.</p>{{ end }}
+</section>
 
 {{ else if eq $variant "snippet" }}
-  {{ if site.Params.features.nowPage }}
-<a id="now" class="about-now" href="/now/" aria-label="Now — what I'm currently up to">
+<a id="now" class="about-now" href="/about/#now" aria-label="Now: what I am currently up to">
   <div class="d-block">
     {{ range $i, $item := first 3 site.Data.now.items }}
     <span class="{{ if eq $i 0 }}d-inline{{ else }}d-none d-md-inline{{ end }}">
@@ -44,5 +31,6 @@
     {{ end }}
   </div>
 </a>
-  {{ end }}
+{{ end }}
+
 {{ end }}

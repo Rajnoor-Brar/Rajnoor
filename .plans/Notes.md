@@ -78,6 +78,24 @@ Rejected: hand-written dates only (they go stale); git only (any reformatting co
 
 **N-26** · 2026-11-13 · **List order is unchanged and has one source**, `partials/project-order.html`: groups in data order, then weight. The flat list, the grouped view and an article's previous/next links all read it.
 
+**N-27** · 2026-11-13 · **`/portfolio` data model.** `data/portfolio.yaml` holds name, affiliation, the revised date, abstract, contact lines and the section list (order and margin labels). `data/credentials.yaml` is a list of sections with a `key` and a `type` (`publication`, `record`, `skill`, `language`); `show:` became `portfolio:`. An item is on the page only when its flag is true, and a section with nothing on is left out with its heading. A project also needs `show: true`, because the page links to it.
+Tested: turning one edX certificate on, LaTeX off and Brookhaven off changed exactly those three things.
+
+**N-28** · 2026-11-13 · **Skills and languages are plain two-column lists.** `level` and `band` are gone. A skill lists the projects it was `used_in` (links) and an optional `note`; a language has a `note`. I turned the old bands into words: Punjabi "native", Hindi "fluent", English "IELTS band 8" (you had rated English one step below Hindi; the test score says it more exactly). The IELTS certificate entry is therefore off, like the three edX ones.
+
+**N-29** · 2026-11-13 · **Wording changes I made in the data, for you to check:** "IIT GATE 2026" → "GATE 2026"; "AIR" → "All India Rank"; "B.Sc (Hons)" → "B.Sc. (Hons)"; "Matlab" → "MATLAB"; the 8.85 is labelled "CGPA"; exams are listed newest first; Heimdall's card sentence now ends "chained by one TOML file" (it stopped at "a TOML"). The paper title carries `<i>q</i>` instead of KaTeX markup, so `/portfolio` loads no math library.
+
+**N-30** · 2026-11-13 · **The date under the name is written by hand** (`data/portfolio.yaml › revised`). The page is built from data files, and Hugo has no git dates for those.
+Rejected: the content file's git date (it never changes); the newest date on the site (an article edit would move the CV's date).
+
+**N-31** · 2026-11-13 · **On paper `/portfolio` is one A4 page.** The margin, its labels and the signature are kept; navigation, Search and the theme switch are not. The contact lines move under the name and the Contact section is dropped; each project prints its address after its name. Print colours are named outright (black, gray), the same exception as the article print sheet.
+
+**N-32** · 2026-11-13 · **Margin labels are a shared component** (`.sheet-label` in `.sheet-section`, `75-sheet.css`), used by `/portfolio` and About. Below `lg` a label becomes a heading above its section.
+
+**N-33** · 2026-11-13 · **About is two paragraphs, Contact and Now.** The feature flag `nowPage` is renamed `now` and covers all three places Now appears (About, Home, the portfolio margin note); `nowExpanded` is deleted with the page it served. `/now/` redirects to `/about/`, `/credentials/` and `/cv/` to `/portfolio/`. Navigation is Work, About, Portfolio.
+
+**N-34** · 2026-11-13 · **Deleted with the Credentials page:** the three `cred*` partials, `credentialsList`, `credScript.js`, `credStyle.css`, `nowStyle.css`, `data/labels.yaml`, the band colours, the credentials spacing tokens and the 32 logo files in `assets/resources/creds/` (nothing draws them now; they are in git history).
+
 ---
 
 ## Conventions
