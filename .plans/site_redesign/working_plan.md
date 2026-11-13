@@ -2,7 +2,7 @@
 
 Design: `design_plan.md` (revision 2). Audit behind it: `.plans/site_audit/`.
 Decisions log: `.plans/Notes.md`. Things to remove or clean later: `.plans/Issues.md`.
-Status (2026-11-13): **phase 0 in progress.** Pending work committed on `main` (`25f4d1b2`, not pushed). Branch `redesign` created. PR build check written (`.github/workflows/build-check.yml`), not yet committed or run on GitHub. Phases 1–8 not started.
+Status (2026-11-13): **phases 0–2 done locally on branch `redesign`; phase 3 in progress.** Nothing is pushed (your instruction: keep commits local; the branch was pushed once by mistake, then the remote branch was deleted and PR #2 closed). `main` has one local commit ahead of origin (`25f4d1b2`, Heimdall/Brookhaven). The PR build check is committed but has never run on GitHub.
 
 ## Before anything
 

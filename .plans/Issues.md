@@ -25,13 +25,15 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** `window.__registerCleanup` in `30-command-console-core.js` and its callers in `spotlight.js`, `homeScript.js`, `projectScript.js`. Harmless with full page loads, but dead.
 - **Closes when:** I-01 is resolved either way.
 
-### I-04 · Lambda stub pages · open (unpublish in phase 1)
+### I-04 · Lambda stub pages · open (unpublished 2026-11-13, files kept)
 - **What:** `content/projects/lambda/` (three stub pages) and its `show: false` entry in `projects.yaml`. Currently published and in the sitemap.
-- **Closes when:** unpublished in phase 1; then deleted, or rewritten as history on the Heimdall page. Your call.
+- **Done:** `build: never` with cascade in `lambda/_index.html`; gone from the sitemap and the built site.
+- **Closes when:** deleted, or rewritten as history on the Heimdall page. Your call.
 
 ### I-05 · Notebook · parked
 - **What:** `content/notebook/`, `layouts/notebook/`, `notebookStyle.css`; flag off but pages still built.
-- **Closes when:** unpublished in phase 1; launched when there are three real entries.
+- **Done:** unpublished 2026-11-13 (`build: never` with cascade in `notebook/_index.html`).
+- **Closes when:** launched when there are three real entries (remove the block and set `features.notebook = true`).
 
 ---
 
@@ -45,9 +47,9 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** `redesign-proto` (added during this work, serves the repo root on port 8097) goes when I-06 closes. A pre-existing entry, `aman`, serves `/tmp` on port 8099 and looks unrelated to this site.
 - **Closes when:** `redesign-proto` removed with the prototype; you confirm whether `aman` is needed.
 
-### I-08 · Bootstrap JS bundle appears unused · open (phase 1)
+### I-08 · Bootstrap JS bundle appears unused · closed 2026-11-13
 - **What:** `bootstrap.bundle.min.js` in `baseof.html`. No `bootstrap.*` call or `data-bs-toggle/target/dismiss` found by search.
-- **Closes when:** confirmed unused at runtime on every page, then removed.
+- **Closed by:** phase 1. Removed; filters, spotlight, theme and the article page checked in the browser with no console errors.
 
 ### I-09 · Bootstrap CSS, three icon fonts, Google Fonts CDN · parked (phase 8, optional; D6)
 - **Closes when:** replaced by a small utilities file, inline SVG icons and self-hosted fonts, or you decide to leave them.
@@ -78,8 +80,9 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 
 ### I-15 · No build check on pull requests · open (written, not yet proven)
 - **What:** CI builds only on push to `main`, which also deploys. A template error reaches the live site.
-- **Done so far (2026-11-13):** `.github/workflows/build-check.yml` on branch `redesign`: builds on pull requests to `main` with read-only permissions, never deploys, then checks that seven key output files exist and are not empty. YAML parses; the same build and file check pass locally. Not committed, not run on GitHub.
-- **Closes when:** the file is committed and pushed, and a pull request from `redesign` shows a green run.
+- **Done so far (2026-11-13):** `.github/workflows/build-check.yml`, committed on `redesign`: builds on pull requests to `main` with read-only permissions, never deploys, then checks that seven key output files exist and are not empty. YAML parses; the same build and file check pass locally.
+- **Not proven:** it has never completed a run on GitHub. Commits stay local by your instruction, so this stays unverified until you push.
+- **Closes when:** a pull request from `redesign` shows a green run.
 - **Limit:** it only guards changes that go through a pull request. A direct push to `main` still deploys unchecked, as today.
 
 ### I-16 · `~ascii` in the Ellipsoidal article · blocked on you
@@ -110,3 +113,11 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - Build-time math rendering (D5).
 - A real collision event from Heimdall on the home page.
 - Now generated from repository activity.
+
+### I-20 · A closed pull request and its commits remain on GitHub · open
+- **What:** on 2026-11-13 the `redesign` branch was pushed and draft PR #2 opened before your "don't push" arrived. The PR is closed and the remote branch deleted, but GitHub keeps a closed PR and its commits reachable (including `.plans/` as it was then, and the Heimdall/Brookhaven commit).
+- **Closes when:** you accept that, or ask GitHub support to remove the PR. Nothing further can be done from here.
+
+### I-21 · About page may depend on an entrance animation to be readable · open (phase 6)
+- **What:** in a hidden browser tab the About page stayed faded out. Probably the same frozen-animation artefact as the pill, but content should not start invisible.
+- **Closes when:** About is rebuilt in the margin shell with no entrance animation.
