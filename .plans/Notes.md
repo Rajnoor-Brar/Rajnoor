@@ -47,6 +47,19 @@ Why: you want the option to bring them back. My default had been to delete both.
 
 **N-13** · 2026-11-13 · **`.plans/Notes.md` and `.plans/Issues.md` are the running record**: decisions here, things to remove or clean later there.
 
+**N-14** · 2026-11-13 · **The margin folds below Bootstrap `lg` (992 px), not at 56rem as the design said.**
+Why: the project rule is Bootstrap breakpoints only. The sheet is 54.5rem wide, so `lg` is the first breakpoint that fits it.
+
+**N-15** · 2026-11-13 · **The margin theme switch has two states, not three.** It names the other mode ("Dark" on a light page). Choosing the mode your system already prefers stores `auto`, so the page follows the system again; choosing the other stores it explicitly. The pill on Home keeps the three-step icon cycle. Both write the same `theme` key.
+Why: a text switch cannot show "auto" without explaining it. Rejected: a three-word cycle in the margin.
+
+**N-16** · 2026-11-13 · **Page chrome is a front-matter choice: `chrome: pill | margin | none`.** Default is `pill` on Home and `margin` elsewhere; the 404 sets `none` (design plan, pages table).
+
+**N-17** · 2026-11-13 · **Pulled forward from phase 4 into phase 3:** deleting the page console, the text-size and figure-width sliders, the contents-mode cycle, the chapter strip and the scroll arc (markup, scripts, styles, `data/script.yaml › project.sliders`).
+Why: their markup left the article template in phase 3; keeping scripts and styles for elements that no longer exist for one phase had no benefit. Consequence: between phase 3 and phase 4 an article has no contents list.
+
+**N-18** · 2026-11-13 · **Navigation destinations live in `data/nav.yaml`, read by both the pill and the margin.** The pill's scripts are a separate bundle (`assets/js/console/` → `js/console.js`) loaded only where the pill is rendered. The nav words stay Projects / Credentials / About / Now until phases 5 and 6 create the pages that replace them.
+
 ---
 
 ## Conventions

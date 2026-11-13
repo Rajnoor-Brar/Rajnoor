@@ -8,8 +8,8 @@
 @media print {
   /* Drop all fixed/interactive chrome */
   #command-console,
-  #page-console,
-  #scroll-arc,
+  .sheet-head__nav,
+  .sheet-foot,
   #toast,
   #nav-arc,
   #spotlight-overlay,

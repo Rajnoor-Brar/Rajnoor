@@ -1,0 +1,210 @@
+/* ── Sheet — the margin shell for every page except Home ──────────────────────
+   One margin, one hairline rule, one text column. Markup: baseof.html
+   (chrome: margin) + partials/margin.html.
+
+   .sheet        the centred column: left padding = margin + gutter
+   .m            anything that lives in the margin: floated into that padding
+   .sheet-head   signature, nav words, Search, page contents (is also .m)
+   .sheet-foot   theme switch, at the foot of the margin
+
+   Below lg the margin folds into a row at the top and .m items drop inline. */
+
+#page-container.has-sheet {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+}
+
+.sheet {
+  --sheet-margin: 11rem;
+  --sheet-gutter: 2.5rem;
+  --sheet-measure: 38rem;
+  --sheet-pad: 1.5rem;
+
+  position: relative;
+  min-height: 100vh;
+  max-width: calc(var(--sheet-margin) + var(--sheet-gutter) + var(--sheet-measure) + 2 * var(--sheet-pad));
+  margin: 0 auto;
+  padding: 5rem var(--sheet-pad) 5rem calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter));
+  font-family: var(--my-font-ui);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Floats in the margin must not hang out of the sheet's bottom edge. */
+.sheet::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* The margin rule */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter) / 2);
+  width: 1px;
+  background: var(--my-border-color);
+}
+
+.m {
+  float: left;
+  clear: left;
+  width: var(--sheet-margin);
+  margin: 0 0 0 calc(-1 * (var(--sheet-margin) + var(--sheet-gutter)));
+  text-align: right;
+}
+
+/* ── Margin head ──────────────────────────────────────────────────────────── */
+
+.sheet-head {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--bs-body-color);
+}
+
+.sheet-head__sign {
+  display: block;
+  width: 6.5rem;
+  margin: 0 0 0.75rem auto;
+}
+
+.sheet-head__signature {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.signature-path {
+  fill: none;
+  stroke: var(--my-black);
+  stroke-width: 60px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-head ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: inherit;   /* projectstyle sets a bare `ul { text-align: left }` */
+}
+
+.sheet-head li + li { margin-top: 0.15rem; }
+
+.sheet-head a,
+.sheet-head__search,
+.sheet-foot__theme {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.sheet-head a:hover,
+.sheet-head__search:hover,
+.sheet-foot__theme:hover {
+  text-decoration: underline;
+}
+
+.sheet-head [aria-current] { font-style: italic; }
+
+.sheet-head__search,
+.sheet-foot__theme {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Page contents, written by a page's "margin-contents" block */
+.sheet-head__contents {
+  margin-top: 1.4rem;
+  color: var(--my-gray-2);
+}
+
+/* ── Page head: the h1 of a list-style page ───────────────────────────────── */
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.page-head__title {
+  font-family: var(--my-font-title);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--my-black);
+  margin: 0 0 0.5rem;
+}
+.page-head .page-head__title { margin-bottom: 0; }
+
+/* ── Margin foot: theme switch ────────────────────────────────────────────── */
+
+.sheet-foot {
+  position: absolute;
+  bottom: 2rem;
+  left: var(--sheet-pad);
+  width: var(--sheet-margin);
+  text-align: right;
+  font-size: 0.9375rem;
+  color: var(--my-gray-2);
+}
+
+/* The switch names the other mode. data-bs-theme is set before first paint. */
+html[data-bs-theme="dark"]  .sheet-foot__to-dark  { display: none; }
+html[data-bs-theme="light"] .sheet-foot__to-light { display: none; }
+
+/* ── Below lg: the margin folds into the page ─────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  .page-head__title { font-size: 2rem; }
+
+  .sheet {
+    max-width: calc(var(--sheet-measure) + 2 * var(--sheet-pad));
+    padding: 1.25rem var(--sheet-pad) 2.5rem;
+  }
+  .sheet::before { display: none; }
+
+  .m {
+    float: none;
+    width: auto;
+    margin: 0;
+    text-align: left;
+  }
+
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--my-border-color);
+  }
+  .sheet-head__sign { width: 5.5rem; margin: 0; }
+  .sheet-head ul { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; }
+  .sheet-head li + li { margin-top: 0; }
+  /* Taller tap targets for the nav words on touch screens */
+  .sheet-head__nav a,
+  .sheet-head__search,
+  .sheet-foot__theme { display: inline-block; padding-block: 0.3rem; }
+  .sheet-head__contents { display: none; }
+
+  .sheet-foot {
+    position: static;
+    width: auto;
+    margin-top: 3rem;
+    text-align: left;
+  }
+}

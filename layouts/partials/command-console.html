@@ -1,0 +1,40 @@
+{{/* The signature pill and its tray — Home's navigation (chrome: pill).
+     Context: the page. Behaviour: assets/js/console/*.js (loaded as
+     js/console.js by baseof.html only when this partial is rendered).
+     Destinations come from data/nav.yaml, shared with partials/margin.html. */}}
+<div id="command-console" tabindex="0" role="button" aria-label="Site navigation" aria-expanded="false">
+    <div id="signature-panel">
+        {{ partial "signature.html" (dict "id" "signature" "animated" true) }}
+    </div>
+
+    <div id="command-console-tray" class="hide">
+        <nav id="navigation-panel" class="command-panel hide" aria-label="Site">
+            {{- range site.Data.nav.items }}
+            {{- if or (not .feature) (index site.Params.features .feature) }}
+            <div class="nav-item panel-item hover-grow"><a class="nav-link" id="{{ .id }}" data-nav-key="{{ .key }}" href="{{ .href }}"><span class="nav-link__text">{{ .label }}</span></a></div>
+            {{- end }}
+            {{- end }}
+        </nav>
+
+        <div id="action-panel" class="command-panel hide">
+
+            <button id="theme-toggle" type="button" aria-label="Toggle theme" class="action-item panel-item hover-grow">
+                <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true"> light_mode </span>
+            </button>
+
+            {{ if site.Params.features.shortcutHints }}
+            <button id="shortcuts-toggle" type="button" aria-label="Show keyboard shortcuts" class="action-item panel-item hover-grow">
+                <span class="material-symbols-rounded" aria-hidden="true">question_mark</span>
+            </button>
+            {{ end }}
+
+            <div id="corner-picker" class="action-item panel-item" role="group" aria-label="Move signature to corner">
+                <button class="corner-picker__dot" data-corner="TL" type="button" aria-label="Move to top-left"></button>
+                <button class="corner-picker__dot" data-corner="TR" type="button" aria-label="Move to top-right"></button>
+                <button class="corner-picker__dot" data-corner="BL" type="button" aria-label="Move to bottom-left"></button>
+                <button class="corner-picker__dot" data-corner="BR" type="button" aria-label="Move to bottom-right"></button>
+            </div>
+
+        </div>
+    </div>
+</div>

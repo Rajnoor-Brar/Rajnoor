@@ -1,0 +1,23 @@
+{{/* The margin head — navigation on every page except Home (chrome: margin).
+     Context: the page. Rendered inside <header class="sheet-head m"> by
+     baseof.html, which adds the page's "margin-contents" block after it.
+
+     Holds: the signature (static, links Home), the nav words from
+     data/nav.yaml, and "Search". The theme switch sits at the foot of the
+     margin and is written by baseof.html. Styles: css/style/75-sheet.css. */}}
+{{- $activeNav := .Params.active_nav | default "" -}}
+<a class="sheet-head__sign" href="/" aria-label="Rajnoor, home">
+  {{ partial "signature.html" (dict "class" "sheet-head__signature") }}
+</a>
+<nav class="sheet-head__nav" aria-label="Site">
+  <ul>
+    {{- range site.Data.nav.items }}
+    {{- if and (not .home) (or (not .feature) (index site.Params.features .feature)) }}
+    <li><a href="{{ .href }}"{{ if eq .key $activeNav }} aria-current="{{ if eq $.RelPermalink .href }}page{{ else }}true{{ end }}"{{ end }}>{{ .label }}</a></li>
+    {{- end }}
+    {{- end }}
+    {{- if site.Params.features.spotlight }}
+    <li class="js-only"><button type="button" class="sheet-head__search" data-rj-spotlight aria-haspopup="dialog" aria-keyshortcuts="/" title="Search (press /)">Search</button></li>
+    {{- end }}
+  </ul>
+</nav>

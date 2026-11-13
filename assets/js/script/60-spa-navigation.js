@@ -1,4 +1,13 @@
 // ─── SPA Navigation ──────────────────────────────────────────────────────────
+// SWITCHED OFF, KEPT (.plans/Notes.md N-11, .plans/Issues.md I-01).
+// The whole file sits inside a build-time check on params.features.spaRouter:
+// while the flag is false nothing below reaches the built js/script.js and
+// every link is a normal page load.
+// Before switching it back on, read I-01. It has not been run since the margin
+// shell landed: it swaps #page-content only, but Home (signature pill) and the
+// other pages (margin) now have different chrome, and the console globals it
+// touches (commandConsoleEl, pinnedOpen, showTimeouts) exist on Home only.
+/* {{ if site.Params.features.spaRouter }} */
 (function () {
   let abortController = null;
   // Monotonic history index — lets popstate tell back from forward.
@@ -52,37 +61,6 @@
 
     return 'fade';
   }
-
-  function updateActiveNav(activeNavKey) {
-    document.querySelectorAll('.nav-link.active').forEach(el => el.classList.remove('active'));
-    const panel = document.getElementById('navigation-panel');
-    if (activeNavKey) {
-      const el = [...document.querySelectorAll('[data-nav-key]')]
-        .find(nav => nav.dataset.navKey === activeNavKey);
-      if (el) el.classList.add('active');
-      // refreshActiveRail reads .nav-link.active + applies --y-offset
-      if (typeof refreshActiveRail === 'function') refreshActiveRail();
-    } else if (panel) {
-      panel.style.setProperty('--active-shown', '0');
-    }
-  }
-
-  // Hover rail: glides to whichever nav-item the pointer is over
-  document.addEventListener('mouseover', (e) => {
-    const item = e.target.closest('#navigation-panel .nav-item');
-    const panel = document.getElementById('navigation-panel');
-    if (!item || !panel) return;
-    panel.style.setProperty('--hover-y', item.offsetTop + 'px');
-    panel.style.setProperty('--hover-shown', '1');
-  });
-  document.addEventListener('mouseout', (e) => {
-    const panel = document.getElementById('navigation-panel');
-    if (!panel) return;
-    // Hide when leaving panel entirely
-    if (e.target.closest('#navigation-panel') && !e.relatedTarget?.closest('#navigation-panel')) {
-      panel.style.setProperty('--hover-shown', '0');
-    }
-  });
 
   // KaTeX/Prism are page-gated in baseof.html (only article pages ship them).
   // When an SPA hop lands on a page that declares a data-lib asset this
@@ -138,8 +116,10 @@
       try { window.__pageCleanup(); } catch (e) { console.error('pageCleanup error:', e); }
       window.__pageCleanup = null;
     }
-    clearAllTimeouts(showTimeouts);
-    clearAllTimeouts(hideTimeouts);
+    if (typeof showTimeouts !== 'undefined') {   // console bundle is Home-only
+      clearAllTimeouts(showTimeouts);
+      clearAllTimeouts(hideTimeouts);
+    }
 
     // Separate path+search from hash fragment
     let urlHash = '';
@@ -230,7 +210,7 @@
     }
 
     document.title = doc.title;
-    updateActiveNav(newContent.dataset.activeNav);
+    if (typeof updateActiveNav === 'function') updateActiveNav(newContent.dataset.activeNav);
 
     if (restoreScrollY != null) {
       window.scrollTo(0, restoreScrollY);
@@ -262,8 +242,6 @@
     });
 
     // Post-nav housekeeping (runs while animations play)
-    syncPageConsoleCorner();
-    if (typeof window.__initScrollArc === 'function') window.__initScrollArc();
     if (typeof window.__initImages === 'function') window.__initImages(content);
 
     if (pushState) {
@@ -297,7 +275,8 @@
       document.body.appendChild(script);
     }
 
-    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    if (typeof commandConsoleEl !== 'undefined' && commandConsoleEl &&
+        window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
       const collapseTimer = setTimeout(() => {
         pinnedOpen = false;
         commandConsoleEl.blur();
@@ -335,10 +314,5 @@
 
   // Stamp initial history entry so popstate works on first back
   history.replaceState({ url: location.pathname, scrollY: 0, idx: 0 }, '', location.pathname);
-
-  // Apply active nav on initial load (replaces the removed inline script)
-  document.addEventListener('DOMContentLoaded', () => {
-    const activeNav = document.getElementById('page-content')?.dataset.activeNav;
-    updateActiveNav(activeNav);
-  });
 }());
+/* {{ end }} */

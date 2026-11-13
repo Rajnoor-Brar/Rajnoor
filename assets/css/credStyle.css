@@ -516,3 +516,11 @@ html[data-bs-theme="dark"] {
     }
     .cred-skill-row .skill-badge__note  { order: 3; white-space: normal; }
 }
+
+/* ── Inside the margin shell: one card per row in the text column ───────────
+   (The page is replaced by /portfolio in phase 6.) */
+.cred-page .card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}

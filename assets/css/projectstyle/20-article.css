@@ -65,10 +65,10 @@
     display: flex;
     width: 100%;
     flex-direction: column;
-    max-width: 98vw;
+    max-width: 100%;
     justify-content: center;
-    align-items: center;
-    padding: 2em 1em;
+    align-items: stretch;
+    padding: 0;
 }
 
 .katex-display {
@@ -87,7 +87,7 @@
 
 .header {
     text-align: center;
-    max-width: 80%;
+    max-width: 100%;
     margin-bottom: 1em;
 }
 
@@ -125,8 +125,8 @@
     border: 1px solid var(--my-border-color);
     border-radius: 0.25em;
     padding: 2em;
-    margin: 4px;
-    max-width: 85%;
+    margin: 0;
+    max-width: 100%;
 }
 
 .abstract {

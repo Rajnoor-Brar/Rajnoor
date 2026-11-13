@@ -63,7 +63,17 @@
   transform: translateY(-2px);
 }
 
-/* ── SPA page transitions ─────────────────────────────────────────────────────
+/* ── Page-to-page cross-fade ──────────────────────────────────────────────────
+   Pages load normally (the SPA router is switched off). Browsers that support
+   cross-document view transitions fade between same-site pages; the rest just
+   load. :root carries an explicit background (00-foundations.css) so the fade
+   has no dark flash. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(root) { animation-duration: var(--motion-base); }
+
+/* ── SPA page transitions (router switched off; kept with it, Issues.md I-01) ───────────────────────────────────────────────────
    Three-phase sequence per navigation:
      1. Old content exits  + arc draws in   (page-leaving class)
      2. DOM swap

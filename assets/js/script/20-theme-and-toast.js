@@ -1,12 +1,74 @@
 // __________________________________________________________________________________________________________________
 // ============================================== Theme Toggle Functions ==============================================
+// Two controls share this code, and a page has at most one of them:
+//   #theme-toggle / #theme-icon — the icon button in the signature pill (Home).
+//     Cycles light → dark → auto.
+//   #theme-switch — the text switch at the foot of the margin (every other page).
+//     Two states; see themeSwitchEventMaker().
+// Both write the same localStorage key, `theme` (light | dark | auto).
 const themeToggleBtn = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
+const themeSwitchBtn = document.getElementById("theme-switch");
 
 // Guard: skip icon-swap animation on the initial load call from setAutoTheme()
 let themeAnimReady = false;
 
+// Start-up, on every page. The inline script in <head> has already set
+// data-bs-theme before first paint; this syncs the icon, the browser-chrome
+// colour and the auto-mode listener, then wires whichever control exists.
+document.addEventListener("DOMContentLoaded", function () {
+    let savedTheme = localStorage.getItem("theme");
+    if (!savedTheme) {  localStorage.setItem("theme", "auto");  savedTheme = "auto";  }
+
+    // Set icon immediately so there's no wrong-icon flash on initial load.
+    // setAutoTheme() → updateAutoTheme() handles its own icon; set explicit ones here.
+    if      (savedTheme === "dark" ) { if (themeIcon) themeIcon.innerText = "dark_mode";  setTheme("dark");  }
+    else if (savedTheme === "light") { if (themeIcon) themeIcon.innerText = "light_mode"; setTheme("light"); }
+    else                             { setAutoTheme(); }
+
+    themeAnimReady = true; // allow icon swap animation after initial paint
+
+    themeToggleEventMaker();
+    themeSwitchEventMaker();
+
+    // Alt+T (Opt+T on macOS) — change theme, same as clicking the control.
+    // e.code is the physical key (always 'KeyT') — unaffected by Alt/Option
+    // modifier characters (e.g. macOS Opt+T produces '†', not 't').
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT' &&
+          !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        const control = themeToggleBtn || themeSwitchBtn;
+        if (!control) return;
+        e.preventDefault();
+        control.click();
+      }
+    });
+});
+
+// Margin text switch. It offers the other mode by name ("Dark" on a light page,
+// "Light" on a dark one; the label is swapped in CSS from data-bs-theme, so it
+// is right at first paint). Choosing the mode the system already prefers stores
+// "auto", so the page goes back to following the system; choosing the other
+// stores it explicitly. No toast: the label itself changes.
+function themeSwitchEventMaker() {
+  if (!themeSwitchBtn) return;
+  themeSwitchBtn.addEventListener("click", function () {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const current = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    mediaQuery.removeEventListener('change', updateAutoTheme);
+    if (next === (mediaQuery.matches ? "dark" : "light")) {
+      localStorage.setItem("theme", "auto");
+      setAutoTheme();
+    } else {
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    }
+  });
+}
+
 function themeToggleEventMaker(){
+  if (!themeToggleBtn) return;
   themeToggleBtn.addEventListener("click", function () {
         tapHaptic();
         // Cancel any in-progress animation, then restart cleanly.
@@ -199,8 +261,7 @@ function setAutoTheme() {
 
 function updateAutoTheme() {
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-     if (systemDark) {themeIcon.innerText = "brightness_4"; }
-      else {themeIcon.innerText = "brightness_5"; }
+    if (themeIcon) themeIcon.innerText = systemDark ? "brightness_4" : "brightness_5";
     applyTheme(systemDark ? "dark" : "light");
 }
 
@@ -213,7 +274,7 @@ function applyTheme(theme) {
     // Skip icon-swap when .rotate is already running (manual toggle) —
     // both set `animation` on the same element and the last cascade wins,
     // which would kill the spin mid-way through the dark→auto transition.
-    if (themeAnimReady && !themeIcon.classList.contains('rotate')) {
+    if (themeIcon && themeAnimReady && !themeIcon.classList.contains('rotate')) {
         themeIcon.classList.remove('icon-swap');
         void themeIcon.offsetWidth; // restart animation
         themeIcon.classList.add('icon-swap');

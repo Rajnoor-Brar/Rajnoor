@@ -62,7 +62,8 @@ jobs:
             public/index.json \
             public/generated/css/style.css \
             public/generated/css/projectstyle.css \
-            public/generated/js/script.js
+            public/generated/js/script.js \
+            public/generated/js/console.js
           do
             if [ ! -s "$f" ]; then
               echo "::error file=$f::missing or empty in the built site"

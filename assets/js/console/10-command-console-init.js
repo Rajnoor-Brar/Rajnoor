@@ -1,3 +1,7 @@
+// ─── Command console (signature pill) — Home only ────────────────────────────
+// Loaded as js/console.js, after the global js/script.js bundle, on pages that
+// render #command-console. Theme start-up and Alt+T live in the global bundle
+// (script/20-theme-and-toast.js).
 let hoverTimer;
 let leaveTimer;
 const HOVER_OPEN_MS = 200;
@@ -8,7 +12,6 @@ let pinnedOpen = false;
 
 document.addEventListener("DOMContentLoaded", function () {
     const hitbox = document.getElementById('command-console');
-    let savedTheme = localStorage.getItem("theme");
 
     hitbox.addEventListener('pointerenter', () => {
         clearTimeout(leaveTimer);
@@ -41,30 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     shiftCommand("initialise");
 
-    if (!savedTheme) {  localStorage.setItem("theme", "auto");  savedTheme = "auto";  }
-
-    // Set icon immediately so there's no wrong-icon flash on initial load.
-    // setAutoTheme() → updateAutoTheme() handles its own icon; set explicit ones here.
-    if      (savedTheme === "dark" ) { themeIcon.innerText = "dark_mode";  setTheme("dark");  }
-    else if (savedTheme === "light") { themeIcon.innerText = "light_mode"; setTheme("light"); }
-    else                             { setAutoTheme(); }
-
-    themeAnimReady = true; // allow icon swap animation after initial paint
-
-    themeToggleEventMaker();
-
     attachCornerPickerHandlers();
     attachKeyboardHandler();
     attachDragHandlers();
-
-    // Alt+T (Opt+T on macOS) — cycle theme, same as clicking the toggle.
-    // e.code is the physical key (always 'KeyT') — unaffected by Alt/Option
-    // modifier characters (e.g. macOS Opt+T produces '†', not 't').
-    document.addEventListener('keydown', (e) => {
-      if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT' &&
-          !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-        themeToggleBtn.click();
-      }
-    });
 });

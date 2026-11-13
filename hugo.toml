@@ -29,5 +29,7 @@ enableRobotsTXT = true
   nowPage            = true
   nowExpanded        = false
   spotlight          = true
-  scrollArc          = true
   shortcutHints      = true
+  # Switched off, code kept (see .plans/Issues.md I-01). While false,
+  # assets/js/script/60-spa-navigation.js is left out of the built script.
+  spaRouter          = false

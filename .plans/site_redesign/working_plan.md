@@ -2,7 +2,7 @@
 
 Design: `design_plan.md` (revision 2). Audit behind it: `.plans/site_audit/`.
 Decisions log: `.plans/Notes.md`. Things to remove or clean later: `.plans/Issues.md`.
-Status (2026-11-13): **phases 0–2 done locally on branch `redesign`; phase 3 in progress.** Nothing is pushed (your instruction: keep commits local; the branch was pushed once by mistake, then the remote branch was deleted and PR #2 closed). `main` has one local commit ahead of origin (`25f4d1b2`, Heimdall/Brookhaven). The PR build check is committed but has never run on GitHub.
+Status (2026-11-13): **phases 0–3 done locally on branch `redesign`; phase 4 next.** Nothing is pushed (your instruction: keep commits local; the branch was pushed once by mistake, then the remote branch was deleted and PR #2 closed). `main` has one local commit ahead of origin (`25f4d1b2`, Heimdall/Brookhaven). The PR build check is committed but has never run on GitHub. Phase 3 checked in Chrome only, at 1280 px and 375 px, light and dark; see I-18 for what has never been tested.
 
 ## Before anything
 

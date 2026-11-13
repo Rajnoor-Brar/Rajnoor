@@ -65,7 +65,7 @@
 
 /* ── Project groups ─────────────────────────────────────────────────────── */
 .project-group {
-    margin-bottom: 1rem;
+    margin-bottom: 2.5rem;
 }
 
 /* Grid wrapper — centering via .flex-center utility; this resets the
@@ -82,10 +82,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    justify-content: space-evenly;
-}
-@media (min-width: 992px) {
-    .project-group__grid-row { justify-content: space-between; }
+    gap: 1.5rem;
+    margin-top: 1.25rem;
 }
 
 .project-group.hidden {
@@ -147,7 +145,9 @@
 
 .project-card-wrap {
     padding: 0;
-    margin: 1.5rem;   /* was the m-4 utility on the markup */
+    margin: 0;
+    flex: 1 1 15rem;   /* two across in the text column, one on phones */
+    max-width: 100%;
     transition: opacity var(--motion-base) ease, transform var(--motion-base) ease;
 }
 .project-card-wrap.hidden {

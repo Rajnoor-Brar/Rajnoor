@@ -7,30 +7,16 @@ let hideTimeouts = [];
 
 let panelTime = {{ site.Data.script.console.panel_open_ms }};
 
-function clearAllTimeouts(arr) {
-  arr.forEach(clearTimeout);
-  arr.length = 0;
-}
-
-// Registers a SPA cleanup callback, chaining safely into any prior registration.
-window.__registerCleanup = function (fn) {
-  const prev = window.__pageCleanup;
-  window.__pageCleanup = function () {
-    try { fn(); } catch (e) { console.error('pageCleanup error:', e); }
-    if (typeof prev === 'function') {
-      try { prev(); } catch (e) { console.error('pageCleanup chain error:', e); }
-    }
-    window.__pageCleanup = null;
-  };
-};
+// clearAllTimeouts() and window.__registerCleanup live in the global bundle
+// (assets/js/script/05-helpers.js); this bundle loads after it.
 
 let consoleTray = document.getElementById('command-console-tray');
 let commandConsole = document.getElementById('command-console');
 let commandPanels = document.querySelectorAll('.command-panel');
 
-// NOTE: these open/close timers are cleared on every SPA navigation directly
-// from navigateTo() (60-spa-navigation.js). They are NOT registered through the
-// consume-once __pageCleanup chain, which would only fire on the first nav.
+// NOTE: when the SPA router is on, these open/close timers are cleared on every
+// navigation directly from navigateTo() (script/60-spa-navigation.js). They are
+// NOT registered through the consume-once __pageCleanup chain.
 
 // --------------- Open Nav Panel ---------------
 

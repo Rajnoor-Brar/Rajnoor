@@ -6,7 +6,10 @@
       (function(){
         var t = localStorage.getItem("theme");
         var dark = t === "dark" || ((t === "auto" || !t) && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) document.documentElement.setAttribute("data-bs-theme", "dark");
+        // Always set, light included: the margin's theme switch and the
+        // .theme-img--light/--dark pairs key off this attribute in CSS, so it
+        // has to be right before the first paint, not after script.js runs.
+        document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light");
         // Set the mobile browser-chrome colour to match the resolved theme at
         // first paint (values injected from data/colors.yaml › my-background, so
         // no hard-coded hex). Created here — before the body paints — instead of a
@@ -25,7 +28,7 @@
     <meta name="author" content="Rajnoor Brar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "scrollArc": {{ site.Params.features.scrollArc }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
+    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "spaRouter": {{ site.Params.features.spaRouter }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
 
     {{/* og:image — every page gets a build-time branded title card
          (see partials/og-image.html). */}}
@@ -54,15 +57,23 @@
     {{ $isNow := eq $activeNav "now" }}
     {{ $isProject := eq $activeNav "projects" }}
     {{ $isNotebook := eq .Section "notebook" }}
+    {{/* Page chrome — which navigation the page gets:
+           pill    the signature pill (#command-console). Home.
+           margin  the margin shell (.sheet). Every other page.
+           none    no navigation. 404 (front matter `chrome: none`).
+         Front matter `chrome:` overrides the default. */}}
+    {{ $chrome := .Params.chrome | default (cond $isHome "pill" "margin") }}
     {{/* Text fonts — Spectral everywhere, Inconsolata only where code appears.
-         One css2 request per page type;
-         SPA navigation injects the destination page's link when it differs
-         (60-spa-navigation.js syncs fonts.googleapis.com links by href). */}}
+         One css2 request per page type. */}}
     {{ $families := slice "Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600" }}
     {{ if or $isProject $isNotebook }}{{ $families = $families | append "Inconsolata:wght@400..700" }}{{ end }}
     <link href="{{ printf "https://fonts.googleapis.com/css2?family=%s&display=swap" (delimit $families "&family=") | safeURL }}" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode{{ if $isProject }},format_size,image{{ end }},light_mode&display=block" />
+    {{/* Icon fonts for the pill's action row (theme icon, "?" button) and the
+         shortcuts overlay. Only pages with the pill need them. */}}
+    {{ if eq $chrome "pill" }}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode,light_mode&display=block" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,100..600,0..1&icon_names=keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,question_mark,shift&display=block" />
+    {{ end }}
 
     <link rel="icon" type="image/svg+xml" href="/favicon/keety_head.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/keety_head_32.png">
@@ -71,9 +82,8 @@
 
     {{/* KaTeX + Prism are article-page concerns — don't ship them to home /
          about / now / 404. Credentials stays in: publication titles and
-         abstracts carry inline math. The data-lib keys let
-         60-spa-navigation.js lazy-inject them when an SPA hop lands on a
-         page that needs them. */}}
+         abstracts carry inline math. The data-lib keys are read by the SPA
+         router (60-spa-navigation.js, switched off) to lazy-inject them. */}}
     {{ $needsLibs := or $isProject $isNotebook (eq $activeNav "credentials") }}
     {{ if $needsLibs }}
     <link rel="stylesheet" data-lib="prism-css" href="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/themes/prism.min.css" integrity="sha512-/mZ1FHPkg6EKcxo0fKXF51ak6Cr2ocgDi5ytaTBjsQZIH/RNs6GF6+oId/vPe3eJB836T36nXwVh/WBl/cWT4w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -86,7 +96,8 @@
     {{ partial "assets/css.html" (dict "src" "css/style.css") }}
     {{ with .Params.pageStyle }}{{ partial "assets/css.html" (dict "src" . "id" "page-style") }}{{ end }}
 
-    <noscript><style>#nav-arc{display:none!important}</style></noscript>
+    {{/* Controls that only work with JavaScript (Search, theme switch). */}}
+    <noscript><style>.js-only{display:none!important}{{ if site.Params.features.spaRouter }}#nav-arc{display:none!important}{{ end }}</style></noscript>
 
     {{ if site.Params.features.notebook }}
     <link rel="alternate" type="application/rss+xml" title="Notebook — {{ site.Title }}" href="/notebook/index.xml">
@@ -124,100 +135,50 @@
     {{ block "head-extra" . }}{{ end }}
   </head>
 
-  <body>
+  <body class="chrome-{{ $chrome }}">
 
     <a class="visually-hidden-focusable skip-link" href="#page-content">Skip to content</a>
 
+    {{/* Loading arc for the SPA router; only exists while the router is on. */}}
+    {{ if site.Params.features.spaRouter }}
     <div id="nav-arc" aria-hidden="true">
       <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="18"/>
       </svg>
     </div>
+    {{ end }}
 
-    <div id="page-container" class=" d-flex flex-column">
+    {{/* The page container opens one of two ways; <main> is written once
+         below (a Go template block can only be defined once).
 
-        <div id="command-console" tabindex="0" role="button" aria-label="Site navigation" aria-expanded="false">
-            <div id="signature-panel">
-                <svg
-                    viewBox="0 0 3300 1330"
-                    xml:space="preserve"
-                    id="signature">
-
-                    <path d="M 331.53035,91.608771 C 347.47417,103.56664 288.55823,408.09111 257.49132,529.25856 183.2262,818.89528 168.23938,811.36938 45.247748,1083.7275 49.462888,849.18488 -18.546111,418.57786 476.31621,126.15991 564.01032,74.339401 646.25354,93.021051 667.17129,155.77429 766.15428,452.72327 263.37579,676.18141 211.5305,699.22378 365.48065,858.56898 361.88803,857.57798 507.57824,1027.794"
-                        class="signature-letters"
-                        id="NameR1" pathLength="1" aria-label="R"/>
-                    <path d="M 889.80967,706.80568 C 606.46162,674.18501 483.14503,1036.3332 716.59506,1041.601 c 220.48116,4.935 166.5316,-258.63792 162.36199,-329.45362 -10.39907,79.7748 -40.29906,204.053 21.72666,322.05642"
-                        class="signature-letters sign-secondary"
-                        id="NameA" pathLength="1" aria-label="a" transform="translate(100, 0)"/>
-
-                    <path d="m 1130.823,749.81328 c 6.1834,77.6658 36.2744,510.26312 -61.2643,521.41602 -68.3046,-0.7757 -130.28746,-64.6781 -105.84503,-145.0397"
-                        class="signature-letters sign-secondary"
-                        id="NameJ" pathLength="1" aria-label="j" transform="translate(200, 0)"/>
-
-                    <path d="m 1131.9447,598.09524 c -12.1168,-1.96662 -42.2398,46.10065 -5.1512,34.56275 7.0194,-2.1774 18.5289,-11.04631 13.9543,-20.77087 -13.5622,-28.80332 -33.7518,15.94367 -22.4192,16.65247 13.1471,0.8236 23.4033,-24.37209 9.4106,-21.18591 -7.9805,1.81976 -10.8483,22.43731 2.3065,15.72661 10.9482,-5.58702 3.0215,-15.65637 -3.3445,-9.38617 -4.9743,4.89739 3.5828,6.0084 4.2594,6.0978"
-                        class="signature-letters sign-tert"
-                        id="NameJdot" pathLength="1" transform="translate(200, -200)"/>
-
-                    <path d="m 1339.5464,743.35438 c 18.1644,167.8314 -1.914,163.991 -61.8861,323.33622 7.656,-30.0417 88.7348,-348.11292 199.081,-332.34872 88.0905,12.5742 11.6296,311.13372 4.9367,337.27312"
-                        class="signature-letters sign-secondary"
-                        id="NameN" pathLength="1" aria-label="n" transform="translate(300, 0)" />
-
-                    <path d="m 1825.7981,798.01278 c -247.4076,17.7236 -296.8522,330.50262 -59.1367,248.23452 173.6072,-60.11352 205.5654,-349.86582 -27.8064,-229.84802"
-                        class="signature-letters sign-secondary"
-                        id="NameO1" pathLength="1" aria-label="o" transform="translate(400, 0)"/>
-
-                    <path d="m 2144.0917,818.69918 c -282.6349,121.1144 -114.709,280.03812 -3.7047,229.90272 182.9873,-82.61262 151.7911,-338.89872 -11.0104,-257.49792"
-                        class="signature-letters sign-secondary"
-                        id="NameO2" pathLength="1" aria-label="o" transform="translate(450, 0)"/>
-
-                    <path d="m 2423.6227,775.70548 c -19.5468,154.2781 -29.4144,149.5209 -73.8067,297.77002 13.4944,-32.8997 151.9701,-369.88102 265.2235,-356.57512"
-                        class="signature-letters sign-secondary"
-                        id="NameR2" pathLength="1" aria-label="r" transform="translate(575, 0)"/>
-                </svg>
-            </div>
-
-
-            <div id="command-console-tray" class="hide">
-                <nav id="navigation-panel" class="command-panel hide" aria-label="Site">
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="home-nav" data-nav-key="home" href="/"><span class="nav-link__text">Home</span></a></div>
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="project-nav" data-nav-key="projects" href="/projects"><span class="nav-link__text">Projects</span></a></div>
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="cred-nav" data-nav-key="credentials" href="/credentials"><span class="nav-link__text">Credentials</span></a></div>
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="about-nav" data-nav-key="about" href="/about"><span class="nav-link__text">About</span></a></div>
-                    {{ if site.Params.features.notebook }}
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="notebook-nav" data-nav-key="notebook" href="/notebook"><span class="nav-link__text">Notebook</span></a></div>
-                    {{ end }}
-                    {{ if site.Params.features.nowPage }}
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="now-nav" data-nav-key="now" href="/now"><span class="nav-link__text">Now</span></a></div>
-                    {{ end }}
-                </nav>
-
-                <div id="action-panel" class="command-panel hide">
-  
-
-                    <button id="theme-toggle" type="button" aria-label="Toggle theme" class="action-item panel-item hover-grow">
-                        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true"> light_mode </span>
-                    </button>
-
-                    {{ if site.Params.features.shortcutHints }}
-                    <button id="shortcuts-toggle" type="button" aria-label="Show keyboard shortcuts" class="action-item panel-item hover-grow">
-                        <span class="material-symbols-rounded" aria-hidden="true">question_mark</span>
-                    </button>
-                    {{ end }}
-
-                    <div id="corner-picker" class="action-item panel-item" role="group" aria-label="Move signature to corner">
-                        <button class="corner-picker__dot" data-corner="TL" type="button" aria-label="Move to top-left"></button>
-                        <button class="corner-picker__dot" data-corner="TR" type="button" aria-label="Move to top-right"></button>
-                        <button class="corner-picker__dot" data-corner="BL" type="button" aria-label="Move to bottom-left"></button>
-                        <button class="corner-picker__dot" data-corner="BR" type="button" aria-label="Move to bottom-right"></button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+         Margin shell: one margin, one rule, one text column
+         (css/style/75-sheet.css). The head floats into the margin beside the
+         start of <main>; anything in the content with class "m" does the same
+         further down. The foot holds the theme switch. */}}
+    {{ if eq $chrome "margin" }}
+    <div id="page-container" class="has-sheet">
+      <div class="sheet">
+        <header class="sheet-head m">
+          {{ partial "margin.html" . }}
+          {{ block "margin-contents" . }}{{ end }}
+        </header>
+    {{ else }}
+    <div id="page-container" class="d-flex flex-column">
+        {{ if eq $chrome "pill" }}{{ partial "command-console.html" . }}{{ end }}
+    {{ end }}
 
         <main id="page-content" data-active-nav="{{ .Params.active_nav }}">
           {{ block "main" . }}{{ .Content }}{{ end }}
         </main>
+
+    {{ if eq $chrome "margin" }}
+        <footer class="sheet-foot js-only">
+          <button id="theme-switch" class="sheet-foot__theme" type="button" aria-keyshortcuts="Alt+T">
+            <span class="sheet-foot__to-dark">Dark</span><span class="sheet-foot__to-light">Light</span><span class="visually-hidden"> theme</span>
+          </button>
+        </footer>
+      </div>
+    {{ end }}
     </div>
 
     {{ if $needsLibs }}
@@ -227,10 +188,13 @@
     <script defer data-lib="prism-matlab" src="https://cdnjs.cloudflare.com/ajax/libs/prism/9000.0.1/components/prism-matlab.min.js" integrity="sha512-pSQLsop+Wkom6bc8uIln7cByTC3Egn966aRfLrbP6oPgEdVGcmID85DdNkLP5NvEy4baIHgEv0IsK2gW/CYw1Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     {{ end }}
 
-    {{/* Bundle + page script are both deferred: defer preserves document order,
-         so the bundle's globals (__registerCleanup, showToast, …) exist before
-         the page script runs. */}}
+    {{/* Bundles + page script are all deferred: defer preserves document order,
+         so the global bundle's helpers (__registerCleanup, showToast, setTheme, …)
+         exist before the pill's bundle and the page script run.
+           js/script.js   every page   assets/js/script/*.js
+           js/console.js  pill only    assets/js/console/*.js */}}
     {{ partial "assets/js.html" (dict "src" "js/script.js" "defer" true) }}
+    {{ if eq $chrome "pill" }}{{ partial "assets/js.html" (dict "src" "js/console.js" "defer" true) }}{{ end }}
 
     {{ with .Params.pageScript }}{{ partial "assets/js.html" (dict "src" . "id" "page-script" "defer" true) }}{{ end }}
 
@@ -252,11 +216,8 @@
     {{ partial "assets/js.html" (dict "src" "js/spotlight.js" "defer" true) }}
     {{ end }}
 
-    {{ if site.Params.features.scrollArc }}
-    {{ partial "assets/js.html" (dict "src" "js/scrollArc.js" "defer" true) }}
-    {{ end }}
-
-    {{ if site.Params.features.shortcutHints }}
+    {{/* Shortcuts overlay: documents the pill's keys, so it ships with the pill. */}}
+    {{ if and (eq $chrome "pill") site.Params.features.shortcutHints }}
     <div id="shortcuts-overlay" class="shortcuts-overlay" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
       <div class="shortcuts-overlay__panel">
         <h2 class="shortcuts-overlay__title">Keyboard shortcuts</h2>

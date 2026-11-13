@@ -10,11 +10,11 @@ States: **open**, **blocked** (waiting on something named), **parked** (delibera
 
 These exist in the tree and do nothing. Each needs a decision eventually: bring back, or delete.
 
-### I-01 · SPA router is disabled, code kept · open (takes effect in phase 3)
-- **What:** `assets/js/script/60-spa-navigation.js` (344 lines) and the cleanup chain it drives. To be gated by a new flag, `params.features.spaRouter = false`, wrapped at build time so the code is not shipped while off.
+### I-01 · SPA router is disabled, code kept · open (in effect since phase 3)
+- **What:** `assets/js/script/60-spa-navigation.js`, gated by `params.features.spaRouter = false` with a build-time `{{ if }}` around the whole file, so none of it is in the built `script.js`. Kept with it: `#nav-arc` markup (gated) and styles (`60-toast-loader.css`), the SPA transition keyframes in `40-motion.css`, the `.page-body` wrappers in the project templates, the `data-lib` attributes in `baseof.html`, and the cleanup chain (I-03).
 - **Why kept:** your call (N-11); you may want client-side navigation back.
-- **Cost of keeping:** it will drift. Every later change to `baseof.html`, the margin shell or page scripts is untested against it, so switching it back on will not be free.
-- **Closes when:** you either re-enable it and it is re-tested on every page type, or delete the file, the flag, `__registerCleanup` (I-03) and the related CLAUDE.md sections. Revisit at phase 8.
+- **It will not work if simply switched on.** Not run since the margin shell landed. Known breaks: it swaps `#page-content` only, but Home and the other pages now have different chrome (pill vs margin), so a hop between them would leave the wrong navigation on screen; the pill's scripts (`js/console.js`) load on Home only; the active-nav marker moved to `assets/js/console/33-nav-rail.js`; page-console and scroll-arc hooks were removed. The file has `typeof` guards for the missing globals, untested.
+- **Closes when:** you either re-enable it (it then needs to swap the chrome too, and a test on every page type), or delete the file, the flag, the kept pieces above and the related CLAUDE.md sections. Revisit at phase 8.
 
 ### I-02 · Project groups and tag filters are disabled, code and data kept · open (takes effect in phase 5)
 - **What:** `groups` and per-project `group` / `tags` in `data/projects.yaml`; group sections and filter chips in `layouts/projects/list.html`; filter code in `assets/js/projectScript.js`; styles in `assets/css/projectstyle/30-gallery.css`. To be gated by `params.features.projectGroups` and `params.features.projectFilters`, both false.
@@ -22,7 +22,7 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **Closes when:** the project count reaches about eight and they are switched on and restyled for the row layout, or they are deleted.
 
 ### I-03 · Cleanup chain has no caller while the router is off · open
-- **What:** `window.__registerCleanup` in `30-command-console-core.js` and its callers in `spotlight.js`, `homeScript.js`, `projectScript.js`. Harmless with full page loads, but dead.
+- **What:** `window.__registerCleanup` in `assets/js/script/05-helpers.js` and its callers in `spotlight.js`, `homeScript.js`, `shortcutHints.js`, `credScript.js`. Harmless with full page loads, but dead.
 - **Closes when:** I-01 is resolved either way.
 
 ### I-04 · Lambda stub pages · open (unpublished 2026-11-13, files kept)
@@ -118,6 +118,18 @@ Not planned; listed so they are not lost. From `site_audit/13-directions.md`.
 - **What:** on 2026-11-13 the `redesign` branch was pushed and draft PR #2 opened before your "don't push" arrived. The PR is closed and the remote branch deleted, but GitHub keeps a closed PR and its commits reachable (including `.plans/` as it was then, and the Heimdall/Brookhaven commit).
 - **Closes when:** you accept that, or ask GitHub support to remove the PR. Nothing further can be done from here.
 
-### I-21 · About page may depend on an entrance animation to be readable · open (phase 6)
+### I-21 · About page may depend on an entrance animation to be readable · closed 2026-11-13
 - **What:** in a hidden browser tab the About page stayed faded out. Probably the same frozen-animation artefact as the pill, but content should not start invisible.
-- **Closes when:** About is rebuilt in the margin shell with no entrance animation.
+- **Closed by:** phase 3. About is plain text in the margin shell; the entrance animation and the full-height stage are gone.
+
+### I-22 · Shortcuts overlay now exists on Home only · open (phase 7)
+- **What:** since phase 3 the `?` overlay and its script ship only with the pill, because it documents the pill's keys. It is deleted in phase 7 (N-09).
+- **Closes when:** phase 7 removes it.
+
+### I-23 · Subpages are in the margin shell but still carry old page designs · open (phases 4–6)
+- **What:** the article keeps its bordered panel and centred title; the project list keeps cards, groups and the filter toggle; Credentials and Now still exist as pages; the nav words are still Projects / Credentials / About / Now.
+- **Closes when:** phases 4 (articles), 5 (work list) and 6 (portfolio, About) land.
+
+### I-24 · "Search ready" toast still appears on first spotlight open · open (phase 7)
+- **What:** the design keeps toasts for failures only. The confirmation toasts go in phase 7.
+- **Closes when:** phase 7.

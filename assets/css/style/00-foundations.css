@@ -53,21 +53,9 @@ body {
   scrollbar-gutter: stable both-edges;
 }
 
-.top-spacer{
-  height: 10vh;
-  transition-property: height;
-  transition-duration: var(--motion-base);
-  transition-timing-function: ease-in-out;
-}
-
-.top-spacer.contract{
-  height: 0;
-}
-
 #command-console-tray.hide,
 #navigation-panel.hide,
-#action-panel.hide,
-#pg-toc-panel.hide { display: none; }
+#action-panel.hide { display: none; }
 
 :focus-visible {
   outline: 2px solid var(--my-theme-accent);

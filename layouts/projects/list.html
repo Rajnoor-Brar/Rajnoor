@@ -1,6 +1,5 @@
 {{ define "main" }}
 <div>
-  <div class="container-fluid top-spacer"></div>
 
   {{/* ── Collect tags only from visible projects ── */}}
   {{ $allTags := slice }}
@@ -11,40 +10,31 @@
   {{ end }}
   {{ $uniqueTags := $allTags | uniq | sort }}
 
-  <div class="container-fluid breadcrumb-row justify-content-center d-flex">
-    <div class="col-12 col-lg-6 d-flex mx-0 px-1 px-lg-3 py-4 my-2 align-items-center">
-      {{ if $uniqueTags }}
-      <button id="filter-toggle"
-              class="filter-toggle"
-              type="button"
-              aria-label="Toggle tag filters"
-              aria-expanded="false"
-              aria-controls="project-filters-wrap">
-        <span class="filter-toggle__count" aria-hidden="true"></span>
-        <span class="filter-toggle__divider" aria-hidden="true">|</span>
-        <span class="filter-toggle__icon" aria-hidden="true"><i class="bi bi-funnel"></i></span>
-      </button>
-      {{ end }}
-      <nav id="project-breadcrumb" aria-label="breadcrumb">
-        <ol class="breadcrumb align-items-center d-flex mb-0">
-          <li class="breadcrumb-item d-flex align-items-center">
-            <a class="btn page-nav active">Projects</a>
-          </li>
-        </ol>
-      </nav>
-    </div>
-  </div>
+  <header class="page-head">
+    <h1 class="page-head__title">Projects</h1>
+    {{ if $uniqueTags }}
+    <button id="filter-toggle"
+            class="filter-toggle"
+            type="button"
+            aria-label="Toggle tag filters"
+            aria-expanded="false"
+            aria-controls="project-filters-wrap">
+      <span class="filter-toggle__count" aria-hidden="true"></span>
+      <span class="filter-toggle__divider" aria-hidden="true">|</span>
+      <span class="filter-toggle__icon" aria-hidden="true"><i class="bi bi-funnel"></i></span>
+    </button>
+    {{ end }}
+  </header>
 
-  {{/* .page-body holds everything that slides on a horizontal SPA hop; the
-       breadcrumb-row above stays put as a persistent landmark. */}}
+  {{/* .page-body is the unit the SPA router slides (router switched off). */}}
   <div class="page-body">
 
   {{ if $uniqueTags }}
   {{/* `inert` while collapsed: the 0fr-grid collapse hides chips visually but
        would otherwise leave them in the tab order. JS flips it with `.open`. */}}
   <div id="project-filters-wrap" class="project-filters-wrap" inert>
-    <div class="container-fluid justify-content-center d-flex">
-      <div id="project-filters" class="col-12 col-md-8 col-lg-6 d-flex flex-wrap gap-2 px-4 pb-3">
+    <div>
+      <div id="project-filters" class="d-flex flex-wrap gap-2 pb-3">
         {{ range $uniqueTags }}
         <button class="filter-chip" data-tag="{{ . }}" type="button" aria-pressed="false">{{ . }}</button>
         {{ end }}
@@ -53,15 +43,15 @@
   </div>
   {{ end }}
 
-  <div id="project-grid" class="container-fluid p-0 m-0">
+  <div id="project-grid">
 
     {{/* ── Named groups from data/projects.yaml › groups ── */}}
     {{ range $g := site.Data.projects.groups }}
       {{ $entries := where (where site.Data.projects.projects "group" $g.slug) "show" true }}
       {{ if $entries }}
       <section class="project-group" id="group-{{ $g.slug }}" data-group="{{ $g.slug }}">
-        <div class="container-fluid justify-content-center d-flex">
-          <div class="col-12 col-md-8 col-lg-6 px-4">
+        <div>
+          <div>
             <h2 class="project-group__title">{{ $g.name }}</h2>
             <p class="project-group__desc">{{ $g.description }}</p>
           </div>
@@ -82,8 +72,8 @@
     {{ end }}
     {{ if $otherEntries }}
     <section class="project-group" id="group-other" data-group="other">
-      <div class="container-fluid justify-content-center d-flex">
-        <div class="col-12 col-md-8 col-lg-6 px-4">
+      <div>
+        <div>
           <h2 class="project-group__title">Other</h2>
         </div>
       </div>
@@ -92,7 +82,7 @@
     {{ end }}
 
     {{/* ── Empty state for filter ── */}}
-    <div class="container-fluid justify-content-center d-flex">
+    <div>
       <p id="project-empty-state" class="project-empty-state" style="display:none;">No projects match this combination.</p>
     </div>
 
