@@ -39,6 +39,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          # Full history: Hugo reads each page's last-commit date (enableGitInfo).
+          fetch-depth: 0
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache

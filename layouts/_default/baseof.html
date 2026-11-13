@@ -6,7 +6,9 @@
       (function(){
         var t = localStorage.getItem("theme");
         var dark = t === "dark" || ((t === "auto" || !t) && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) document.documentElement.setAttribute("data-bs-theme", "dark");
+        // Always set, light included: CSS keys off this attribute (theme-aware
+        // image pairs among others), so it must be right before the first paint.
+        document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light");
         // Set the mobile browser-chrome colour to match the resolved theme at
         // first paint (values injected from data/colors.yaml › my-background, so
         // no hard-coded hex). Created here — before the body paints — instead of a
@@ -272,6 +274,7 @@
             <li><kbd>Esc</kbd><span>Close panels &amp; overlays</span></li>
             <li><kbd>Alt</kbd> <kbd>T</kbd><span>Cycle theme</span></li>
             {{ if site.Params.features.spotlight }}
+            <li><kbd>/</kbd><span>Search</span></li>
             <li><kbd><span class="material-symbols-rounded sym-hollow" aria-hidden="true">shift</span><span class="visually-hidden">Shift</span></kbd> <kbd>Space</kbd><span>Spotlight</span></li>
             {{ end }}
           </ul>

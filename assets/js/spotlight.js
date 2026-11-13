@@ -1,4 +1,4 @@
-// ── Spotlight — fuzzy page search overlay (Shift+Space) ──────────────────────
+// ── Spotlight — fuzzy page search overlay (/ or Shift+Space) ──────────────────────
 // Gated by window.__features.spotlight — only loaded when flag is on.
 (function () {
   if (!window.__features?.spotlight) return;
@@ -43,6 +43,11 @@
     overlay.classList.remove('spotlight-overlay--open');
     if (pageContainer) pageContainer.inert = false;
     activeIndex = -1;
+    // Take focus off the search box before hiding it. If the overlay was opened
+    // with nothing focused there is nothing to restore focus to, and not every
+    // browser moves focus off an element when it becomes display:none; a
+    // focused, hidden box would swallow keystrokes and block the "/" shortcut.
+    input.blur();
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
     lastFocused = null;
   }
@@ -185,17 +190,26 @@
   }
 
   // ── Events ─────────────────────────────────────────────────────────────────
-  // ⇧⌘Space (Mac) / Shift+Win+Space (Windows) — toggles spotlight
+  // Shift+Space — toggles spotlight
   // • opens only when focus is outside text inputs
   // • closes even when spotlight's own search input has focus
+  // "/" — opens spotlight (never closes it: inside the search box it is a
+  // character to type)
   document.addEventListener('keydown', (e) => {
+    const tag      = document.activeElement?.tagName;
+    const inField  = !!tag && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+    const editable = inField || document.activeElement?.isContentEditable;
     if (e.code === 'Space' && e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey) {
       const isOpen = overlay.classList.contains('spotlight-overlay--open');
-      const tag    = document.activeElement?.tagName;
-      if (isOpen || !tag || !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+      if (isOpen || !inField) {
         e.preventDefault();
         toggle();
       }
+    }
+    if (e.key === '/' && !e.altKey && !e.metaKey && !e.ctrlKey && !editable &&
+        !overlay.classList.contains('spotlight-overlay--open')) {
+      e.preventDefault();
+      open();
     }
     if (!overlay.classList.contains('spotlight-overlay--open')) return;
     // Focus trap — the input is the only focusable control in the panel, so
