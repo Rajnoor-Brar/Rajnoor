@@ -3,6 +3,10 @@
   let abortController = null;
   // Monotonic history index — lets popstate tell back from forward.
   let navIdx = 0;
+  // The path of the page now on screen. A popstate that lands on it is a jump
+  // within the page (a #section link, or Back/Forward between such jumps):
+  // the browser scrolls, nothing is fetched.
+  let renderedPath = location.pathname;
   // The path we're currently showing. Tracked explicitly because on popstate the
   // browser has already moved location.pathname to the destination before
   // navigateTo runs, so location can't tell us where we came *from*.
@@ -268,6 +272,7 @@
       history.replaceState({ ...history.state, scrollY: window.scrollY }, '');
       history.pushState({ url: finalUrl + urlHash, idx: ++navIdx }, '', finalUrl + urlHash);
     }
+    renderedPath = location.pathname;
 
     syncLibAssets(doc).then(() => {
       if (typeof renderMathInElement === 'function') {
@@ -324,6 +329,15 @@
   // Handle back / forward — restore saved scroll position if available.
   // Compare the target history index with ours to recover the direction.
   window.addEventListener('popstate', (e) => {
+    // Same page: a #section link (its history entry has no state) or
+    // Back/Forward between sections. No fetch, no page transition. Entries
+    // the router stamped carry a scroll position; restore that when there is
+    // no fragment to scroll to.
+    if (location.pathname === renderedPath) {
+      if (e.state && typeof e.state.idx === 'number') navIdx = e.state.idx;
+      if (!location.hash && typeof e.state?.scrollY === 'number') window.scrollTo(0, e.state.scrollY);
+      return;
+    }
     const savedY = e.state?.scrollY ?? null;
     const targetIdx = e.state?.idx ?? 0;
     const popDir = targetIdx < navIdx ? 'back' : 'forward';

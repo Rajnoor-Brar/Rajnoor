@@ -157,6 +157,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-62** · 2026-11-30 · **Articles on paper; the pinned contents panel fades at its edges.** `.sheet--paper` (articles only; the Dossier keeps the page background) paints `--my-white` from the margin's hairline rule to the sheet's right edge, full height, so the text column reads as a sheet and the margin as the desk; below lg the whole folded sheet is paper. In dark mode `--my-white` is #111, a shade darker than the page. The sticky panel's background is a gradient: a 1.5rem band at the top and bottom goes from transparent to the page background, so a heading's hanging number fades as it passes under instead of being cut at a line. The panel reaches up into its top band (negative margin, matching padding), so its text pins where it did.
 
+**N-63** · 2026-11-30 · **Fixed: a #section link replayed the page.** Following a fragment link fires `popstate`, and the router's handler fetched and re-rendered whatever page the address named, the current one included, so clicking an "On this page" entry (or Back/Forward between sections) played the page-change transition. The router now keeps `renderedPath`, the page on screen; a `popstate` that lands on it is left to the browser's own scrolling (restoring a saved scroll position when there is no fragment). Links and Back/Forward between pages are unchanged.
+
 ---
 
 ## Conventions
