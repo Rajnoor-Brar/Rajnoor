@@ -153,6 +153,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-60** · 2026-11-30 · **Now moved from About to the top of Portfolio.** It sat on About as a list under the links and read as out of place there; on Portfolio it is the first section, in the same heading, date-line and rule format as the project groups and credentials (`partials/now-section.html`, `projectstyle/36-now.css`), so the page reads: what I'm working on, what I've done, credentials. The Home line and `/now/` now lead to `/portfolio/#now`; the Dossier's margin note is unchanged. About is the lede and links, centred, with the credits at the bottom of the window. The `nowList` shortcode keeps only the Home snippet.
 
+**N-61** · 2026-11-30 · **The article contents panel stays in view.** Reverses "static, not sticky" (N-43, design plan): from lg `.article-margin` is a sticky float, 1.5rem below the window's top, scrolling on its own if taller than the window. The reason for static, sidenotes sharing the margin column, does not apply to any article today, and an article that does use sidenotes keeps the panel static (`.sheet:has(.sidenote)`). The panel has the page background and sits one layer up, so a heading's hanging number passes under it rather than through its text. The "On this page" numbers now follow the names, in one column on the margin's right edge, the column the section numbers hang in. `projectScript.js` marks the current section (the last heading above the top third of the window, the last one at the page's end) with `aria-current="location"`, styled like the current chapter.
+
 ---
 
 ## Conventions

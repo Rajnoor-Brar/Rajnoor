@@ -65,3 +65,42 @@
   .article-margin li + li { margin-top: 0; }
   .article-margin a { display: inline-block; padding-block: 0.15rem; }   /* taller tap target */
 }
+
+/* ── From lg: the panel stays in view while the article scrolls ──────────────
+   A sticky float: it keeps its place in the margin and pins 1.5rem below the
+   window's top until the sheet ends. If it is taller than the window it
+   scrolls on its own. An article with sidenotes keeps the panel static: the
+   notes live in the same margin column, and a pinned panel would slide over
+   them. The current section is marked by projectScript.js (aria-current). */
+@media (min-width: 992px) {
+  .article-margin {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* Section numbers hang in this column too (20-article.css); as a heading
+       scrolls past, its number slides under the panel, not through it. */
+    z-index: var(--z-rail);
+    background: var(--my-background);
+  }
+  /* Numbers after the names, in a column on the margin's right edge: the
+     column the section numbers beside the headings hang in. A wrapped name
+     keeps its number on its first line. */
+  .article-margin__list a {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  .article-margin__num {
+    order: 1;
+    flex: 0 0 1.1em;
+    text-align: right;
+  }
+  .sheet:has(.sidenote) .article-margin {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}

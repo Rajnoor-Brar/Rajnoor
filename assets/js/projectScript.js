@@ -205,3 +205,45 @@
     hide();
   });
 })();
+
+// ── Article contents: mark the section being read ────────────────────────────
+// The "On this page" list (layouts/projects/default.html) stays in view from lg
+// (15-margin.css). The link of the last section whose heading has passed the
+// top third of the window gets aria-current="location" (black, italic).
+(function () {
+  const list = document.querySelector('.article-margin__list[aria-label="On this page"]');
+  if (!list) return;
+  const links = new Map();
+  list.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const h = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (h) links.set(h, a);
+  });
+  if (!links.size) return;
+  const heads = [...links.keys()];
+
+  let current = null;
+  function update() {
+    const line = window.innerHeight / 3;
+    let next = null;
+    for (const h of heads) {
+      if (h.getBoundingClientRect().top <= line) next = h; else break;
+    }
+    // At the very bottom the last section is current even if its heading
+    // never reaches the line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = heads[heads.length - 1];
+    if (next === current) return;
+    if (current) links.get(current).removeAttribute('aria-current');
+    if (next) links.get(next).setAttribute('aria-current', 'location');
+    current = next;
+  }
+  // Scroll events already come at most once a frame; update is a handful of
+  // rect reads, so it runs directly.
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+
+  window.__registerCleanup(function () {
+    window.removeEventListener('scroll', update);
+    window.removeEventListener('resize', update);
+  });
+})();
