@@ -37,5 +37,7 @@
       {{- end -}}
     {{- end }}
   </div>
-  {{ with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}
+  {{/* The caption is HTML (links, <code>, <strong>; math as $…$ for KaTeX),
+       so a literal "<" before a letter must be written &lt;. */}}
+  {{ with $cap }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end }}
 </figure>

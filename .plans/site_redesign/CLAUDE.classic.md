@@ -58,7 +58,7 @@ Navigation (the pill's nav panel, hard-coded in `baseof.html`): Home · Portfoli
 Used by articles and `/dossier`. `.sheet` is a centred column whose left padding is the margin (11rem margin, 2.5rem gutter, 38rem measure at its narrowest); a hairline rule sits in the gutter. From lg, articles use `.sheet--wide`: as wide as the /portfolio column (8/12 of the window) with the same 2.25rem inset, so the margin and text line up with the cards, never narrower than the old sheet; `/dossier` uses `.sheet--mid`, halfway between. The text column takes what is left, so the figure shortcode's `sizes` follows that formula (N-55). Anything with class `.m` floats into the margin beside the line it is written on (contents panel, sidenotes, `.sheet-label` section names in `.sheet-section`). Inside a sheet every font role points at Spectral (code stays Inconsolata). Below lg (991.98px) the margin folds: `.m` drops inline, labels become headings, the article contents panel becomes a wrapped run above the title. The contents panel is static, not sticky (it would cover sidenotes).
 
 ### Content convention
-Content files are **HTML** with YAML front matter (Markdown for code-heavy articles, e.g. `Ellipsoidal_Channel.md`). Keys:
+Content files are **HTML** with YAML front matter (Markdown for code- or maths-heavy articles: `Ellipsoidal_Channel.md`, `brookhaven.md`). Keys:
 
 ```yaml
 ---
@@ -76,7 +76,7 @@ ogImage: "/path.png"          # optional
 ---
 ```
 
-Articles: every `<h2 id>` is a numbered section (CSS counters; the number hangs in the margin) and appears in the contents panel; a heading written "Short name: explanation" is listed by its short name. Sidenotes: `{{< sidenote >}}…{{< /sidenote >}}`. Figures: `{{< fig src="…" alt="…" caption="…" >}}` (numbered by CSS). No `longTitle`, no `author`.
+Articles: every `<h2 id>` is a numbered section (CSS counters; the number hangs in the margin) and appears in the contents panel; a heading written "Short name: explanation" is listed by its short name. Sidenotes: `{{< sidenote >}}…{{< /sidenote >}}`. Figures: `{{< fig src="…" alt="…" caption="…" >}}` (numbered by CSS); the caption is HTML, so write a literal `<` before a letter as `&lt;`, and use a backtick-quoted caption when it holds quotes; panel sizes `small` (three across), `medium` (two), `large`, `full`, all full width on phones). A Markdown table's caption is a `<p class="table-caption">` above a `<div class="table-wrap">` (blank lines inside the div). Markdown maths goes through `layouts/_markup/render-passthrough.html`, which escapes the TeX: without it `$0.2<y$` opens an HTML tag. A page whose `lastmod` is today also needs a `date`, or Hugo may date it in the future (UTC) and skip it. No `longTitle`, no `author`.
 
 ### Page assets
 Page-specific CSS/JS live under `assets/` and run through `resources.ExecuteAsTemplate` (they may contain `{{ }}`). Bundles: when a sibling `<name>/` directory exists its numbered parts are concatenated in name order. **Bundle directory names MUST be all-lowercase. Never create a file at a bundle's own path.**

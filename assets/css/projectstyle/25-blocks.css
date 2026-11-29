@@ -92,3 +92,23 @@
 
 /* ul.ticks: kept as a class in content; article lists carry a dash marker by
    default now (20-article.css), so it needs no rules of its own. */
+
+/* A table's caption, written above it in Markdown articles (Brookhaven):
+   a paragraph, so it does not scroll with a wide table's .table-wrap. */
+.article .table-caption {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--my-gray-2);
+    margin: 1.75rem 0 0.5rem;
+}
+.article .table-caption strong { color: var(--bs-body-color); }
+
+/* Numbered reference list; citations in the text link to #ref-<n>. */
+.article ol.references {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    padding-left: 2.25em;
+    overflow-wrap: anywhere;
+}
+.article ol.references li { margin-bottom: 0.5rem; scroll-margin-top: 1.5rem; }
+.article ol.references li:target { background: var(--my-silver-2); }

@@ -116,6 +116,16 @@
     scroll-margin-top: 1.5rem;
 }
 
+.article h4 {
+    font-family: var(--my-font-title);
+    font-size: 1rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.35;
+    margin: 1.5rem 0 0.4rem;
+    scroll-margin-top: 1.5rem;
+}
+
 /* ── Math ────────────────────────────────────────────────────────────────── */
 .article .katex {
     font-size: 1em;
@@ -296,8 +306,10 @@ html[data-bs-theme="dark"] .figure__image img.img-loaded {
     }
 }
 
+/* Phones: every panel takes the full width. Plots at half of 375px (about
+   150px) cannot be read. */
 @media (max-width: 575.98px) {
-    .figure__image--small  { --rj-figure-image-basis: calc(50% - 0.5rem); }
+    .figure__image--small,
     .figure__image--medium,
     .figure__image--large,
     .figure__image--full   { --rj-figure-image-basis: 100%; }

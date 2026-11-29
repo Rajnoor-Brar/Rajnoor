@@ -42,6 +42,11 @@ This file came over from `redesign`. Some entries below describe that branch, no
 - **What:** Instrument Serif and Slabo 27px load on every Work and article page (`$isProject` in `baseof.html`), but articles now use Spectral only; the gallery on `/work/` still needs them. Also unused before this branch: font roles `my-font-hero`, `-nav`, `-button`, `-form`, `-caption`.
 - **Closes when:** the font request is split by page (gallery vs article) and the unused roles are deleted. Small win; no visible change.
 
+### I-43 · Brookhaven: credit and skill levels · open
+- **Co-author:** the report's Acknowledgement (left out of the page, N-56) calls it the work of "both of us group members", but no partner is named anywhere, and the page reads as one person's work. If there was a partner, name them, for example in the subtitle or a line under the title.
+- **Skill levels:** Pythia 4, Rivet 4, Sherpa 3, ROOT 3 (of 10) were set without asking. ROOT has no `used_in`: its one project, Lambda, is unpublished. No logos: icons are optional, and none were downloaded.
+- **Closes when:** both are confirmed or corrected.
+
 ### I-42 · Credential section headings outrank the gallery's · closed 2026-11-30
 - **What:** on `/work/` the credential sections keep their old headings (Spectral, up to 2rem, each over a rule), which are larger than the gallery's group headings above them. The page reads as gallery, then six equally loud sections.
 - **Closes when:** you are happy with it, or the credentials get one "Credentials" heading with smaller section titles under it.

@@ -1,0 +1,9 @@
+{{- /* Math in Markdown ($…$, $$…$$; hugo.toml › passthrough). Goldmark would
+     write the TeX out as is, and a "<" before a letter ($0.2<y<0.7$) then
+     opens an HTML tag and swallows the text after it. Escaped here; KaTeX's
+     auto-render reads the decoded text, so it renders the same TeX. */ -}}
+{{- if eq .Type "block" -}}
+$${{ .Inner | htmlEscape | safeHTML }}$$
+{{- else -}}
+${{ .Inner | htmlEscape | safeHTML }}$
+{{- end -}}
