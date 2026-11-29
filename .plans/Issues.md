@@ -70,13 +70,11 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **What:** `window.__registerCleanup` in `assets/js/script/05-helpers.js` and its callers in `spotlight.js`, `homeScript.js`, `shortcutHints.js`, `credScript.js`. Harmless with full page loads, but dead.
 - **Closes when:** I-01 is resolved either way.
 
-### I-04 · Lambda stub pages · open (unpublished 2026-11-13, files kept)
-- **What:** `content/projects/lambda/` (three stub pages) and its `show: false` entry in `projects.yaml`. Currently published and in the sitemap.
-- **Done:** `build: never` with cascade in `lambda/_index.html`; gone from the sitemap and the built site.
-- **Note (phase 4):** the three files still use the removed `longTitle` front-matter key; if they are republished, the long title should move to `subtitle`.
-- **Note (phase 5):** their old URLs redirect to `/work/`. If republished, the chapters would be flattened to `/work/probe/` and `/work/quickstart/` by the permalink rule; a multi-page project needs its own rule.
-- **On `classic` (2026-11-30, N-53):** the rule now keeps the sub-folder, so republished they land at `/portfolio/lambda/`, `/portfolio/lambda/probe/` and `/portfolio/lambda/quickstart/`, with the chapters panel and chapter previous/next working (tested in a scratch copy with Lambda published). Two things to do when republishing: move the three `/projects/lambda/…` aliases from `content/projects/_index.html` onto the Lambda pages themselves (they now redirect to `/portfolio/`, not to the chapter), and turn `longTitle` into `subtitle`.
-- **Closes when:** deleted, or rewritten as history on the Heimdall page. Your call.
+### I-04 · Lambda stub pages · closed 2026-11-30 (kept as a test fixture, N-54)
+- **What:** `content/projects/lambda/` (three stub pages) and its `show: false` entry in `projects.yaml`.
+- **Now:** a test fixture for multi-page projects, never published. An environment-targeted cascade in `lambda/_index.html` builds it only with `-e fixtures` (`hugo server -e fixtures`, `hugo -e fixtures`); the default production and development builds leave it out, and their output is unchanged. `longTitle` became `subtitle`; the stub text names only the two chapters that exist.
+- **Kept on purpose:** `show: false` in `projects.yaml`, so its tags never reach the published filter chips and it has no gallery card even under fixtures (open it by address: `/portfolio/lambda/`); the three `/projects/lambda/…` aliases stay on `content/projects/_index.html`, since unrendered pages emit no aliases.
+- **If it is ever published for real:** remove the cascade, move those aliases onto the Lambda pages, set `show: true`.
 
 ### I-05 · Notebook · parked
 - **What:** `content/notebook/`, `layouts/notebook/`, `notebookStyle.css`; flag off but pages still built.

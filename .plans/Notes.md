@@ -139,6 +139,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-53** · 2026-11-30 · **Multi-page projects keep their folder in the address.** Permalinks are `/portfolio/:sections[1:]/:contentbasename/` for pages and `/portfolio/:sections[1:]/` for sections, so a project in `content/projects/<name>/` (an `_index` plus chapter pages) lands at `/portfolio/<name>/` and `/portfolio/<name>/<chapter>/`. Single-page articles are unchanged. Found by publishing Lambda in a scratch copy: under the old rule its chapters were flattened to `/portfolio/<chapter>/` (two projects with a chapter of the same name would collide) and its landing page kept `/projects/lambda/`, because the page rule does not cover sections. The published site's output is identical before and after.
 
+**N-54** · 2026-11-30 · **Lambda is a test fixture, built only in the `fixtures` environment.** Its `_index` carries `cascade: [{build: {render: never, list: never}, target: {environment: "{production,development}"}}]`; on Hugo 0.154 the cascade applies to the `_index` itself as well as its chapters, so one block gates all three pages. Replaces the unconditional `build: never` of 2026-11-13: the pages were unreachable, so nothing checked that multi-page projects still worked. `hugo server -e fixtures` serves the site with Lambda at `/portfolio/lambda/`.
+
 ---
 
 ## Conventions
