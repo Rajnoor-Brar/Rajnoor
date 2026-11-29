@@ -159,6 +159,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-63** · 2026-11-30 · **Fixed: a #section link replayed the page.** Following a fragment link fires `popstate`, and the router's handler fetched and re-rendered whatever page the address named, the current one included, so clicking an "On this page" entry (or Back/Forward between sections) played the page-change transition. The router now keeps `renderedPath`, the page on screen; a `popstate` that lands on it is left to the browser's own scrolling (restoring a saved scroll position when there is no fragment). Links and Back/Forward between pages are unchanged.
 
+**N-64** · 2026-11-30 · **The contents panel grows leftward so entries keep to one line.** From lg the panel is wider than the 11rem margin column by the empty page beside the sheet (half the window less the sheet, plus the sheet's padding, less 1rem), at most 10rem; its right edge, and with it the number column, stays where it was. Every entry on Brookhaven and Heimdall fits on one line from 1200px; at 992px there is about 70px of room and Heimdall's longest heading still wraps.
+
 ---
 
 ## Conventions

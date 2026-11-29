@@ -95,7 +95,18 @@
       var(--my-background) calc(100% - var(--fade)),
       transparent);
   }
-  .sheet .article-margin.m { margin-top: calc(-1 * var(--fade)); }
+  /* The panel grows leftward into the empty page beside the sheet, so long
+     entries stay on one line; its right edge (the number column) stays put.
+     Room: half the window less the sheet (.sheet--wide's width), plus the
+     sheet's own padding, less 1rem kept clear of the window's edge; at most
+     10rem. Narrow desktops have little room and still wrap. */
+  .sheet .article-margin.m {
+    --panel-extra: max(0px, min(10rem,
+      (100vw - max(var(--sheet-base), 100vw * 8 / 12)) / 2 + var(--sheet-pad) - 1rem));
+    width: calc(var(--sheet-margin) + var(--panel-extra));
+    margin-top: calc(-1 * var(--fade));
+    margin-left: calc(-1 * (var(--sheet-margin) + var(--panel-extra) + var(--sheet-gutter)));
+  }
   /* Numbers after the names, in a column on the margin's right edge: the
      column the section numbers beside the headings hang in. A wrapped name
      keeps its number on its first line. */
