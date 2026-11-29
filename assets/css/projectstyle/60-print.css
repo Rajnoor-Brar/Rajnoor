@@ -26,13 +26,13 @@
 
   /* One column on paper: the contents panel goes, sidenotes drop inline. */
   .top-spacer { display: none; }
-  .article-sheet {
+  .sheet {
     max-width: none;
     padding: 0;
   }
-  .article-sheet::before,
+  .sheet::before,
   .article-margin { display: none; }
-  .article-sheet .m { float: none; width: auto; margin: 0; text-align: left; }
+  .sheet .m { float: none; width: auto; margin: 0; text-align: left; }
   .article h2[id]::before { position: static; margin-right: 0.5em; }
   .article {
     color: black;

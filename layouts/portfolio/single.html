@@ -1,0 +1,195 @@
+{{/* /portfolio — the one-sheet CV, in a .sheet (css/style/75-sheet.css). It prints.
+
+     Built only from data:
+       data/portfolio.yaml    name, abstract, contact, section order and labels
+       data/projects.yaml     projects with  portfolio: true  (and show: true)
+       data/credentials.yaml  entries with   portfolio: true
+       data/now.yaml          items with     portfolio: true  (margin note)
+     A section with nothing switched on is left out, heading included.
+
+     Section labels are .sheet-label (75-sheet.css): in the margin on wide
+     screens and on paper, headings above their section when the margin folds.
+     Styles, print included: assets/css/portfolioStyle.css.
+
+     Credential types and the fields read (data/credentials.yaml):
+       publication  title, authors, journal, year, doi
+       certificate  title, institution, result | marks, year | date, link
+       skill        label, used_in, note
+       language     label, note | the band's word (data/labels.yaml) */}}
+{{ define "main" }}
+{{- $pf := site.Data.portfolio -}}
+{{- $me := $pf.publishes_as | default "" -}}
+<div class="container-fluid top-spacer"></div>
+<div class="sheet">
+<article class="cv">
+
+  <header class="cv-head">
+    <h1 class="cv-head__name">{{ $pf.name }}</h1>
+    <p class="cv-head__meta">
+      {{ with $pf.affiliation }}{{ . }}<br>{{ end }}
+      {{ with $pf.revised }}{{ $d := time.AsTime . }}Revised <time datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "2 January 2006" }}</time>{{ end }}
+    </p>
+    {{/* On paper the contact lines sit under the name, where a CV has them;
+         the Contact section further down is the screen version. */}}
+    {{ with $pf.contact }}
+    <p class="cv-head__contact cv-print">{{ range $i, $c := . }}{{ if $i }} · {{ end }}{{ $c.text }}{{ end }}</p>
+    {{ end }}
+  </header>
+
+  {{/* Now: a margin note beside the abstract. */}}
+  {{- $nowItems := where (site.Data.now.items | default slice) "portfolio" true -}}
+  {{ if and site.Params.features.now $nowItems }}
+  <aside class="cv-now sidenote m" aria-label="Now">
+    Now:
+    {{- range $i, $item := $nowItems }}{{ if $i }};{{ end }} {{ $item.verb }} {{ $item.phrase | safeHTML }}{{ end }}.
+    {{- with site.Data.now.updated }} <span class="cv-now__date">{{ . }}</span>{{ end }}
+  </aside>
+  {{ end }}
+
+  {{ with $pf.abstract }}
+  <p class="cv-abstract"><b class="cv-abstract__label">Abstract.</b> {{ . }}</p>
+  {{ end }}
+
+  {{ range $pf.sections }}
+    {{- $key := .key -}}
+    {{- $label := .label -}}
+
+    {{ if eq $key "work" }}
+      {{- $projects := where (partial "project-order.html" $) "portfolio" true -}}
+      {{ if $projects }}
+  <section class="sheet-section" aria-labelledby="cv-{{ $key }}">
+    <h2 class="sheet-label m" id="cv-{{ $key }}">{{ $label }}</h2>
+    <ul class="cv-entries">
+      {{ range $projects }}
+        {{- $entry := . -}}
+        {{ with site.GetPage $entry.path }}
+      <li class="cv-entry">
+        <h3 class="cv-entry__title"><a href="{{ .RelPermalink }}">{{ $entry.cardTitle }}</a> <span class="cv-print">{{ .Permalink | strings.TrimPrefix "https://" | strings.TrimPrefix "http://" }}</span></h3>
+        <p class="cv-entry__text">{{ $entry.cardText | strings.TrimRight "." }}.</p>
+      </li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+      {{ end }}
+
+    {{ else if eq $key "contact" }}
+      {{ with $pf.contact }}
+  <section class="sheet-section cv-screen" aria-labelledby="cv-{{ $key }}">
+    <h2 class="sheet-label m" id="cv-{{ $key }}">{{ $label }}</h2>
+    <dl class="cv-pairs">
+      {{ range . }}
+      {{ if not .print_only }}
+      <div class="cv-pairs__row">
+        <dt>{{ .label }}</dt>
+        <dd>{{ if .href }}<a href="{{ .href }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</dd>
+      </div>
+      {{ end }}
+      {{ end }}
+    </dl>
+  </section>
+      {{ end }}
+
+    {{ else }}
+      {{ range where site.Data.credentials "key" $key }}
+        {{- $type := .type -}}
+        {{- $entries := where .entries "portfolio" true -}}
+        {{ if $entries }}
+  <section class="sheet-section" aria-labelledby="cv-{{ $key }}">
+    <h2 class="sheet-label m" id="cv-{{ $key }}">{{ $label }}</h2>
+
+          {{ if eq $type "publication" }}
+    <ol class="cv-refs">
+      {{ range $entries }}
+      <li class="cv-ref">
+        {{- /* "Last, First; Last, First" → "First Last, First Last and First Last." */ -}}
+        {{- $authors := split .authors ";" -}}
+        {{- $n := len $authors -}}
+        <span class="cv-ref__authors">
+        {{- range $i, $raw := $authors -}}
+          {{- $raw = trim $raw " " -}}
+          {{- $parts := split $raw "," -}}
+          {{- $name := $raw -}}
+          {{- if eq (len $parts) 2 -}}{{- $name = printf "%s %s" (trim (index $parts 1) " ") (trim (index $parts 0) " ") -}}{{- end -}}
+          {{- if $i -}}{{- if eq (add $i 1) $n }} and {{ else }}, {{ end -}}{{- end -}}
+          {{- if eq $raw $me -}}<b class="cv-ref__me">{{ $name }}</b>{{- else -}}{{ $name }}{{- end -}}
+        {{- end -}}.</span>
+        {{/* The page loads no KaTeX: inline \(x\) in a title is set as italic x. */}}
+        <span class="cv-ref__title">{{ .title | replaceRE `\\\((.+?)\\\)` "<i>$1</i>" | safeHTML }}.</span>
+        <span class="cv-ref__where"><i>{{ .journal }}</i>{{ with .year }} ({{ . }}){{ end }}.</span>
+        {{ with .doi }}<a class="cv-ref__doi" href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+            {{- $meParts := split $me "," -}}
+            {{ if and $me (eq (len $meParts) 2) }}
+              {{- $meName := printf "%s %s" (trim (index $meParts 1) " ") (trim (index $meParts 0) " ") -}}
+              {{ if ne $meName $pf.name }}
+    <p class="cv-quiet">I publish as {{ $meName }}.</p>
+              {{ end }}
+            {{ end }}
+
+          {{ else if eq $type "certificate" }}
+    <ul class="cv-records">
+      {{ range $entries }}
+      {{- /* result and year are portfolio wordings; the card fields are the fallback */ -}}
+      {{- $result := .result | default .marks -}}
+      {{- $year := .year | default .date -}}
+      <li class="cv-record">
+        <span class="cv-record__title">{{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+        {{ with $result }}<span class="cv-record__result">{{ . }}</span>{{ end }}
+        {{ if or .institution $year }}
+        <span class="cv-record__sub">{{ .institution }}{{ if and .institution $year }}, {{ end }}{{ $year }}</span>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+
+          {{ else if eq $type "skill" }}
+    <dl class="cv-pairs">
+      {{ range $entries }}
+      <div class="cv-pairs__row">
+        <dt>{{ .label }}</dt>
+        <dd>
+          {{- $bits := 0 -}}
+          {{- range .used_in -}}
+            {{- $slug := . -}}
+            {{- range where site.Data.projects.projects "slug" $slug -}}
+              {{- $p := . -}}
+              {{- if $p.show -}}
+                {{- with site.GetPage $p.path -}}
+                  {{- if $bits }}, {{ end -}}<a href="{{ .RelPermalink }}">{{ $p.cardTitle }}</a>
+                  {{- $bits = add $bits 1 -}}
+                {{- end -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- with .note -}}{{- if $bits }}; {{ end -}}{{ . }}{{- end -}}
+        </dd>
+      </div>
+      {{ end }}
+    </dl>
+
+          {{ else if eq $type "language" }}
+    <dl class="cv-pairs">
+      {{ range $entries }}
+      {{- $bands := site.Data.labels.language_bands | default slice -}}
+      {{- $word := "" -}}
+      {{- if and .band (le .band (len $bands)) }}{{ $word = index $bands (sub .band 1) }}{{ end -}}
+      <div class="cv-pairs__row">
+        <dt>{{ .label }}</dt>
+        <dd>{{ .note | default $word }}</dd>
+      </div>
+      {{ end }}
+    </dl>
+          {{ end }}
+
+  </section>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+</article>
+</div>{{/* .sheet */}}
+{{ end }}

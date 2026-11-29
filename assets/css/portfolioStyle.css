@@ -1,0 +1,281 @@
+/* ── /portfolio: the one-sheet CV ───────────────────────────────────────────
+   Markup: layouts/portfolio/single.html. Sits in a .sheet
+   (css/style/75-sheet.css): section labels are .sheet-label, so they hang in
+   the margin on wide screens and on paper, and fold into headings below lg.
+
+   The print rules are at the end of this file. */
+
+.cv-head { margin-bottom: 2rem; }
+
+.cv-head__name {
+  font-family: var(--my-font-title);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--my-black);
+  margin: 0 0 0.4rem;
+}
+
+.cv-head__meta,
+.cv-quiet {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--my-gray-2);
+  margin: 0;
+}
+
+.cv-abstract { margin: 0; }
+.cv-abstract__label { font-weight: 600; }
+
+/* The Now note sits in the margin beside the abstract. */
+.cv-now { padding-top: 0.25rem; }
+.cv-now__date { white-space: nowrap; color: var(--my-gray-1); }
+
+.cv a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--my-border-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-fast) ease;
+}
+.cv a:hover { text-decoration-color: var(--my-black); }
+
+.cv ul,
+.cv ol,
+.cv dl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* .cv-print is shown on paper only (a link's address, the contact line under
+   the name); .cv-screen on screen only (the Contact section). */
+.cv-print { display: none; }
+
+/* ── Work ─────────────────────────────────────────────────────────────────── */
+
+.cv-entry + .cv-entry { margin-top: 0.9rem; }
+
+.cv-entry__title {
+  font-family: var(--my-font-title);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--my-black);
+  margin: 0;
+}
+
+.cv-entry__text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--my-gray-2);
+  margin: 0;
+}
+
+/* ── Papers ───────────────────────────────────────────────────────────────── */
+
+.cv-ref {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cv-ref + .cv-ref { margin-top: 0.9rem; }
+
+.cv-ref__me { font-weight: 600; color: var(--my-black); }
+.cv-ref__doi { white-space: nowrap; color: var(--my-gray-2); }
+.cv-refs + .cv-quiet { margin-top: 0.9rem; }
+
+/* ── Records: degrees, exams, certificates ────────────────────────────────── */
+
+.cv-record {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+.cv-record + .cv-record { margin-top: 0.7rem; }
+
+.cv-record__title { color: var(--my-black); }
+
+.cv-record__result {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cv-record__sub {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--my-gray-2);
+}
+
+/* ── Pairs: skills, languages, contact ────────────────────────────────────── */
+
+.cv-pairs__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 1rem;
+  align-items: baseline;
+}
+
+.cv-pairs dt {
+  font-weight: 400;
+  color: var(--my-black);
+}
+
+.cv-pairs dd {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--my-gray-2);
+  overflow-wrap: anywhere;
+}
+
+/* ── Below lg ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  .cv-head__name { font-size: 2rem; }
+
+  .cv-now { margin: 0 0 1.25rem; }
+}
+
+/* ── Paper ────────────────────────────────────────────────────────────────
+   A4. The margin is kept (labels on the left, a hairline, the text), the
+   navigation and the switches are not. Theme tokens are not used for colour
+   here: in dark mode they resolve to light ink, which paper cannot show, so
+   this block names black and gray outright (the same exception as
+   projectstyle/60-print.css). Lengths are in pt and mm because the sheet is
+   A4, not a screen. */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+
+  html,
+  body,
+  #page-container {
+    background: white;
+    color: black;
+  }
+
+  .skip-link,
+  #command-console,
+  .top-spacer,
+  #toast,
+  #spotlight-overlay,
+  #shortcuts-overlay { display: none; }
+
+  /* A printed page is narrower than lg, so the fold rules in 75-sheet.css
+     apply to it. These put the margin back. */
+  #page-container { height: auto; }
+
+  .sheet {
+    --sheet-margin: 27mm;
+    --sheet-gutter: 8mm;
+    max-width: none;
+    padding: 0 0 0 calc(var(--sheet-margin) + var(--sheet-gutter));
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .sheet::before {
+    display: block;
+    left: calc(var(--sheet-margin) + var(--sheet-gutter) / 2);
+    width: 0;
+    background: none;
+    border-left: 0.5pt solid silver;
+  }
+
+  .sheet .m {
+    float: left;
+    clear: left;
+    width: var(--sheet-margin);
+    margin: 0 0 0 calc(-1 * (var(--sheet-margin) + var(--sheet-gutter)));
+    text-align: right;
+  }
+
+
+  .cv,
+  .cv a,
+  .cv-pairs dd,
+  .cv-head__name,
+  .cv-entry__title,
+  .cv-record__title,
+  .cv-ref__me,
+  .cv-pairs dt { color: black; }
+
+  .cv-head__meta,
+  .cv-quiet,
+  .cv-entry__text,
+  .cv-record__sub,
+  .cv-ref__doi,
+  .sheet-label,
+  .cv-now,
+  .cv-now__date { color: dimgray; }
+
+  .cv a { text-decoration: none; }
+
+  .cv-head { margin-bottom: 5mm; }
+  .cv-head__name { font-size: 22pt; }
+  .cv-head__meta,
+  .cv-quiet,
+  .cv-record__sub { font-size: 8.5pt; }
+
+  .cv-entry__title { font-size: 10.5pt; line-height: 1.45; }
+  .cv-entry__text,
+  .cv-ref,
+  .cv-pairs dd { font-size: 9.5pt; line-height: 1.45; }
+
+  .cv-now {
+    display: inline;
+    float: left;
+    margin-top: 3mm;
+    border: 0;
+    padding: 1mm 0 0;
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+
+  .sheet-section { margin-top: 6mm; }
+  .sheet-label {
+    font-size: 8.5pt;
+    font-weight: 400;
+    padding-top: 0.5mm;
+    margin-bottom: 0;
+  }
+
+  .cv-entry + .cv-entry,
+  .cv-ref + .cv-ref,
+  .cv-refs + .cv-quiet { margin-top: 2.5mm; }
+  .cv-record + .cv-record { margin-top: 2mm; }
+  .cv-pairs__row { grid-template-columns: 24mm 1fr; }
+
+  .cv-screen { display: none; }
+  p.cv-print {
+    display: block;
+    margin: 1.5mm 0 0;
+    font-size: 8.5pt;
+    color: dimgray;
+  }
+
+  /* The address of each project, since paper cannot follow a link. */
+  span.cv-print {
+    display: inline;
+    margin-left: 0.6em;
+    font-family: var(--my-font-ui);
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: dimgray;
+  }
+
+  /* No entry is split across two pages, and no label is left at a page foot. */
+  .cv-entry,
+  .cv-ref,
+  .cv-record,
+  .cv-pairs__row,
+  .cv-abstract { break-inside: avoid; }
+  .sheet-label,
+  .cv-head { break-after: avoid; }
+}

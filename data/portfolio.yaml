@@ -1,0 +1,50 @@
+# /portfolio: the one-sheet CV (layouts/portfolio/single.html).
+#
+# The page is built from this file plus
+#   data/projects.yaml     projects with  portfolio: true
+#   data/credentials.yaml  entries with   portfolio: true
+#   data/now.yaml          items with     portfolio: true
+# An item is on the page if and only if its `portfolio:` is true. A section
+# with nothing switched on is left out, heading included.
+
+name: "Rajnoor Brar"
+affiliation: "Indian Institute of Technology Mandi"
+
+# The date under your name. Change it by hand when you change what the page
+# says (the page is built from data files, which carry no dates of their own).
+revised: 2026-11-30
+
+# The name as it is printed on your papers. It is set in bold in author lists
+# and explained in one line under them, because it differs from `name`.
+publishes_as: "Singh, Rajnoor"
+
+# DRAFT: written for you to replace (.plans/Issues.md I-19).
+abstract: >-
+  I am a master's student in physics. I build tools for simulating particle
+  collisions and write up the mathematics behind my work. The largest of them,
+  Heimdall, runs Monte Carlo studies as chains of supervised processes. Before
+  that I co-authored two papers on how intense laser beams focus themselves in
+  plasma.
+
+# Contact lines, in order. `href` is optional; `text` is what is read and printed.
+# print_only: true keeps a line off the screen and on paper (the site's own
+# address is no use to someone already reading it there).
+contact:
+  - { label: "Email",  text: "rajnoor@proton.me",           href: "mailto:rajnoor@proton.me" }
+  - { label: "GitHub", text: "github.com/Rajnoor-Brar",      href: "https://github.com/Rajnoor-Brar" }
+  - { label: "Site",   text: "rajnoor.in",                   href: "https://rajnoor.in/", print_only: true }
+
+# Sections, top to bottom. `key` is one of
+#   work     projects from data/projects.yaml
+#   contact  the contact lines above
+#   <key>    a section of data/credentials.yaml with that key
+# `label` is the word in the margin. Reorder or delete lines freely.
+sections:
+  - { key: work,         label: "Work" }
+  - { key: papers,       label: "Papers" }
+  - { key: education,    label: "Education" }
+  - { key: exams,        label: "Exams" }
+  - { key: skills,       label: "Skills" }
+  - { key: languages,    label: "Languages" }
+  - { key: certificates, label: "Certificates" }
+  - { key: contact,      label: "Contact" }

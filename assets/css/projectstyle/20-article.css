@@ -2,8 +2,8 @@
 
 
 /* ══ Article ═══════════════════════════════════════════════════════════════
-   Text on the page background, in the sheet's text column (projectstyle/
-   15-margin.css). No panel, no frame: the margin rule is the only structural
+   Text on the page background, in the sheet's text column (css/style/
+   75-sheet.css). No panel, no frame: the margin rule is the only structural
    line. Markup: layouts/projects/default.html. */
 
 .article {

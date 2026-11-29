@@ -7,8 +7,9 @@
                  last git commit that touched the file is used (hugo.toml).
        language  optional default Prism language for code blocks without one
 
-     Layout (projectstyle/15-margin.css): .article-sheet is a centred column
-     whose left padding is the margin. The margin holds the contents panel
+     Layout: the article sits in a .sheet (css/style/75-sheet.css), a centred
+     column whose left padding is the margin. The margin holds the contents
+     panel (projectstyle/15-margin.css)
      (a link back to the work page, the chapters of a multi-page project, and
      "On this page" built at build time from the content's <h2 id> headings)
      and any sidenotes. Section numbers hang in the margin from CSS counters
@@ -22,7 +23,7 @@
 
   {{/* .page-body is the unit the SPA router slides on a horizontal hop. */}}
   <div class="page-body">
-  <div class="article-sheet">
+  <div class="sheet">
 
     <aside class="article-margin m" aria-label="Contents">
       <p class="article-margin__back"><a href="/work/"><span aria-hidden="true">←</span> Work</a></p>
@@ -92,6 +93,6 @@
     </nav>
     {{ end }}
 
-  </div>{{/* .article-sheet */}}
+  </div>{{/* .sheet */}}
   </div>{{/* .page-body */}}
 {{ end }}

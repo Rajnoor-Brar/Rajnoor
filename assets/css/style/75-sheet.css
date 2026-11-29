@@ -1,0 +1,126 @@
+/* ── Sheet: a text column with a margin on its left ───────────────────────────
+   Used by project articles (layouts/projects/default.html) and /portfolio
+   (layouts/portfolio/single.html). The rest of the site keeps the old layouts.
+
+   .sheet          the centred column; its left padding is the margin
+   .m              anything that lives in the margin: floated into that padding
+                   at the line it is written on
+   .sidenote       a typeset note beside its sentence (shortcodes/sidenote.html)
+   .sheet-section  a block whose name sits in the margin
+   .sheet-label    that name (is also .m)
+
+   Inside a sheet every font role points at Spectral (code stays Inconsolata):
+   a sheet is a typeset document. The pill and the other pages keep their own
+   fonts. Below lg the margin folds: .m items drop inline and labels become
+   headings. */
+
+.sheet {
+  --sheet-margin: 11rem;
+  --sheet-gutter: 2.5rem;
+  --sheet-measure: 38rem;
+  --sheet-pad: 1.5rem;
+
+  --my-font-article: var(--my-font-title);
+  --my-font-article-alt: var(--my-font-title);
+  --my-font-subtitle: var(--my-font-title);
+  --my-font-subtitle-alt: var(--my-font-title);
+  --my-font-ui: var(--my-font-title);
+
+  position: relative;
+  max-width: calc(var(--sheet-margin) + var(--sheet-gutter) + var(--sheet-measure) + 2 * var(--sheet-pad));
+  margin: 0 auto;
+  padding: 3rem var(--sheet-pad) 5rem calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter));
+  font-family: var(--my-font-title);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--bs-body-color);
+}
+
+/* Floats in the margin must not hang out of the sheet's bottom edge. */
+.sheet::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* The margin rule */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter) / 2);
+  width: 1px;
+  background: var(--my-border-color);
+}
+
+.sheet .m {
+  float: left;
+  clear: left;
+  width: var(--sheet-margin);
+  margin: 0 0 0 calc(-1 * (var(--sheet-margin) + var(--sheet-gutter)));
+  text-align: right;
+}
+
+/* ── Sidenote ─────────────────────────────────────────────────────────────── */
+.sidenote {
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--my-gray-2);
+  padding-top: 0.3rem;
+}
+
+/* ── Margin label, beside its section's first line. .sheet-section clears
+      earlier margin items so the two always line up. ────────────────────── */
+.sheet-section {
+  clear: left;
+  margin-top: 2.25rem;
+}
+
+.sheet-label {
+  font-family: var(--my-font-title);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--my-gray-2);
+  padding-top: 0.2rem;   /* drops the label onto the first text baseline */
+  margin: 0;
+}
+
+/* ── Below lg: the margin folds into the page ─────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  .sheet {
+    max-width: calc(var(--sheet-measure) + 2 * var(--sheet-pad));
+    padding: 1.5rem var(--sheet-pad) 3rem;
+  }
+  .sheet::before { display: none; }
+
+  .sheet .m {
+    float: none;
+    width: auto;
+    margin: 0;
+    text-align: left;
+  }
+
+  /* Folded: the note drops under its line, with a rule on its left */
+  .sidenote {
+    display: block;
+    margin: 0.75rem 0;
+    padding: 0 0 0 0.8rem;
+    border-left: 1px solid var(--my-gray-1);
+    font-size: 0.9375rem;
+  }
+
+  /* Folded: the label is a heading above its section */
+  .sheet-section { margin-top: 2rem; }
+  .sheet-label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--my-black);
+    padding-top: 0;
+    margin-bottom: 0.5rem;
+  }
+}
