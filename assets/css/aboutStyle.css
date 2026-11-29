@@ -6,19 +6,28 @@
    geometric midpoint. Replaces the top-spacer (removed from the markup). */
 .about-stage {
   min-height: 100vh;
+  min-height: 100dvh;   /* phones: the visible height, not under the browser bar */
+}
+/* The content takes the room left above the credits and centres in it, so
+   on a short page the credits sit at the bottom of the window; on a long one
+   they simply follow. The desktop bottom-pad lifts the composition slightly
+   above the middle of that room. */
+.about-page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
 }
 @media (min-width: 768px) {
-  .about-stage {
-    padding-bottom: 12vh;
-  }
+  .about-page { padding-bottom: 8vh !important; } /* beats Bootstrap's py-5 */
 }
 
 /* Subtle fade-up of the composed content on arrival — echoes the home/about
    reveal language. The element's own resting state is opacity:1 / no transform,
    and the animation has no fill — so it overrides opacity only while running and
    never leaves the content stuck invisible (throttled tab / reduced motion). */
-.about-page {
+.about-page,
+.about-credits {
   opacity: 1;
   animation: aboutRise var(--motion-slow) ease-out;
 }
@@ -27,7 +36,8 @@
   to   { opacity: 1; transform: translateY(0);    }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-page { animation: none; opacity: 1; transform: none; }
+  .about-page,
+  .about-credits { animation: none; opacity: 1; transform: none; }
 }
 
 .about-page__title {
@@ -88,7 +98,8 @@
 
 /* Credits */
 .about-credits {
-  bottom: 0;
+  flex-shrink: 0;
+  padding-bottom: 2rem;   /* the gap to the window's bottom edge */
   font-family: var(--my-font-ui);
   font-style: italic;
   font-size: clamp(0.85rem, 1vw, 1rem);
