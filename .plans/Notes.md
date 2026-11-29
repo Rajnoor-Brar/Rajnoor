@@ -155,6 +155,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-61** · 2026-11-30 · **The article contents panel stays in view.** Reverses "static, not sticky" (N-43, design plan): from lg `.article-margin` is a sticky float, 1.5rem below the window's top, scrolling on its own if taller than the window. The reason for static, sidenotes sharing the margin column, does not apply to any article today, and an article that does use sidenotes keeps the panel static (`.sheet:has(.sidenote)`). The panel has the page background and sits one layer up, so a heading's hanging number passes under it rather than through its text. The "On this page" numbers now follow the names, in one column on the margin's right edge, the column the section numbers hang in. `projectScript.js` marks the current section (the last heading above the top third of the window, the last one at the page's end) with `aria-current="location"`, styled like the current chapter.
 
+**N-62** · 2026-11-30 · **Articles on paper; the pinned contents panel fades at its edges.** `.sheet--paper` (articles only; the Dossier keeps the page background) paints `--my-white` from the margin's hairline rule to the sheet's right edge, full height, so the text column reads as a sheet and the margin as the desk; below lg the whole folded sheet is paper. In dark mode `--my-white` is #111, a shade darker than the page. The sticky panel's background is a gradient: a 1.5rem band at the top and bottom goes from transparent to the page background, so a heading's hanging number fades as it passes under instead of being cut at a line. The panel reaches up into its top band (negative margin, matching padding), so its text pins where it did.
+
 ---
 
 ## Conventions

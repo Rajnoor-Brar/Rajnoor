@@ -113,6 +113,19 @@
   }
 }
 
+/* ── Paper: the text column on white ─────────────────────────────────────────
+   .sheet--paper (articles) paints --my-white from the margin rule to the
+   sheet's right edge, full height; the margin stays on the page background.
+   Folded below lg, the whole sheet is the paper. */
+.sheet--paper {
+  background: linear-gradient(to right,
+    transparent calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter) / 2),
+    var(--my-white) 0);
+}
+@media (max-width: 991.98px) {
+  .sheet--paper { background: var(--my-white); }
+}
+
 /* ── Below lg: the margin folds into the page ─────────────────────────────── */
 
 @media (max-width: 991.98px) {

@@ -68,22 +68,34 @@
 
 /* ── From lg: the panel stays in view while the article scrolls ──────────────
    A sticky float: it keeps its place in the margin and pins 1.5rem below the
-   window's top until the sheet ends. If it is taller than the window it
+   window's top until the sheet ends, with faded top and bottom edges. If it is taller than the window it
    scrolls on its own. An article with sidenotes keeps the panel static: the
    notes live in the same margin column, and a pinned panel would slide over
    them. The current section is marked by projectScript.js (aria-current). */
 @media (min-width: 992px) {
+  /* --fade is a soft band at the panel's top and bottom edges. The panel
+     reaches up into the top band (negative margin, matching padding), so its
+     text sits where it did and pins 1.5rem below the window's top. */
   .article-margin {
+    --fade: 1.5rem;
     position: sticky;
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
+    top: 0;
+    max-height: 100vh;
     overflow-y: auto;
     scrollbar-width: none;
+    padding-top: calc(var(--fade) + 0.35rem);
+    padding-bottom: calc(var(--fade) + 1rem);
     /* Section numbers hang in this column too (20-article.css); as a heading
-       scrolls past, its number slides under the panel, not through it. */
+       scrolls past, its number slides under the panel and fades out at its
+       edges instead of meeting a hard line. */
     z-index: var(--z-rail);
-    background: var(--my-background);
+    background: linear-gradient(to bottom,
+      transparent,
+      var(--my-background) var(--fade),
+      var(--my-background) calc(100% - var(--fade)),
+      transparent);
   }
+  .sheet .article-margin.m { margin-top: calc(-1 * var(--fade)); }
   /* Numbers after the names, in a column on the margin's right edge: the
      column the section numbers beside the headings hang in. A wrapped name
      keeps its number on its first line. */
@@ -102,5 +114,6 @@
     position: static;
     max-height: none;
     overflow: visible;
+    background: none;
   }
 }
