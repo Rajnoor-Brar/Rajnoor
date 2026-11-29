@@ -5,12 +5,18 @@ function initHomePage() {
   const HERO = {{ site.Data.heroPhrases.typography | jsonify }};
   const T = {{ site.Data.script.home.timing | jsonify }};
 
-  // Register cleanup so SPA nav can cancel before leaving
+  let watchdog = null;
+
+  // Register cleanup so SPA nav can cancel before leaving. Leaving mid-intro
+  // must not leave the watchdog or the Escape listener behind: either would
+  // later mark the intro as seen from another page.
   window.__registerCleanup(function () {
     timers.forEach(clearTimeout);
     intervals.forEach(clearInterval);
     timers.length = 0;
     intervals.length = 0;
+    clearTimeout(watchdog);
+    document.removeEventListener("keydown", onEscape);
   });
 
   const gtdPaths = document.querySelectorAll(".gtd-path");
@@ -35,7 +41,25 @@ function initHomePage() {
   const heroFresh = isFresh("rj_hero_seen_at");
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (heroFresh || reduceMotion) {
+  const skipBtn = document.getElementById("hero-skip");
+  let finished = false;
+
+  // The finished page: calligraphy gone, bio typed, Now shown. Used when the
+  // intro was seen recently or motion is reduced, by the fast-forward button
+  // and Escape, and by the watchdog if the timers stall.
+  const showFinished = () => {
+    finished = true;
+    timers.forEach(clearTimeout);
+    intervals.forEach(clearInterval);
+    timers.length = 0;
+    intervals.length = 0;
+    clearTimeout(watchdog);
+    document.removeEventListener("keydown", onEscape);
+    if (skipBtn) {
+      // Keep keyboard focus on the page rather than on a button that vanishes.
+      if (document.activeElement === skipBtn) skipBtn.blur();
+      skipBtn.hidden = true;
+    }
     const gtdContainer = document.getElementById("gtd-stage");
     if (gtdContainer) gtdContainer.classList.add("d-none");
     if (about) {
@@ -48,8 +72,38 @@ function initHomePage() {
       line.textContent = HERO.lines[i] || "";
     });
     if (nowBlock) nowBlock.classList.add("typed");
+  };
+
+  const skip = () => {
+    if (finished) return;
+    showFinished();
+    stampFresh("rj_hero_seen_at");
+  };
+
+  function onEscape(e) {
+    if (e.key === "Escape" && !e.defaultPrevented) skip();
+  }
+
+  if (heroFresh || reduceMotion) {
+    showFinished();
     return;
   }
+
+  if (skipBtn) {
+    skipBtn.hidden = false;
+    skipBtn.addEventListener("click", skip);
+  }
+  document.addEventListener("keydown", onEscape);
+
+  // Watchdog: if the intro has not finished well after its planned length
+  // (timers throttled or stalled), show the finished page anyway.
+  const plannedMs =
+    T.unwrite_delay +
+    3 * gtdPaths.length * T.unwrite_interval +
+    HERO.header.length * T.header_type_speed +
+    HERO.lines.reduce((n, l) => n + l.length, 0) * T.line_type_speed +
+    T.now_reveal_delay;
+  watchdog = setTimeout(() => { if (!finished) skip(); }, plannedMs * 1.5 + 2000);
 
   const unwriteDelay = T.unwrite_delay;
   const unwriteInterval = T.unwrite_interval;
@@ -103,6 +157,13 @@ function initHomePage() {
         const tNow = setTimeout(() => {
           if (nowBlock) nowBlock.classList.add("typed");
           stampFresh("rj_hero_seen_at");
+          finished = true;
+          clearTimeout(watchdog);
+          document.removeEventListener("keydown", onEscape);
+          if (skipBtn) {
+            if (document.activeElement === skipBtn) skipBtn.blur();
+            skipBtn.hidden = true;
+          }
 
 
           // Discover-pulse on the signature pill only once per browser profile.

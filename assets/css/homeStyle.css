@@ -275,3 +275,34 @@ font-size: max(clamp(1.2rem, 2vw, 2.5rem),clamp(1.2rem, 3vh, 2.5rem)) !important
   50% { border-color: transparent; }
 }
 
+/* ── Fast-forward: skip the intro ───────────────────────────────────────────
+   Faint, centred on the bottom edge (the pill only ever sits in a corner),
+   shown only while the intro plays (homeScript.js removes `hidden`). */
+.hero-skip {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-fixed);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;          /* 44px touch target around a small glyph */
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--my-gray-1);
+  font-size: 1.1rem;
+  line-height: 1;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity var(--motion-base) ease, text-shadow var(--motion-fast) ease;
+}
+.hero-skip[hidden] { display: none; }
+.hero-skip:hover,
+.hero-skip:focus-visible {
+  opacity: 0.9;
+  text-shadow: var(--glow-md);
+}
+

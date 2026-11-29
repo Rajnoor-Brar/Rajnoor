@@ -22,6 +22,12 @@
   </div>
   {{ end }}
 </div>
+{{/* Fast-forward: shown by homeScript.js only while the intro plays; one
+     click (or Enter, or Escape anywhere) jumps to the finished page. Hidden
+     without scripts, where there is no intro. */}}
+<button id="hero-skip" class="hero-skip" type="button" aria-label="Skip the intro" title="Skip the intro (Esc)" hidden>
+  <i class="bi bi-fast-forward-fill" aria-hidden="true"></i>
+</button>
 <div id="about" class="d-none">
   <h1 id="about-header" class="about-heading blink-cursor">{{ $hero.header }}</h1>
   {{ range $i, $line := $hero.lines }}
