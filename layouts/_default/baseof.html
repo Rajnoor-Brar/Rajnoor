@@ -53,7 +53,6 @@
     {{ $activeNav := .Params.active_nav | default "" }}
     {{ $isHome := eq $activeNav "home" }}
     {{ $isAbout := eq $activeNav "about" }}
-    {{ $isNow := eq $activeNav "now" }}
     {{ $isProject := eq $activeNav "projects" }}
     {{ $isNotebook := eq .Section "notebook" }}
     {{/* Text fonts — one css2 request per page type instead of one per family.
@@ -63,8 +62,8 @@
     {{ $families := slice
          "Montserrat:wght@400;500;600;700"
          "Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400" }}
-    {{ if or $isHome $isAbout $isNow $isProject }}{{ $families = $families | append "Edu+SA+Beginner:wght@400..700" }}{{ end }}
-    {{ if or $isNow $isNotebook }}{{ $families = $families | append "Quicksand:wght@300..700" }}{{ end }}
+    {{ if or $isHome $isAbout $isProject }}{{ $families = $families | append "Edu+SA+Beginner:wght@400..700" }}{{ end }}
+    {{ if or $isAbout $isNotebook }}{{ $families = $families | append "Quicksand:wght@300..700" }}{{ end }}
     {{ if or $isProject $isNotebook }}{{ $families = $families | append "Inconsolata:wght@400..700" "Instrument+Serif:ital@0;1" "Slabo+27px" }}{{ end }}
     <link href="{{ printf "https://fonts.googleapis.com/css2?family=%s&display=swap" (delimit $families "&family=") | safeURL }}" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode,light_mode&display=block" />
@@ -117,7 +116,7 @@
       {{ $article := dict
            "@context" "https://schema.org"
            "@type" "TechArticle"
-           "headline" (.Params.longTitle | default .Title)
+           "headline" .Title
            "description" (.Params.description | default "")
            "url" .Permalink
            "image" ($ogImage | absURL)

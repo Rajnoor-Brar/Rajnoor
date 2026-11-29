@@ -58,5 +58,8 @@ Old hero unchanged. Add a faint fast-forward control at the bottom edge: visible
 Remove what phases C–F make dead (Credentials and Now pages, page-console code, unused tokens). Update `CLAUDE.md`, `Notes.md`, `Issues.md`.
 
 ## Open points
-- The SPA router was on in the old site and stays on here unless it breaks with the new article layout; checked in phase C.
-- The new 8-bit CPU article was written on `redesign` and is not committed yet (another session). It uses the article format this branch keeps, so it can be brought over once committed.
+- The SPA router was on in the old site and stays on here unless it breaks with the new article layout; checked in phase C. **Settled:** it works; two bugs fixed on the way (Notes N-47).
+- The new 8-bit CPU article was written on `redesign` and is not committed yet (another session). It uses the article format this branch keeps, so it can be brought over once committed. (Issues I-39.)
+
+## Status (2026-11-30)
+Phases A–H done and committed on `classic`, not pushed. Decisions taken on the way: Notes N-43 to N-50. Open: Issues I-37 to I-42.

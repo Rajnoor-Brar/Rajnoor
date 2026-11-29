@@ -116,6 +116,23 @@ Why: the old hero hid all content behind about 8 s of JavaScript. Rejected: keep
 **N-42** · 2026-11-14 · **The redesign's look is dropped; the old site's structure and layouts come back.** Work continues on branch `classic`, started from `main`; branch `redesign` is kept as it is. Kept from the redesign: `/portfolio`, the article format with a margin contents panel, `/work/` addresses, Now inside About, and the non-visual fixes. Projects and Credentials merge into one page (gallery, then credentials). Home keeps the old hero and gains a faint fast-forward button. Plan: `site_redesign/revision_3.md`.
 Supersedes N-04 (trimmed hero), N-05 (margin navigation), N-06 (margin look and Spectral everywhere), N-09 (shortcuts overlay removal), N-35 to N-38 (new Home). The redesign's records above stay as history.
 
+**N-43** · 2026-11-30 · **Articles sit in a `.sheet` inside the old page.** The pill stays; the old page console (text-size and figure-width sliders, contents-mode cycle, chapter strip, scroll arc, flag `scrollArc`) is removed with its scripts and styles. The contents panel (back link, chapters, "On this page") sits in the left margin and is static, as on `redesign`: a sticky panel would slide over sidenotes, which share the margin. Below lg it becomes a wrapped run above the title. Previous/next are plain links.
+Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, `rj_page_console_contracted`, `rj_page_console_contracted_sm`, `rj_chapter_strip_collapsed`) are left alone, as in N-40.
+
+**N-44** · 2026-11-30 · **The sheet geometry is global** (`css/style/75-sheet.css`) and shared by articles and `/portfolio`. Inside a sheet every font role points at Spectral. This includes `/portfolio`, although the revision-3 decision was "old font mix outside articles": the portfolio is new on this branch, prints, and reads as a typeset document like the articles. Easy to reverse: drop the font overrides from `.sheet` and put them on `.article`.
+
+**N-45** · 2026-11-30 · **Work = gallery + credentials, one stylesheet and one script.** The credential styles became `projectstyle/40-credentials.css` and the skill-meter script joined `projectScript.js`, because the SPA router swaps exactly one page stylesheet and one page script. The one colliding class (`.abstract` on paper cards) is now `.publication__abstract`; a bare `.card { width: 45% }` is scoped to the credential cards; the article's `.katex` size rule is scoped to `.article`.
+
+**N-46** · 2026-11-30 · **Redirects to a fragment use a small layout** (`_default/redirect.html`), since Hugo aliases cannot carry a `#`: `/credentials/` → `/work/#credentials`, `/now/` → `/about/#now`. It calls `location.replace()` first and keeps a meta refresh for readers without scripts. Checked in headless Chrome: lands scrolled to the section.
+
+**N-47** · 2026-11-30 · **Router fix:** its first history entry rewrote the address to the bare pathname, dropping `?query` and `#fragment`, so a link to a section landed at the top of the page. It now leaves the address alone. Also fixed in the move to `/work/`: its article test still looked for `/projects/`.
+
+**N-48** · 2026-11-30 · **`/portfolio` on the old credential data:** degrees, exams and certificates are `certificate` entries; the CV prints `result` (else `marks`) and `year` (else `date`), so "CGPA 8.85" and "ongoing" are set as CV fields; languages print their band's word (Native, Fluent, Proficient); inline `\(x\)` in a paper title becomes `<i>x</i>`. Education and exams are listed newest first, on `/work/` too. Section keys: papers, education, exams, skills, languages, certificates (certificates start with `portfolio: false`).
+
+**N-49** · 2026-11-30 · **Home fast-forward:** a fast-forward glyph centred on the bottom edge (the pill only sits in corners), 35% opacity, shown only while the intro plays. Click, Enter or Escape shows the finished page and stamps the seen time. A watchdog ends the intro at 1.5× its planned length plus 2 s if timers stall. Leaving Home mid-intro through the router clears the watchdog and the Escape listener, so the intro is not marked seen from another page.
+
+**N-50** · 2026-11-30 · **Removed:** the Credentials page (`content/credentials.html` is now a redirect), the Now page and `nowStyle.css` (its rules moved into `aboutStyle.css`), the `credentialsList` shortcode (now `partials/credentials-list.html`), the Credentials and Now nav entries, the `nowPage` flag (now `now`), five article colour tokens in `colors.yaml › code` that only the old article CSS read. Heimdall and Brookhaven pin `lastmod: 2026-11-13`, the last change to their text.
+
 ---
 
 ## Conventions

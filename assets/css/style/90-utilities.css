@@ -1,6 +1,6 @@
 /* ── Shared semantic utilities ───────────────────────────────────────────────
    Small, single-purpose classes for field-level property clusters that were
-   previously copy-pasted across credStyle.css, projectstyle/*, and the global
+   previously copy-pasted across the credential styles, projectstyle/*, and the global
    bundle. Loads last in the css/style bundle, so it's available site-wide. */
 
 /* Field text helpers */

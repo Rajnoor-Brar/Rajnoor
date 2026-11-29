@@ -1,11 +1,11 @@
 {{/* Unified credentials badge — one .skill-badge shell for both skill and
      language entries. Sections of type `skill` and `language` are both dispatched
-     here (credentialsList.html). The shared shell (open tag/link, icon, label +
+     here (partials/credentials-list.html). The shared shell (open tag/link, icon, label +
      note) is identical for both; the trailing proficiency element diverges by
      which field the entry carries:
 
        • level (1–10) → dot meter. Word from data/labels.yaml › skill_levels;
-         data-level drives the credScript.js hover/tap pill; dots 1–5 ink,
+         data-level drives the projectScript.js hover/tap pill; dots 1–5 ink,
          6–10 turn gold.
        • band  (1–5)  → glassy tag pill. Word from data/labels.yaml ›
          language_bands; the --l{n} modifier picks the band's accent colour.

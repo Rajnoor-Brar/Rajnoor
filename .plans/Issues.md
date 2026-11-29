@@ -6,6 +6,48 @@ States: **open**, **blocked** (waiting on something named), **parked** (delibera
 
 ---
 
+## On branch `classic` (revision 3, from 2026-11-14)
+
+This file came over from `redesign`. Some entries below describe that branch, not this one:
+
+| Issue | On `classic` |
+|---|---|
+| I-01 SPA router off | **Does not apply.** The router is on here and works with the new article layout; checked: article to article, article to Work, Home to `/about/#now`. Two bugs fixed (N-47). |
+| I-02 groups and filters off | **Does not apply.** Both are on: the old gallery. |
+| I-03 cleanup chain has no caller | **Does not apply.** The router calls it. |
+| I-12, I-22, I-23, I-33, I-34, I-35 | Describe the redesign's Home, pill and margin shell; not on this branch. |
+| I-19, I-30 | Only the portfolio abstract (`data/portfolio.yaml`) is a draft here; About and Home keep their old copy. |
+| I-04, I-25, I-26, I-28, I-31, I-32, I-36 | Apply as written. I-25: Heimdall and Brookhaven are pinned to 13 November 2026 (N-50). |
+| I-29 | Applies to this branch's pages too: see I-37. |
+
+### I-37 · Phases C–G checked by measurement, not watched · open
+- **What:** the browser pane was hidden for most of this work, so it painted no frames: screenshots lagged or came out blank, and anchor scrolling did not happen in it. Checked instead: positions and computed styles at 1400 and 375 px, no sideways scroll, console clean, SPA hops, dark-mode mat on a figure, prints in headless Chrome (portfolio one A4 page; an article with no contents panel), the `/credentials/` redirect landing scrolled to the section (headless Chrome, in an iframe), and the fast-forward button by events (click, Escape, leaving mid-intro, letting the intro run out).
+- **Not seen by eye:** the fast-forward button's look over the calligraphy; the credentials section in dark mode; the articles read through at phone width; `/portfolio` at tablet width.
+- **Closes when:** each is looked at once in a normal browser window.
+
+### I-38 · "On this page" sits above the title on phones · open
+- **What:** below lg the contents panel folds above the article. On Heimdall, whose headings are long, it takes about 240 px before the title at 375 px.
+- **Options:** shorter headings, or "Short: longer" headings (the panel lists the short part); or hide "On this page" on phones only and keep the back link and chapters.
+- **Closes when:** you choose.
+
+### I-39 · The 8-bit CPU article is on the other branch · blocked
+- **What:** `content/projects/8-bit-cpu.html`, its images in `assets/resources/CPU_8_bit/` and its `data/projects.yaml` entry exist only as uncommitted files in the main checkout (branch `redesign`, another session's work). They use the article format this branch keeps, so they port as they are, plus a `portfolio:` flag.
+- **Closes when:** that work is committed, then brought over here.
+
+### I-40 · `CLAUDE.md` describes the other branch · open
+- **What:** `CLAUDE.md` is git-ignored. The copy in the main checkout describes `redesign`. This branch's version is tracked as `.plans/site_redesign/CLAUDE.classic.md` (a copy sits at this worktree's root).
+- **Closes when:** the branch you keep is settled and its version is copied to the root `CLAUDE.md` in the main checkout.
+
+### I-41 · Article pages load fonts they no longer use · open
+- **What:** Instrument Serif and Slabo 27px load on every Work and article page (`$isProject` in `baseof.html`), but articles now use Spectral only; the gallery on `/work/` still needs them. Also unused before this branch: font roles `my-font-hero`, `-nav`, `-button`, `-form`, `-caption`.
+- **Closes when:** the font request is split by page (gallery vs article) and the unused roles are deleted. Small win; no visible change.
+
+### I-42 · Credential section headings outrank the gallery's · open
+- **What:** on `/work/` the credential sections keep their old headings (Spectral, up to 2rem, each over a rule), which are larger than the gallery's group headings above them. The page reads as gallery, then six equally loud sections.
+- **Closes when:** you are happy with it, or the credentials get one "Credentials" heading with smaller section titles under it.
+
+---
+
 ## Kept but switched off
 
 These exist in the tree and do nothing. Each needs a decision eventually: bring back, or delete.

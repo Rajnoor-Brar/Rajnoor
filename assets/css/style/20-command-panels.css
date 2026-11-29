@@ -129,8 +129,12 @@
   transition-delay: calc(2*var(--signature-bg-duration)/5);
 }
 
-#cred-nav{
+#about-nav{
   transition-delay: calc(3*var(--signature-bg-duration)/5);
+}
+
+#portfolio-nav{
+  transition-delay: calc(4*var(--signature-bg-duration)/5);
 }
 
 #action-panel{
