@@ -27,7 +27,7 @@
     <meta name="author" content="Rajnoor Brar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
+    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "now": {{ site.Params.features.now }}, "spotlight": {{ site.Params.features.spotlight }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
 
     {{/* og:image — every page gets a build-time branded title card
          (see partials/og-image.html). */}}
@@ -191,9 +191,6 @@
                     <div class="nav-item panel-item hover-grow"><a class="nav-link" id="portfolio-nav" data-nav-key="portfolio" href="/portfolio/"><span class="nav-link__text">Portfolio</span></a></div>
                     {{ if site.Params.features.notebook }}
                     <div class="nav-item panel-item hover-grow"><a class="nav-link" id="notebook-nav" data-nav-key="notebook" href="/notebook"><span class="nav-link__text">Notebook</span></a></div>
-                    {{ end }}
-                    {{ if site.Params.features.nowPage }}
-                    <div class="nav-item panel-item hover-grow"><a class="nav-link" id="now-nav" data-nav-key="now" href="/now"><span class="nav-link__text">Now</span></a></div>
                     {{ end }}
                 </nav>
 

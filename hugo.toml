@@ -38,8 +38,7 @@ enableGitInfo = true
 
 [params.features]
   notebook           = false
-  nowPage            = true
-  now                = true   # Now items on /portfolio (data/now.yaml › portfolio)
+  now                = true   # Now: section on /about/, line on Home, note on /portfolio
   nowExpanded        = false
   spotlight          = true
   shortcutHints      = true

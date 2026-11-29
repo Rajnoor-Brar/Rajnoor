@@ -1,13 +1,14 @@
-{{/* Renders data/now.yaml. Variant: "full" (page list) or "snippet" (home slice). */}}
+{{/* Renders data/now.yaml. Off when params.features.now is false.
+       "full"     the Now section on /about/ (anchor #now; /now/ forwards there)
+       "snippet"  the line on Home, linking to that section */}}
 {{ $variant := .Get 0 }}
+{{ if site.Params.features.now }}
 
 {{ if eq $variant "full" }}
-<div class="container-fluid top-spacer"></div>
+<section id="now" class="now-section mb-5" aria-labelledby="now-title">
 
-<div class="now-page container col-12 col-md-8 col-lg-6 py-5 px-4">
-
-  <header class="now-header mb-5">
-    <h1 class="now-title">Now</h1>
+  <header class="now-header mb-3">
+    <h2 class="now-title" id="now-title">Now</h2>
     {{ with site.Data.now.updated }}
     <p class="now-updated">Updated <time>{{ . }}</time>.</p>
     {{ end }}
@@ -31,11 +32,10 @@
     </li>
     {{ end }}
   </ul>
-</div>
+</section>
 
 {{ else if eq $variant "snippet" }}
-  {{ if site.Params.features.nowPage }}
-<a id="now" class="about-now" href="/now/" aria-label="Now — what I'm currently up to">
+<a id="now" class="about-now" href="/about/#now" aria-label="Now — what I'm currently up to">
   <div class="d-block">
     {{ range $i, $item := first 3 site.Data.now.items }}
     <span class="{{ if eq $i 0 }}d-inline{{ else }}d-none d-md-inline{{ end }}">
@@ -46,5 +46,6 @@
     {{ end }}
   </div>
 </a>
-  {{ end }}
+{{ end }}
+
 {{ end }}
