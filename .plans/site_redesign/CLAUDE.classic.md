@@ -41,7 +41,7 @@ The old site's structure and layouts (signature pill on every page, old Home her
 
 Redirects: front-matter `aliases` for `/projects/…` → `/portfolio/…` and `/cv/` → `/dossier/`. Old addresses whose new home is a fragment use `layout: redirect` (`layouts/_default/redirect.html`, front matter `redirect_to`): `/credentials/` → `/portfolio/#credentials`, `/now/` → `/about/#now`. Those pages set `searchable: false` and `sitemap.disable`.
 
-Project URLs come from `hugo.toml › permalinks.page.projects = "/portfolio/:contentbasename/"`. The content folder and internal section key are still `projects`; template tests use `.Path "/projects"`, never the URL.
+Project URLs come from `hugo.toml › permalinks`: pages `/portfolio/:sections[1:]/:contentbasename/`, sections `/portfolio/:sections[1:]/`. A single-page article is `/portfolio/<file>/`; a multi-page project (`content/projects/<name>/_index.html` plus chapter pages, `show`/`weight` in their front matter) is `/portfolio/<name>/` and `/portfolio/<name>/<chapter>/`, and its pages get a chapters list in the margin and chapter previous/next (`partials/project-page-context.html`). The content folder and internal section key are still `projects`; template tests use `.Path "/projects"`, never the URL.
 
 Navigation (the pill's nav panel, hard-coded in `baseof.html`): Home · Portfolio · Dossier · About (+ Notebook behind its flag). `data-nav-key` values: `home`, `projects` (the Portfolio page), `dossier`, `about`.
 

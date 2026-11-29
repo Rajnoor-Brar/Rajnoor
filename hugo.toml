@@ -9,9 +9,15 @@ enableRobotsTXT = true
 # (fetch-depth: 0 in the workflows) or every page gets the newest commit's date.
 enableGitInfo = true
 
+# Project pages live under /portfolio/. A multi-page project (a sub-folder
+# of content/projects with an _index) keeps its folder in the address:
+# /portfolio/lambda/ and /portfolio/lambda/probe/. The section rule is needed
+# too, or a project's landing page would keep the default /projects/... URL.
 [permalinks]
   [permalinks.page]
-    projects = "/portfolio/:contentbasename/"
+    projects = "/portfolio/:sections[1:]/:contentbasename/"
+  [permalinks.section]
+    projects = "/portfolio/:sections[1:]/"
 
 [frontmatter]
   lastmod = ["lastmod", ":git", "date"]

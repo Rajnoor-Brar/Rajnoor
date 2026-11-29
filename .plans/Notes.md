@@ -137,6 +137,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-52** · 2026-11-30 · **The Portfolio page is one column with one section format.** Project groups and credential sections share the column width (the credentials' `col-lg-8`), the heading (the credentials' Spectral 500, up to 2rem), the rule and the row (`projectstyle/35-sections.css`). Project cards: up to three per row (one on phones, two from 576px, three from 1200px; about 280px wide at 1440px), left-aligned, slightly smaller text. Four per row was tried and dropped: about 200px cards at 1440px.
 
+**N-53** · 2026-11-30 · **Multi-page projects keep their folder in the address.** Permalinks are `/portfolio/:sections[1:]/:contentbasename/` for pages and `/portfolio/:sections[1:]/` for sections, so a project in `content/projects/<name>/` (an `_index` plus chapter pages) lands at `/portfolio/<name>/` and `/portfolio/<name>/<chapter>/`. Single-page articles are unchanged. Found by publishing Lambda in a scratch copy: under the old rule its chapters were flattened to `/portfolio/<chapter>/` (two projects with a chapter of the same name would collide) and its landing page kept `/projects/lambda/`, because the page rule does not cover sections. The published site's output is identical before and after.
+
 ---
 
 ## Conventions

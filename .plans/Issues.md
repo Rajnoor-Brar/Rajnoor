@@ -75,6 +75,7 @@ These exist in the tree and do nothing. Each needs a decision eventually: bring 
 - **Done:** `build: never` with cascade in `lambda/_index.html`; gone from the sitemap and the built site.
 - **Note (phase 4):** the three files still use the removed `longTitle` front-matter key; if they are republished, the long title should move to `subtitle`.
 - **Note (phase 5):** their old URLs redirect to `/work/`. If republished, the chapters would be flattened to `/work/probe/` and `/work/quickstart/` by the permalink rule; a multi-page project needs its own rule.
+- **On `classic` (2026-11-30, N-53):** the rule now keeps the sub-folder, so republished they land at `/portfolio/lambda/`, `/portfolio/lambda/probe/` and `/portfolio/lambda/quickstart/`, with the chapters panel and chapter previous/next working (tested in a scratch copy with Lambda published). Two things to do when republishing: move the three `/projects/lambda/…` aliases from `content/projects/_index.html` onto the Lambda pages themselves (they now redirect to `/portfolio/`, not to the chapter), and turn `longTitle` into `subtitle`.
 - **Closes when:** deleted, or rewritten as history on the Heimdall page. Your call.
 
 ### I-05 · Notebook · parked
