@@ -101,7 +101,7 @@ the proton. The photon takes part in the hard scattering in one of two ways [[9
 
 {{< fig src="/resources/Brookhaven/diagrams/inclusive_direct_compton.png,/resources/Brookhaven/diagrams/inclusive_direct_fusion.png" alt="Figure 1 (a),Figure 1 (b)" size="medium" caption=`Direct photoproduction at leading order: QCD Compton scattering, $\gamma q\to qg$ (left), and photon–gluon fusion, $\gamma g\to q\bar q$ (right). The photon enters the hard scattering whole and leaves no remnant. The processes are described in Refs. [<a href="#ref-9">9</a>, <a href="#ref-10">10</a>, <a href="#ref-13">13</a>]; the drawings follow Fig. 1 of Refs. [<a href="#ref-3">3</a>, <a href="#ref-14">14</a>], and photon–gluon fusion also Fig. 1 of Ref. [<a href="#ref-15">15</a>].` >}}
 
-{{< fig src="/resources/Brookhaven/diagrams/inclusive_resolved.png" alt="Figure 2" size="large" caption=`Resolved photoproduction at leading order, here $qg\to qg$: a parton carrying a fraction $x_\gamma$ of the photon's momentum enters the hard scattering, and a photon remnant is left behind. The process is described in Refs. [<a href="#ref-9">9</a>, <a href="#ref-10">10</a>, <a href="#ref-13">13</a>]; the drawing follows Fig. 1(b) of Ref. [<a href="#ref-3">3</a>] and Fig. 1(a) of Ref. [<a href="#ref-14">14</a>].` >}}
+{{< fig src="/resources/Brookhaven/diagrams/inclusive_resolved.png" alt="Figure 2" size="medium" caption=`Resolved photoproduction at leading order, here $qg\to qg$: a parton carrying a fraction $x_\gamma$ of the photon's momentum enters the hard scattering, and a photon remnant is left behind. The process is described in Refs. [<a href="#ref-9">9</a>, <a href="#ref-10">10</a>, <a href="#ref-13">13</a>]; the drawing follows Fig. 1(b) of Ref. [<a href="#ref-3">3</a>] and Fig. 1(a) of Ref. [<a href="#ref-14">14</a>].` >}}
 
 Direct processes dominate when the photon carries most of the hard system's momentum fraction $x_\gamma$;
 resolved processes dominate at small $x_\gamma$. A resolved photon behaves partly like a hadron: it leaves a
@@ -638,7 +638,7 @@ the Pomeron's momentum enters the hard scattering, together with a parton carryi
 the photon's momentum. The jets and the remnants form the system $X$ of mass $M_X$, separated from $p'$ by the
 rapidity gap.
 
-{{< fig src="/resources/Brookhaven/diagrams/diffractive_resolved.png" alt="Figure 11" size="large" caption=`Resolved diffractive dijet photoproduction at leading order: a Pomeron ($I\!P$) is exchanged between the proton and the hard system, and both the photon and the Pomeron leave a remnant. The process is described in Refs. [<a href="#ref-6">6</a>, <a href="#ref-19">19</a>, <a href="#ref-20">20</a>]; the drawing follows Fig. 1(b) of Ref. [<a href="#ref-6">6</a>].` >}}
+{{< fig src="/resources/Brookhaven/diagrams/diffractive_resolved.png" alt="Figure 11" size="medium" caption=`Resolved diffractive dijet photoproduction at leading order: a Pomeron ($I\!P$) is exchanged between the proton and the hard system, and both the photon and the Pomeron leave a remnant. The process is described in Refs. [<a href="#ref-6">6</a>, <a href="#ref-19">19</a>, <a href="#ref-20">20</a>]; the drawing follows Fig. 1(b) of Ref. [<a href="#ref-6">6</a>].` >}}
 
 H1 found that NLO QCD with the H1 2006 diffractive PDFs [[41](#ref-41)], which describes diffractive DIS,
 overshoots photoproduction by about a factor of two (a double ratio of $0.51\pm0.09$), with no clear
@@ -730,7 +730,7 @@ $\hat p_T^{\rm min}=3\,\mathrm{GeV}$, $p_{T0}^{\rm ref}=3.2\,\mathrm{GeV}$).
 In the direct process (figure 14) the whole photon enters the hard scattering. It leaves no
 photon remnant, and so nothing that could interact with the proton remnant and fill the gap.
 
-{{< fig src="/resources/Brookhaven/diagrams/diffractive_direct.png" alt="Figure 14" size="large" caption=`Direct diffractive dijet photoproduction at leading order: the photon couples point-like to a parton of the Pomeron, and only the Pomeron leaves a remnant. The process is described in Refs. [<a href="#ref-6">6</a>, <a href="#ref-19">19</a>, <a href="#ref-20">20</a>]; the drawing follows Fig. 1(a) of Ref. [<a href="#ref-6">6</a>].` >}}
+{{< fig src="/resources/Brookhaven/diagrams/diffractive_direct.png" alt="Figure 14" size="medium" caption=`Direct diffractive dijet photoproduction at leading order: the photon couples point-like to a parton of the Pomeron, and only the Pomeron leaves a remnant. The process is described in Refs. [<a href="#ref-6">6</a>, <a href="#ref-19">19</a>, <a href="#ref-20">20</a>]; the drawing follows Fig. 1(a) of Ref. [<a href="#ref-6">6</a>].` >}}
 
 Generating each photon role alone (`Photon:ProcessType`) locates the excess (figure 15).
 
