@@ -32,14 +32,14 @@ The old site's structure and layouts (signature pill on every page, old Home her
 | URL | Source | What it is |
 |---|---|---|
 | `/` | `content/_index.html` + `shortcodes/homeHero.html` | Old hero: calligraphy, typed bio, Now line. Faint fast-forward button skips the intro. |
-| `/portfolio/` | `content/projects/_index.html` + `layouts/projects/list.html` | Project gallery (groups, tag filters), then the credential sections (`#credentials`), all in one column with one section format (`projectstyle/35-sections.css`) |
+| `/portfolio/` | `content/projects/_index.html` + `layouts/projects/list.html` | Now (`#now`, `partials/now-section.html`), the project gallery (groups, tag filters), then the credential sections (`#credentials`), all in one column with one section format (`projectstyle/35-sections.css`) |
 | `/portfolio/<file>/` | `content/projects/*.html|.md` + `layouts/projects/default.html` | Articles, in a `.sheet` with a left margin |
-| `/about/` | `content/about.html` | Lede, links, Now (`#now`), credits |
+| `/about/` | `content/about.html` | Lede and links, centred; the credits (void kitty, copyright as its caption) at the bottom of the window |
 | `/dossier/` | `content/dossier.html` + `layouts/dossier/single.html` | One-sheet CV built from data; prints to one A4 page |
 | `/404.html` | `content/404.html` | |
 | `/index.json` | `layouts/index.json` | Search index |
 
-Redirects: front-matter `aliases` for `/projects/…` → `/portfolio/…` and `/cv/` → `/dossier/`. Old addresses whose new home is a fragment use `layout: redirect` (`layouts/_default/redirect.html`, front matter `redirect_to`): `/credentials/` → `/portfolio/#credentials`, `/now/` → `/about/#now`. Those pages set `searchable: false` and `sitemap.disable`.
+Redirects: front-matter `aliases` for `/projects/…` → `/portfolio/…` and `/cv/` → `/dossier/`. Old addresses whose new home is a fragment use `layout: redirect` (`layouts/_default/redirect.html`, front matter `redirect_to`): `/credentials/` → `/portfolio/#credentials`, `/now/` → `/portfolio/#now`. Those pages set `searchable: false` and `sitemap.disable`.
 
 Project URLs come from `hugo.toml › permalinks`: pages `/portfolio/:sections[1:]/:contentbasename/`, sections `/portfolio/:sections[1:]/`. A single-page article is `/portfolio/<file>/`; a multi-page project (`content/projects/<name>/_index.html` plus chapter pages, `show`/`weight` in their front matter) is `/portfolio/<name>/` and `/portfolio/<name>/<chapter>/`, and its pages get a chapters list in the margin and chapter previous/next (`partials/project-page-context.html`). The content folder and internal section key are still `projects`; template tests use `.Path "/projects"`, never the URL. The one multi-page project, Lambda, is an unpublished test fixture: it builds only with `hugo server -e fixtures` / `hugo -e fixtures` (environment-targeted cascade in its `_index`, Notes N-54).
 
@@ -85,9 +85,9 @@ Page-specific CSS/JS live under `assets/` and run through `resources.ExecuteAsTe
 |---|---|---|
 | `css/style.css` | `assets/css/style/*.css`: `00-foundations`, `10-command-console`, `20-command-panels`, `30-controls`, `40-motion`, `50-overlays`, `60-toast-loader`, `70-images`, `75-sheet`, `90-utilities` | every page |
 | `js/script.js` | `assets/js/script/*.js`: `00-page-loader`, `01-images`, `02-features`, `10-command-console-init`, `20-theme-and-toast`, `30-command-console-core`, `31-nav-position`, `32-interactions`, `60-spa-navigation` | every page |
-| `css/projectstyle.css` | `assets/css/projectstyle/*.css`: `00-tokens`, `10-base`, `15-margin`, `20-article`, `25-blocks`, `30-gallery`, `35-sections`, `40-credentials`, `60-print` | Portfolio + articles |
+| `css/projectstyle.css` | `assets/css/projectstyle/*.css`: `00-tokens`, `10-base`, `15-margin`, `20-article`, `25-blocks`, `30-gallery`, `35-sections`, `36-now`, `40-credentials`, `60-print` | Portfolio + articles |
 
-Single-file page assets: `homeStyle.css`/`homeScript.js`, `aboutStyle.css` (Now included), `dossierStyle.css` (print rules included), `projectScript.js` (gallery filters, code-block copy, skill-meter pill), `404.css`/`404.js`, `notebookStyle.css`, `spotlight.js`, `shortcutHints.js`.
+Single-file page assets: `homeStyle.css`/`homeScript.js`, `aboutStyle.css`, `dossierStyle.css` (print rules included), `projectScript.js` (gallery filters, code-block copy, skill-meter pill), `404.css`/`404.js`, `notebookStyle.css`, `spotlight.js`, `shortcutHints.js`.
 
 Class-name collisions matter because the Portfolio page loads the article and credential styles together: keep article rules under `.article`, credential rules under `cred-*` / `publication*` / `certificate*` / `skill-badge*`.
 
@@ -115,7 +115,7 @@ Intercepts same-origin link clicks, fetches the page, swaps `#page-content`, the
 | Flag | Effect |
 |---|---|
 | `notebook` (false) | Notebook section, nav entry, RSS, search entries |
-| `now` (true) | Now on About, Home and /dossier |
+| `now` (true) | Now on /portfolio, the line on Home (links there), the margin note on /dossier |
 | `nowExpanded` (false) | Now descriptions open by default |
 | `spotlight` (true) | Search overlay and pill search |
 | `shortcutHints` (true) | `?` shortcuts overlay |

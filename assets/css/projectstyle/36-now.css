@@ -1,0 +1,76 @@
+/* ── Now on /portfolio (partials/now-section.html) ───────────────────────
+   Heading, date line and rule come from 35-sections.css. Each item is a row:
+   the verb in a narrow column, then the phrase; a description opens from it
+   (<details>). The list lines up with the section heading's text. */
+
+.now-items {
+    margin: 1rem 0 0;
+    padding-inline: 0.25rem;
+}
+@media (min-width: 768px) {
+    .now-items { padding-inline: 1rem; }
+}
+.now-item__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--my-border-color);
+    line-height: 1.6;
+}
+
+.now-item__row:last-child {
+    border-bottom: none;
+}
+
+.now-item__verb {
+    font-family: var(--my-font-ui);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--my-gray-1);
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+    flex: 0 0 auto;
+    min-width: 6.5rem;
+}
+
+.now-item__verb em {
+    font-style: italic;
+}
+
+.now-item__phrase {
+    font-family: var(--my-font-article-alt);
+    font-size: 1.05rem;
+    font-weight: 550;
+    color: var(--bs-body-color);
+    flex: 1 1 auto;
+}
+
+.now-item__phrase cite {
+    font-style: italic;
+}
+
+/* ── Description disclosure (<details>) ── */
+.now-item__details {
+  flex: 1;
+}
+
+.now-item__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+  cursor: pointer;
+  list-style: none;
+}
+.now-item__summary::-webkit-details-marker { display: none; }
+
+.now-item__description {
+  font-family: var(--my-font-ui);
+  font-size: 0.82rem;
+  color: var(--my-gray-2);
+  margin: 0.45rem 0 0;
+  padding-left: 7rem;
+  line-height: 1.55;
+}

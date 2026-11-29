@@ -1,11 +1,12 @@
 
-# Shown as the Now section on /about/, the line on Home (linking to it) and a
+# Shown as the Now section at the top of /portfolio/, the line on Home (linking
+# to it) and a
 # margin note on /dossier. Gated by features.now in hugo.toml.
 #
 # Fields:
 #   verb        — short italicised verb ("refining", "reading", "curious about", …)
 #   phrase      — the rest of the line; may contain inline HTML like <cite>…</cite>
-#   description — optional expansion text; shown as a <details> disclosure on /about/
+#   description — optional expansion text; shown as a <details> disclosure on /portfolio/
 #                 and as a native hover tooltip on the home snippet
 #   dossier   — true puts the line in the margin note on /dossier
 

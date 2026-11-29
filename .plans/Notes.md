@@ -151,6 +151,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-59** · 2026-11-30 · **ROOT's icon is the flat black logo** (`ROOT_black.png` from root.cern), with an inverted white copy for the dark theme (`skl_root_black.png` / `skl_root_white.png`), replacing the shadowed white disc of N-57.
 
+**N-60** · 2026-11-30 · **Now moved from About to the top of Portfolio.** It sat on About as a list under the links and read as out of place there; on Portfolio it is the first section, in the same heading, date-line and rule format as the project groups and credentials (`partials/now-section.html`, `projectstyle/36-now.css`), so the page reads: what I'm working on, what I've done, credentials. The Home line and `/now/` now lead to `/portfolio/#now`; the Dossier's margin note is unchanged. About is the lede and links, centred, with the credits at the bottom of the window. The `nowList` shortcode keeps only the Home snippet.
+
 ---
 
 ## Conventions

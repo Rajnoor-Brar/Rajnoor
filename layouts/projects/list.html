@@ -1,4 +1,4 @@
-{{/* /portfolio: the project gallery, then the credentials.
+{{/* /portfolio: Now, the project gallery, then the credentials.
 
      One column (.portfolio-page) holds everything, and every section, project
      group or credential section, is a .portfolio-section with the same
@@ -46,6 +46,9 @@
   {{/* .page-body holds everything that slides on a horizontal SPA hop; the
        breadcrumb-row above stays put as a persistent landmark. */}}
   <div class="page-body">
+
+  {{/* ── Now: what I am working on, before what I have done ── */}}
+  {{ partial "now-section.html" . }}
 
   {{ if $uniqueTags }}
   {{/* `inert` while collapsed: the 0fr-grid collapse hides chips visually but

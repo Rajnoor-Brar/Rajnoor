@@ -1,0 +1,30 @@
+{{/* Now (data/now.yaml): the first section on /portfolio, in the same format
+     as the project groups and credential sections (35-sections.css), with
+     the update date as the description line. Anchor #now; /now/ and the line
+     on Home lead here. Off when params.features.now is false. Item styles:
+     projectstyle/36-now.css. */}}
+{{ if and site.Params.features.now site.Data.now.items }}
+<section id="now" class="portfolio-section now-section" aria-labelledby="now-title">
+  <h2 class="portfolio-section__title" id="now-title">Now</h2>
+  {{ with site.Data.now.updated }}<p class="portfolio-section__desc">Updated {{ . }}</p>{{ end }}
+  <hr>
+  <ul class="now-items list-unstyled">
+    {{ range site.Data.now.items }}
+    <li class="now-item__row">
+      {{ if .description }}
+      <details class="now-item__details"{{ if site.Params.features.nowExpanded }} open{{ end }}>
+        <summary class="now-item__summary">
+          <span class="now-item__verb"><em>{{ .verb }}</em></span>
+          <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
+        </summary>
+        <p class="now-item__description">{{ .description }}</p>
+      </details>
+      {{ else }}
+      <span class="now-item__verb"><em>{{ .verb }}</em></span>
+      <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

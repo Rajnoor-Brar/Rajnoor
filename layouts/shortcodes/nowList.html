@@ -1,41 +1,11 @@
-{{/* Renders data/now.yaml. Off when params.features.now is false.
-       "full"     the Now section on /about/ (anchor #now; /now/ forwards there)
-       "snippet"  the line on Home, linking to that section */}}
+{{/* The Now line on Home (data/now.yaml), linking to the Now section on
+     /portfolio (partials/now-section.html). Off when params.features.now is
+     false. Usage: {{< nowList "snippet" >}} */}}
 {{ $variant := .Get 0 }}
 {{ if site.Params.features.now }}
 
-{{ if eq $variant "full" }}
-<section id="now" class="now-section mb-5" aria-labelledby="now-title">
-
-  <header class="now-header mb-3">
-    <h2 class="now-title" id="now-title">Now</h2>
-    {{ with site.Data.now.updated }}
-    <p class="now-updated">Updated <time>{{ . }}</time>.</p>
-    {{ end }}
-  </header>
-
-  <ul class="now-items list-unstyled">
-    {{ range site.Data.now.items }}
-    <li class="now-item__row">
-      {{ if .description }}
-      <details class="now-item__details"{{ if site.Params.features.nowExpanded }} open{{ end }}>
-        <summary class="now-item__summary">
-          <span class="now-item__verb"><em>{{ .verb }}</em></span>
-          <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
-        </summary>
-        <p class="now-item__description">{{ .description }}</p>
-      </details>
-      {{ else }}
-      <span class="now-item__verb"><em>{{ .verb }}</em></span>
-      <span class="now-item__phrase">{{ .phrase | safeHTML }}</span>
-      {{ end }}
-    </li>
-    {{ end }}
-  </ul>
-</section>
-
-{{ else if eq $variant "snippet" }}
-<a id="now" class="about-now" href="/about/#now" aria-label="Now — what I'm currently up to">
+{{ if eq $variant "snippet" }}
+<a id="now" class="about-now" href="/portfolio/#now" aria-label="Now — what I'm currently up to">
   <div class="d-block">
     {{ range $i, $item := first 3 site.Data.now.items }}
     <span class="{{ if eq $i 0 }}d-inline{{ else }}d-none d-md-inline{{ end }}">
