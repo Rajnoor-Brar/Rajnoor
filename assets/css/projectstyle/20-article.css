@@ -117,7 +117,7 @@
 }
 
 /* ── Math ────────────────────────────────────────────────────────────────── */
-.katex {
+.article .katex {
     font-size: 1em;
     white-space: normal !important;
 }

@@ -121,7 +121,7 @@
     const p = path.replace(/[?#].*/, '');
     if (p === '/' || p === '') return 'home';
     const first = p.replace(/^\//, '').split('/')[0];
-    const map = { projects: 'projects', notebook: 'notebook', about: 'about', now: 'now', credentials: 'credentials' };
+    const map = { work: 'projects', projects: 'projects', notebook: 'notebook', about: 'about', now: 'now' };
     return map[first] || '';
   }
 
@@ -331,8 +331,10 @@
     navigateTo(location.pathname + location.search + location.hash, false, savedY, null, popDir);
   });
 
-  // Stamp initial history entry so popstate works on first back
-  history.replaceState({ url: location.pathname, scrollY: 0, idx: 0 }, '', location.pathname);
+  // Stamp initial history entry so popstate works on first back. The URL is
+  // left as it is: rewriting it to the bare pathname dropped ?query and #anchor
+  // (a link to /work/#credentials landed at the top of /work/).
+  history.replaceState({ url: location.pathname + location.search + location.hash, scrollY: 0, idx: 0 }, '');
 
   // Apply active nav on initial load (replaces the removed inline script)
   document.addEventListener('DOMContentLoaded', () => {

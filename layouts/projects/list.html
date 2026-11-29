@@ -28,7 +28,7 @@
       <nav id="project-breadcrumb" aria-label="breadcrumb">
         <ol class="breadcrumb align-items-center d-flex mb-0">
           <li class="breadcrumb-item d-flex align-items-center">
-            <a class="btn page-nav active">Projects</a>
+            <a class="btn page-nav active">Work</a>
           </li>
         </ol>
       </nav>
@@ -97,6 +97,12 @@
     </div>
 
   </div>
+
+  {{/* ── Credentials: papers, education, exams, skills, languages,
+       certificates (data/credentials.yaml). /credentials/ lands here. ── */}}
+  <section id="credentials" class="container-fluid col-12 col-lg-8 mx-auto" aria-label="Credentials">
+    {{ partial "credentials-list.html" . }}
+  </section>
   </div>{{/* .page-body */}}
 </div>
 {{ end }}

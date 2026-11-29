@@ -1,4 +1,4 @@
-# Proficiency vocabularies for the credentials page (/credentials/).
+# Proficiency vocabularies for the credential badges on /work/.
 # Single source for the level→word maps; index = level − 1.
 
 # Skill-badge meter: level 1–10 → word shown in the hover/tap pill.
