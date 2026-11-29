@@ -99,6 +99,21 @@
   margin: 0 0.5em;
 }
 
+/* The void kitty, with the copyright line as its caption. The SVG is drawn
+   in black, so dark mode inverts it (as on the 404 page). */
+.about-credits__figure {
+  width: fit-content;
+  margin: 0 0.5em;
+  text-align: center;
+}
+.about-credits__kitty {
+  display: block;
+  width: 6rem;
+  height: auto;
+  margin: 0 auto 0.5rem;
+}
+html[data-bs-theme="dark"] .about-credits__kitty { filter: invert(1); }
+
 .about-credits a {
   color: var(--my-gray-3);
   text-decoration: underline;
