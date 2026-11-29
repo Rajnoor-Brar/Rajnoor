@@ -1,11 +1,11 @@
-# Project data for the gallery on /work/ and for /portfolio.
+# Project data for the gallery on /portfolio/ and for /dossier.
 #
-# groups: section headings on /work/, in the order written here.
+# groups: section headings on /portfolio/, in the order written here.
 # projects: one entry per project.
 #   path       content path, resolved with site.GetPage (so URL overrides in
 #              front matter are honoured)
 #   show       false hides the project everywhere
-#   portfolio  true lists it on /portfolio (it must also have show: true)
+#   dossier    true lists it on /dossier (it must also have show: true)
 #   weight     order within its group; chapter-page weights stay in front matter
 #   group      slug of an entry in `groups`
 #   tags       the gallery's filter chips; search uses them too
@@ -32,7 +32,7 @@ projects:
   - slug: heimdall
     path: /projects/heimdall
     show: true
-    portfolio: true
+    dossier: true
     weight: 10
     group: simulations
     tags: ["Python", "C++", "HEP", "Monte Carlo"]
@@ -45,7 +45,7 @@ projects:
   - slug: brookhaven
     path: /projects/brookhaven
     show: true
-    portfolio: true
+    dossier: true
     weight: 20
     group: simulations
     tags: ["C++", "HEP", "Monte Carlo", "Rivet"]
@@ -56,7 +56,7 @@ projects:
   - slug: ellipsoidal-channel
     path: /projects/Ellipsoidal_Channel
     show: true
-    portfolio: true
+    dossier: true
     weight: 10
     group: experimentation
     tags: ["MATLAB", "Visualisation"]
@@ -67,7 +67,7 @@ projects:
   - slug: lambda
     path: /projects/lambda
     show: false
-    portfolio: false
+    dossier: false
     weight: 5
     group: experimentation
     tags: []

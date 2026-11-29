@@ -1,6 +1,6 @@
 /* ── Sheet: a text column with a margin on its left ───────────────────────────
-   Used by project articles (layouts/projects/default.html) and /portfolio
-   (layouts/portfolio/single.html). The rest of the site keeps the old layouts.
+   Used by project articles (layouts/projects/default.html) and /dossier
+   (layouts/dossier/single.html). The rest of the site keeps the old layouts.
 
    .sheet          the centred column; its left padding is the margin
    .m              anything that lives in the margin: floated into that padding

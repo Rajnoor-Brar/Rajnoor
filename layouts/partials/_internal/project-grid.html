@@ -1,13 +1,20 @@
-{{/* Renders the card-grid wrapper for one project group.
-     Context: a slice of project-data entries (each with .path, .weight,
-     and all card fields consumed by project-card.html). */}}
-<div class="project-group__grid flex-center container-fluid">
-  <div class="project-group__grid-row container col-12 col-md-8 col-lg-6">
-    {{ range sort . "weight" }}
+{{/* One project group on /portfolio, in the same section format as the
+     credential sections (projectstyle/35-sections.css).
+     Context: dict with
+       id       group slug (the section's #group-<id> anchor, data-group)
+       title    heading
+       desc     optional one line under the heading
+       entries  slice of data/projects.yaml entries (card fields, .path, .weight) */}}
+<section class="portfolio-section project-group" id="group-{{ .id }}" data-group="{{ .id }}">
+  <h2 class="portfolio-section__title">{{ .title }}</h2>
+  {{ with .desc }}<p class="portfolio-section__desc">{{ . }}</p>{{ end }}
+  <hr>
+  <div class="portfolio-section__row project-row">
+    {{ range sort .entries "weight" }}
       {{ $entry := . }}
       {{ with site.GetPage $entry.path }}
         {{ partial "project-card.html" (merge $entry (dict "href" .RelPermalink)) }}
       {{ end }}
     {{ end }}
   </div>
-</div>
+</section>

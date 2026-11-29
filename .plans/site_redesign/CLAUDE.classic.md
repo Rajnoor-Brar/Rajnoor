@@ -25,37 +25,37 @@ Design records live in `.plans/`: `Notes.md` (decisions, N-nn), `Issues.md` (ope
 
 ## What this branch is
 
-The old site's structure and layouts (signature pill on every page, old Home hero, project gallery, credential cards, old About), with selected parts of the redesign: the article format with a margin contents panel, `/portfolio`, `/work/` addresses, Now inside About, and the non-visual fixes (Notes N-42 onward).
+The old site's structure and layouts (signature pill on every page, old Home hero, project gallery, credential cards, old About), with selected parts of the redesign: the article format with a margin contents panel, `/dossier`, `/portfolio/` addresses, Now inside About, and the non-visual fixes (Notes N-42 onward).
 
 ## Site structure
 
 | URL | Source | What it is |
 |---|---|---|
 | `/` | `content/_index.html` + `shortcodes/homeHero.html` | Old hero: calligraphy, typed bio, Now line. Faint fast-forward button skips the intro. |
-| `/work/` | `content/projects/_index.html` + `layouts/projects/list.html` | Project gallery (groups, tag filters), then the credential sections (`#credentials`) |
-| `/work/<file>/` | `content/projects/*.html|.md` + `layouts/projects/default.html` | Articles, in a `.sheet` with a left margin |
+| `/portfolio/` | `content/projects/_index.html` + `layouts/projects/list.html` | Project gallery (groups, tag filters), then the credential sections (`#credentials`), all in one column with one section format (`projectstyle/35-sections.css`) |
+| `/portfolio/<file>/` | `content/projects/*.html|.md` + `layouts/projects/default.html` | Articles, in a `.sheet` with a left margin |
 | `/about/` | `content/about.html` | Lede, links, Now (`#now`), credits |
-| `/portfolio/` | `content/portfolio.html` + `layouts/portfolio/single.html` | One-sheet CV built from data; prints to one A4 page |
+| `/dossier/` | `content/dossier.html` + `layouts/dossier/single.html` | One-sheet CV built from data; prints to one A4 page |
 | `/404.html` | `content/404.html` | |
 | `/index.json` | `layouts/index.json` | Search index |
 
-Redirects: front-matter `aliases` for `/projects/…` → `/work/…` and `/cv/` → `/portfolio/`. Old addresses whose new home is a fragment use `layout: redirect` (`layouts/_default/redirect.html`, front matter `redirect_to`): `/credentials/` → `/work/#credentials`, `/now/` → `/about/#now`. Those pages set `searchable: false` and `sitemap.disable`.
+Redirects: front-matter `aliases` for `/projects/…` → `/portfolio/…` and `/cv/` → `/dossier/`. Old addresses whose new home is a fragment use `layout: redirect` (`layouts/_default/redirect.html`, front matter `redirect_to`): `/credentials/` → `/portfolio/#credentials`, `/now/` → `/about/#now`. Those pages set `searchable: false` and `sitemap.disable`.
 
-Project URLs come from `hugo.toml › permalinks.page.projects = "/work/:contentbasename/"`. The content folder and internal section key are still `projects`; template tests use `.Path "/projects"`, never the URL.
+Project URLs come from `hugo.toml › permalinks.page.projects = "/portfolio/:contentbasename/"`. The content folder and internal section key are still `projects`; template tests use `.Path "/projects"`, never the URL.
 
-Navigation (the pill's nav panel, hard-coded in `baseof.html`): Home · Work · About · Portfolio (+ Notebook behind its flag). `data-nav-key` values: `home`, `projects`, `about`, `portfolio`.
+Navigation (the pill's nav panel, hard-coded in `baseof.html`): Home · Portfolio · Dossier · About (+ Notebook behind its flag). `data-nav-key` values: `home`, `projects` (the Portfolio page), `dossier`, `about`.
 
 ## Architecture
 
 ### Layouts
-- **Base:** `layouts/_default/baseof.html`: theme before first paint, fonts, CDN assets, the pill (`#command-console`), page-gated KaTeX/Prism (`$needsLibs`: Work, articles, notebook), `pageStyle` / `pageScript`, spotlight, shortcuts overlay, `#toast`.
+- **Base:** `layouts/_default/baseof.html`: theme before first paint, fonts, CDN assets, the pill (`#command-console`), page-gated KaTeX/Prism (`$needsLibs`: Portfolio, articles, notebook), `pageStyle` / `pageScript`, spotlight, shortcuts overlay, `#toast`.
 - **Articles:** `projects/default.html`: `.top-spacer`, then `.page-body > .sheet` holding the contents panel (`aside.article-margin.m`: back link, chapters, "On this page" built at build time from the content's `<h2 id>` headings), the `article.article` (title block with "Revised" date, content), and previous/next links. Articles need `layout: default` in front matter.
-- **Work:** `projects/list.html`: breadcrumb + filter toggle, gallery groups, then `partials/credentials-list.html` in `section#credentials`.
-- **Portfolio:** `portfolio/single.html` (content sets `type: portfolio`).
+- **Portfolio:** `projects/list.html`: breadcrumb + filter toggle, gallery groups, then `partials/credentials-list.html` in `section#credentials`.
+- **Dossier:** `dossier/single.html` (content sets `type: dossier`).
 - **Redirect:** `_default/redirect.html`.
 
 ### The sheet (`css/style/75-sheet.css`, global)
-Used by articles and `/portfolio`. `.sheet` is a centred column whose left padding is the margin (11rem margin, 2.5rem gutter, 38rem measure); a hairline rule sits in the gutter. Anything with class `.m` floats into the margin beside the line it is written on (contents panel, sidenotes, `.sheet-label` section names in `.sheet-section`). Inside a sheet every font role points at Spectral (code stays Inconsolata). Below lg (991.98px) the margin folds: `.m` drops inline, labels become headings, the article contents panel becomes a wrapped run above the title. The contents panel is static, not sticky (it would cover sidenotes).
+Used by articles and `/dossier`. `.sheet` is a centred column whose left padding is the margin (11rem margin, 2.5rem gutter, 38rem measure); a hairline rule sits in the gutter. Anything with class `.m` floats into the margin beside the line it is written on (contents panel, sidenotes, `.sheet-label` section names in `.sheet-section`). Inside a sheet every font role points at Spectral (code stays Inconsolata). Below lg (991.98px) the margin folds: `.m` drops inline, labels become headings, the article contents panel becomes a wrapped run above the title. The contents panel is static, not sticky (it would cover sidenotes).
 
 ### Content convention
 Content files are **HTML** with YAML front matter (Markdown for code-heavy articles, e.g. `Ellipsoidal_Channel.md`). Keys:
@@ -65,7 +65,7 @@ Content files are **HTML** with YAML front matter (Markdown for code-heavy artic
 title: "Heimdall"             # required — <title>, search index, h1 on articles (short name)
 subtitle: "…"                 # articles: the one-sentence description under the title
 description: "…"              # <meta description>, og:description, search index
-active_nav: "projects"        # home | projects | about | portfolio | notebook
+active_nav: "projects"        # home | projects (Portfolio) | dossier | about | notebook
 layout: default               # articles only
 lastmod: 2026-11-13           # optional — pins the "Revised" date; otherwise git's last commit date
 pageScript: "/js/foo.js"      # optional — one script
@@ -85,28 +85,28 @@ Page-specific CSS/JS live under `assets/` and run through `resources.ExecuteAsTe
 |---|---|---|
 | `css/style.css` | `assets/css/style/*.css`: `00-foundations`, `10-command-console`, `20-command-panels`, `30-controls`, `40-motion`, `50-overlays`, `60-toast-loader`, `70-images`, `75-sheet`, `90-utilities` | every page |
 | `js/script.js` | `assets/js/script/*.js`: `00-page-loader`, `01-images`, `02-features`, `10-command-console-init`, `20-theme-and-toast`, `30-command-console-core`, `31-nav-position`, `32-interactions`, `60-spa-navigation` | every page |
-| `css/projectstyle.css` | `assets/css/projectstyle/*.css`: `00-tokens`, `10-base`, `15-margin`, `20-article`, `25-blocks`, `30-gallery`, `40-credentials`, `60-print` | Work + articles |
+| `css/projectstyle.css` | `assets/css/projectstyle/*.css`: `00-tokens`, `10-base`, `15-margin`, `20-article`, `25-blocks`, `30-gallery`, `35-sections`, `40-credentials`, `60-print` | Portfolio + articles |
 
-Single-file page assets: `homeStyle.css`/`homeScript.js`, `aboutStyle.css` (Now included), `portfolioStyle.css` (print rules included), `projectScript.js` (gallery filters, code-block copy, skill-meter pill), `404.css`/`404.js`, `notebookStyle.css`, `spotlight.js`, `shortcutHints.js`.
+Single-file page assets: `homeStyle.css`/`homeScript.js`, `aboutStyle.css` (Now included), `dossierStyle.css` (print rules included), `projectScript.js` (gallery filters, code-block copy, skill-meter pill), `404.css`/`404.js`, `notebookStyle.css`, `spotlight.js`, `shortcutHints.js`.
 
-Class-name collisions matter because Work loads the article and credential styles together: keep article rules under `.article`, credential rules under `cred-*` / `publication*` / `certificate*` / `skill-badge*`.
+Class-name collisions matter because the Portfolio page loads the article and credential styles together: keep article rules under `.article`, credential rules under `cred-*` / `publication*` / `certificate*` / `skill-badge*`.
 
 ### SPA router (`60-spa-navigation.js`, on)
-Intercepts same-origin link clicks, fetches the page, swaps `#page-content`, the single `#page-style` and `#page-script`, and the font link; horizontal slide between gallery and articles (`/work/…`), vertical between top-level pages by nav order. Pages register teardown with `window.__registerCleanup(fn)`. Scrolls to `#hash` targets after a swap. Its first history entry keeps the full address (query and fragment).
+Intercepts same-origin link clicks, fetches the page, swaps `#page-content`, the single `#page-style` and `#page-script`, and the font link; horizontal slide between gallery and articles (`/portfolio/…`), vertical between top-level pages by nav order. Pages register teardown with `window.__registerCleanup(fn)`. Scrolls to `#hash` targets after a swap. Its first history entry keeps the full address (query and fragment).
 
 ### `data/` directory
 | File | Drives |
 |---|---|
-| `projects.yaml` | `groups` (gallery headings, order) and `projects`: `slug`, `path`, `show`, `portfolio`, `weight`, `group`, `tags`, `cardImage[_light/_dark]`, `cardTitle`, `cardText`. Order: `partials/project-order.html` (also prev/next on articles). |
-| `credentials.yaml` | Sections for `/work/` and `/portfolio`: `section`, `key` (anchor and portfolio key), `type` (`publication`, `certificate`, `skill`, `language`), entries with `show` (card on /work/) and `portfolio` (line on /portfolio). Certificates may add `result` / `year` for the CV. |
-| `portfolio.yaml` | `/portfolio`: name, affiliation, `revised` (by hand), `publishes_as`, abstract, contact, section order and margin labels |
-| `now.yaml` | Now items (`verb`, `phrase`, `description`, `portfolio`) |
+| `projects.yaml` | `groups` (gallery headings, order) and `projects`: `slug`, `path`, `show`, `dossier`, `weight`, `group`, `tags`, `cardImage[_light/_dark]`, `cardTitle`, `cardText`. Order: `partials/project-order.html` (also prev/next on articles). |
+| `credentials.yaml` | Sections for `/portfolio/` and `/dossier`: `section`, `key` (anchor and dossier key), `type` (`publication`, `certificate`, `skill`, `language`), entries with `show` (card on /portfolio/) and `dossier` (line on /dossier). Certificates may add `result` / `year` for the CV. |
+| `dossier.yaml` | `/dossier`: name, affiliation, `revised` (by hand), `publishes_as`, abstract, contact, section order and margin labels |
+| `now.yaml` | Now items (`verb`, `phrase`, `description`, `dossier`) |
 | `labels.yaml` | Skill-level and language-band words |
 | `heroPhrases.yaml` | Home typography and calligraphy |
 | `script.yaml` | JS config: `home.timing`, spotlight toasts |
 | `colors.yaml`, `style.yaml`, `toast.yaml` | Design tokens |
 
-**The portfolio rule:** an item appears on `/portfolio` if and only if its `portfolio:` is true (projects also need `show: true`). A section with nothing switched on is omitted.
+**The dossier rule:** an item appears on `/dossier` if and only if its `dossier:` is true (projects also need `show: true`). A section with nothing switched on is omitted.
 
 ### Home intro
 `homeScript.js` draws the calligraphy, un-draws it, types the bio, then fades in the Now line and stamps `rj_hero_seen_at`. `showFinished()` is the single source of the finished page, used when the intro was seen in the last 12 h, under reduced motion, by the fast-forward button (`#hero-skip`, bottom centre, shown only while the intro plays), by Escape, and by a watchdog at 1.5× the planned length + 2 s. With scripts off a `<noscript>` style shows the finished page.
@@ -115,7 +115,7 @@ Intercepts same-origin link clicks, fetches the page, swaps `#page-content`, the
 | Flag | Effect |
 |---|---|
 | `notebook` (false) | Notebook section, nav entry, RSS, search entries |
-| `now` (true) | Now on About, Home and /portfolio |
+| `now` (true) | Now on About, Home and /dossier |
 | `nowExpanded` (false) | Now descriptions open by default |
 | `spotlight` (true) | Search overlay and pill search |
 | `shortcutHints` (true) | `?` shortcuts overlay |
@@ -124,10 +124,10 @@ Intercepts same-origin link clicks, fetches the page, swaps `#page-content`, the
 `localStorage.theme` (`light` | `dark` | `auto`); the pill cycles it; `Alt+T`. A blocking inline script sets `data-bs-theme` before first paint. Theme-aware images: `partials/themedImg.html`.
 
 ### Math and code
-KaTeX and Prism load on Work, articles and notebook pages. `/portfolio` loads neither: inline `\(x\)` in a paper title is rendered there as `<i>x</i>`. Code colours: `data/colors.yaml › code`.
+KaTeX and Prism load on Portfolio, articles and notebook pages. `/dossier` loads neither: inline `\(x\)` in a paper title is rendered there as `<i>x</i>`. Code colours: `data/colors.yaml › code`.
 
 ### Print
-Articles: `projectstyle/60-print.css`. Portfolio: `@media print` in `portfolioStyle.css` (A4, margin kept). The one place raw colour keywords are allowed.
+Articles: `projectstyle/60-print.css`. Dossier: `@media print` in `dossierStyle.css` (A4, margin kept). The one place raw colour keywords are allowed.
 
 ## Design System Rules
 - **Colours:** CSS custom properties generated from `data/colors.yaml` (`tokens`, `code`, `language_bands`). Always `var(--my-*)`, never hex. `--my-mat` is the light mat behind plots in dark mode.

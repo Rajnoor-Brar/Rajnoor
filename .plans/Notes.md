@@ -133,6 +133,10 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-50** · 2026-11-30 · **Removed:** the Credentials page (`content/credentials.html` is now a redirect), the Now page and `nowStyle.css` (its rules moved into `aboutStyle.css`), the `credentialsList` shortcode (now `partials/credentials-list.html`), the Credentials and Now nav entries, the `nowPage` flag (now `now`), five article colour tokens in `colors.yaml › code` that only the old article CSS read. Heimdall and Brookhaven pin `lastmod: 2026-11-13`, the last change to their text.
 
+**N-51** · 2026-11-30 · **Renamed: Work → Portfolio, Portfolio → Dossier.** The project-and-credentials page is now "Portfolio" at `/portfolio/`, articles at `/portfolio/<name>/`; the one-sheet CV is "Dossier" at `/dossier/` (`/cv/` still redirects). Nav: Home · Portfolio · Dossier · About. Files and data follow: `layouts/dossier/`, `dossierStyle.css`, `data/dossier.yaml`, and the flag that puts an item on the CV is `dossier:` (it was `portfolio:`, which would now read as "on the Portfolio page"). The dossier's projects section is labelled "Projects". No redirects from `/work/…` or the old `/portfolio/` CV: neither was ever deployed; `/projects/…`, `/credentials/` and `/now/`, which were, still redirect. Supersedes the address parts of N-42 to N-50.
+
+**N-52** · 2026-11-30 · **The Portfolio page is one column with one section format.** Project groups and credential sections share the column width (the credentials' `col-lg-8`), the heading (the credentials' Spectral 500, up to 2rem), the rule and the row (`projectstyle/35-sections.css`). Project cards: up to three per row (one on phones, two from 576px, three from 1200px; about 280px wide at 1440px), left-aligned, slightly smaller text. Four per row was tried and dropped: about 200px cards at 1440px.
+
 ---
 
 ## Conventions

@@ -114,51 +114,8 @@
 }
 
 /* ── Project groups ─────────────────────────────────────────────────────── */
-.project-group {
-    margin-bottom: 1rem;
-}
-
-/* Grid wrapper — centering via .flex-center utility; this resets the
-   container-fluid gutter (was p-0 m-0). */
-.project-group__grid {
-    padding: 0;
-    margin: 0;
-}
-
-/* Card row — wraps cards; evenly spaced below lg, space-between at lg+.
-   align-items: stretch so cards in the same row share the tallest's height
-   (each .project-card carries h-100, which then fills the stretched wrap). */
-.project-group__grid-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    justify-content: space-evenly;
-}
-@media (min-width: 992px) {
-    .project-group__grid-row { justify-content: space-between; }
-}
-
 .project-group.hidden {
     display: none;
-}
-
-.project-group__title {
-    font-family: var(--my-font-title);
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    font-weight: 300;
-    color: var(--bs-body-color);
-    margin-bottom: 0.25rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--my-border-color);
-}
-
-.project-group__desc {
-    font-family: var(--my-font-subtitle-alt);
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--my-gray-1);
-    margin-top: 0.25rem;
-    margin-bottom: 0;
 }
 
 /* ── Filter chips ───────────────────────────────────────────────────────── */
@@ -198,9 +155,31 @@
 
 .project-card-wrap {
     padding: 0;
-    margin: 1.5rem;   /* was the m-4 utility on the markup */
     transition: opacity var(--motion-base) ease, transform var(--motion-base) ease;
 }
+/* Project rows: up to three cards. The count steps up with the column's
+   width so a card stays at least about 230px wide: one on phones, two from
+   sm, three from xl. Rows start at the left, so a group with one project
+   does not leave a lone card in the middle. */
+/* Two classes: outranks the shared .portfolio-section__row (35-sections.css,
+   later in the bundle), which centres its cards. */
+.portfolio-section__row.project-row {
+    --project-gap: 1.5rem;
+    --project-cols: 1;
+    gap: var(--project-gap);
+    justify-content: flex-start;
+}
+.project-row .project-card-wrap {
+    flex: 0 0 calc((100% - (var(--project-cols) - 1) * var(--project-gap)) / var(--project-cols));
+    max-width: none;
+}
+@media (min-width: 576px)  { .portfolio-section__row.project-row { --project-cols: 2; } }
+@media (min-width: 1200px) { .portfolio-section__row.project-row { --project-cols: 3; } }
+
+/* Narrower cards: slightly smaller type */
+.project-row .card-body { padding: 0.85rem; }
+.project-row .card-title { font-size: 1.1rem; }
+.project-row .card-text { font-size: 0.875rem; line-height: 1.45; }
 .project-card-wrap.hidden {
     display: none;
 }

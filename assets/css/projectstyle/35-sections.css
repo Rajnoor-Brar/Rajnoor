@@ -1,0 +1,49 @@
+/* ── /portfolio sections: project groups and credential sections alike ───────
+   Markup: partials/_internal/project-grid.html (project groups) and
+   partials/credentials-list.html (credentials), both inside .portfolio-page
+   (layouts/projects/list.html). One width, one heading, one rule, one card
+   row, so the gallery and the credentials read as one page. The heading is
+   the credentials' original one. */
+
+.portfolio-section {
+  padding-block: 1.5rem;
+}
+@media (min-width: 992px) {
+  .portfolio-section { padding-inline: 1.5rem; }
+}
+
+.portfolio-section__title,
+.portfolio-section__desc {
+  padding-inline: 0.25rem;
+}
+@media (min-width: 768px) {
+  .portfolio-section__title,
+  .portfolio-section__desc { padding-inline: 1rem; }
+}
+
+.portfolio-section__title {
+  font-family: var(--my-font-title);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 500;
+  color: var(--my-black);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* One line under a project group's heading, above the rule */
+.portfolio-section__desc {
+  font-family: var(--my-font-subtitle-alt);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--my-gray-1);
+  margin: 0.25rem 0 0;
+}
+
+.portfolio-section__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin-block: 1rem;
+  padding-block: 1rem 0;
+}

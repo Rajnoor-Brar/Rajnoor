@@ -1,15 +1,15 @@
-{{/* /portfolio — the one-sheet CV, in a .sheet (css/style/75-sheet.css). It prints.
+{{/* /dossier — the one-sheet CV, in a .sheet (css/style/75-sheet.css). It prints.
 
      Built only from data:
-       data/portfolio.yaml    name, abstract, contact, section order and labels
-       data/projects.yaml     projects with  portfolio: true  (and show: true)
-       data/credentials.yaml  entries with   portfolio: true
-       data/now.yaml          items with     portfolio: true  (margin note)
+       data/dossier.yaml    name, abstract, contact, section order and labels
+       data/projects.yaml     projects with  dossier: true  (and show: true)
+       data/credentials.yaml  entries with   dossier: true
+       data/now.yaml          items with     dossier: true  (margin note)
      A section with nothing switched on is left out, heading included.
 
      Section labels are .sheet-label (75-sheet.css): in the margin on wide
      screens and on paper, headings above their section when the margin folds.
-     Styles, print included: assets/css/portfolioStyle.css.
+     Styles, print included: assets/css/dossierStyle.css.
 
      Credential types and the fields read (data/credentials.yaml):
        publication  title, authors, journal, year, doi
@@ -17,7 +17,7 @@
        skill        label, used_in, note
        language     label, note | the band's word (data/labels.yaml) */}}
 {{ define "main" }}
-{{- $pf := site.Data.portfolio -}}
+{{- $pf := site.Data.dossier -}}
 {{- $me := $pf.publishes_as | default "" -}}
 <div class="container-fluid top-spacer"></div>
 <div class="sheet">
@@ -37,7 +37,7 @@
   </header>
 
   {{/* Now: a margin note beside the abstract. */}}
-  {{- $nowItems := where (site.Data.now.items | default slice) "portfolio" true -}}
+  {{- $nowItems := where (site.Data.now.items | default slice) "dossier" true -}}
   {{ if and site.Params.features.now $nowItems }}
   <aside class="cv-now sidenote m" aria-label="Now">
     Now:
@@ -54,8 +54,8 @@
     {{- $key := .key -}}
     {{- $label := .label -}}
 
-    {{ if eq $key "work" }}
-      {{- $projects := where (partial "project-order.html" $) "portfolio" true -}}
+    {{ if eq $key "projects" }}
+      {{- $projects := where (partial "project-order.html" $) "dossier" true -}}
       {{ if $projects }}
   <section class="sheet-section" aria-labelledby="cv-{{ $key }}">
     <h2 class="sheet-label m" id="cv-{{ $key }}">{{ $label }}</h2>
@@ -93,7 +93,7 @@
     {{ else }}
       {{ range where site.Data.credentials "key" $key }}
         {{- $type := .type -}}
-        {{- $entries := where .entries "portfolio" true -}}
+        {{- $entries := where .entries "dossier" true -}}
         {{ if $entries }}
   <section class="sheet-section" aria-labelledby="cv-{{ $key }}">
     <h2 class="sheet-label m" id="cv-{{ $key }}">{{ $label }}</h2>
@@ -132,7 +132,7 @@
           {{ else if eq $type "certificate" }}
     <ul class="cv-records">
       {{ range $entries }}
-      {{- /* result and year are portfolio wordings; the card fields are the fallback */ -}}
+      {{- /* result and year are dossier wordings; the card fields are the fallback */ -}}
       {{- $result := .result | default .marks -}}
       {{- $year := .year | default .date -}}
       <li class="cv-record">

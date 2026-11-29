@@ -1,13 +1,13 @@
 
 # Shown as the Now section on /about/, the line on Home (linking to it) and a
-# margin note on /portfolio. Gated by features.now in hugo.toml.
+# margin note on /dossier. Gated by features.now in hugo.toml.
 #
 # Fields:
 #   verb        — short italicised verb ("refining", "reading", "curious about", …)
 #   phrase      — the rest of the line; may contain inline HTML like <cite>…</cite>
 #   description — optional expansion text; shown as a <details> disclosure on /about/
 #                 and as a native hover tooltip on the home snippet
-#   portfolio   — true puts the line in the margin note on /portfolio
+#   dossier   — true puts the line in the margin note on /dossier
 
 updated: "May 2026"
 
@@ -15,12 +15,12 @@ items:
   - verb: "learning"
     phrase: "ML and Rust"
     description: "Something I've been meaning to do for a while. I guess it's time to open the youtube."
-    portfolio: true
+    dossier: true
 
   - verb: "exploring"
     phrase: "High Energy Physics"
     description: "Use real data to do analysis, and get used to the tools and process"
-    portfolio: true
+    dossier: true
 
   # - verb: "learning"
   #   phrase: "differential geometry and its role in general relativity"

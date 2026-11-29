@@ -99,7 +99,7 @@ glows:
   - size: lg
     value: 'var(--my-theme-accent) 0 0 8px'
 
-# Credential spacing knobs (/work/) (read directly by assets/css/projectstyle/40-credentials.css via
+# Credential spacing knobs (/portfolio/) (read directly by assets/css/projectstyle/40-credentials.css via
 # ExecuteAsTemplate, emitted as page-scoped --cred-* custom properties). Tune the
 # breathing room of the surfaced cards and the skill-pill row here.
 credentials:

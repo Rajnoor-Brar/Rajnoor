@@ -59,7 +59,7 @@ jobs:
           fail=0
           for f in \
             public/index.html \
-            public/work/index.html \
+            public/dossier/index.html \
             public/about/index.html \
             public/portfolio/index.html \
             public/404.html \
@@ -67,7 +67,7 @@ jobs:
             public/index.json \
             public/generated/css/style.css \
             public/generated/css/projectstyle.css \
-            public/generated/css/portfolioStyle.css \
+            public/generated/css/dossierStyle.css \
             public/generated/js/script.js
           do
             if [ ! -s "$f" ]; then

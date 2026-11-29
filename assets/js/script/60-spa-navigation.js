@@ -20,10 +20,10 @@
   // up | down | left | right | fade — consumed by CSS via #page-content[data-nav-dir].
   // See assets/css/style/40-motion.css.
   function resolveMode(fromPath, toPath, fromNav, toNav, trigger, popDir) {
-    const fromGallery = fromPath === '/work/' || fromPath === '/work';
-    const toGallery   = toPath   === '/work/' || toPath   === '/work';
-    const fromArt = seg(fromPath)[0] === 'work' && seg(fromPath).length >= 2;
-    const toArt   = seg(toPath)[0]   === 'work' && seg(toPath).length   >= 2;
+    const fromGallery = fromPath === '/portfolio/' || fromPath === '/portfolio';
+    const toGallery   = toPath   === '/portfolio/' || toPath   === '/portfolio';
+    const fromArt = seg(fromPath)[0] === 'portfolio' && seg(fromPath).length >= 2;
+    const toArt   = seg(toPath)[0]   === 'portfolio' && seg(toPath).length   >= 2;
 
     // B — gallery is the left-most project on the horizontal rail: a clean
     // swipe, same as moving between articles.
@@ -121,7 +121,7 @@
     const p = path.replace(/[?#].*/, '');
     if (p === '/' || p === '') return 'home';
     const first = p.replace(/^\//, '').split('/')[0];
-    const map = { work: 'projects', projects: 'projects', notebook: 'notebook', about: 'about', now: 'now', portfolio: 'portfolio' };
+    const map = { portfolio: 'projects', projects: 'projects', dossier: 'dossier', notebook: 'notebook', about: 'about' };
     return map[first] || '';
   }
 
@@ -333,7 +333,7 @@
 
   // Stamp initial history entry so popstate works on first back. The URL is
   // left as it is: rewriting it to the bare pathname dropped ?query and #anchor
-  // (a link to /work/#credentials landed at the top of /work/).
+  // (a link to /portfolio/#credentials landed at the top of /portfolio/).
   history.replaceState({ url: location.pathname + location.search + location.hash, scrollY: 0, idx: 0 }, '');
 
   // Apply active nav on initial load (replaces the removed inline script)

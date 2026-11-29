@@ -1,5 +1,5 @@
-/* ── /portfolio: the one-sheet CV ───────────────────────────────────────────
-   Markup: layouts/portfolio/single.html. Sits in a .sheet
+/* ── /dossier: the one-sheet CV ───────────────────────────────────────────
+   Markup: layouts/dossier/single.html. Sits in a .sheet
    (css/style/75-sheet.css): section labels are .sheet-label, so they hang in
    the margin on wide screens and on paper, and fold into headings below lg.
 
@@ -54,7 +54,7 @@
    the name); .cv-screen on screen only (the Contact section). */
 .cv-print { display: none; }
 
-/* ── Work ─────────────────────────────────────────────────────────────────── */
+/* ── Projects ─────────────────────────────────────────────────────────────────── */
 
 .cv-entry + .cv-entry { margin-top: 0.9rem; }
 

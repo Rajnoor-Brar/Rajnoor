@@ -8,7 +8,7 @@ States: **open**, **blocked** (waiting on something named), **parked** (delibera
 
 ## On branch `classic` (revision 3, from 2026-11-14)
 
-This file came over from `redesign`. Some entries below describe that branch, not this one:
+This file came over from `redesign`. Some entries below describe that branch, not this one. Since N-51, the page called Work in I-37 to I-42 is "Portfolio" (`/portfolio/`) and the CV called `/portfolio` is the "Dossier" (`/dossier/`).
 
 | Issue | On `classic` |
 |---|---|
@@ -42,9 +42,10 @@ This file came over from `redesign`. Some entries below describe that branch, no
 - **What:** Instrument Serif and Slabo 27px load on every Work and article page (`$isProject` in `baseof.html`), but articles now use Spectral only; the gallery on `/work/` still needs them. Also unused before this branch: font roles `my-font-hero`, `-nav`, `-button`, `-form`, `-caption`.
 - **Closes when:** the font request is split by page (gallery vs article) and the unused roles are deleted. Small win; no visible change.
 
-### I-42 · Credential section headings outrank the gallery's · open
+### I-42 · Credential section headings outrank the gallery's · closed 2026-11-30
 - **What:** on `/work/` the credential sections keep their old headings (Spectral, up to 2rem, each over a rule), which are larger than the gallery's group headings above them. The page reads as gallery, then six equally loud sections.
 - **Closes when:** you are happy with it, or the credentials get one "Credentials" heading with smaller section titles under it.
+- **Closed by:** both halves now use the credentials' heading, width and row (N-52).
 
 ---
 

@@ -1,10 +1,10 @@
-# /portfolio: the one-sheet CV (layouts/portfolio/single.html).
+# /dossier: the one-sheet CV (layouts/dossier/single.html).
 #
 # The page is built from this file plus
-#   data/projects.yaml     projects with  portfolio: true
-#   data/credentials.yaml  entries with   portfolio: true
-#   data/now.yaml          items with     portfolio: true
-# An item is on the page if and only if its `portfolio:` is true. A section
+#   data/projects.yaml     projects with  dossier: true
+#   data/credentials.yaml  entries with   dossier: true
+#   data/now.yaml          items with     dossier: true
+# An item is on the page if and only if its `dossier:` is true. A section
 # with nothing switched on is left out, heading included.
 
 name: "Rajnoor Brar"
@@ -35,12 +35,12 @@ contact:
   - { label: "Site",   text: "rajnoor.in",                   href: "https://rajnoor.in/", print_only: true }
 
 # Sections, top to bottom. `key` is one of
-#   work     projects from data/projects.yaml
+#   projects projects from data/projects.yaml
 #   contact  the contact lines above
 #   <key>    a section of data/credentials.yaml with that key
 # `label` is the word in the margin. Reorder or delete lines freely.
 sections:
-  - { key: work,         label: "Work" }
+  - { key: projects,     label: "Projects" }
   - { key: papers,       label: "Papers" }
   - { key: education,    label: "Education" }
   - { key: exams,        label: "Exams" }

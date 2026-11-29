@@ -11,7 +11,7 @@ enableGitInfo = true
 
 [permalinks]
   [permalinks.page]
-    projects = "/work/:contentbasename/"
+    projects = "/portfolio/:contentbasename/"
 
 [frontmatter]
   lastmod = ["lastmod", ":git", "date"]
@@ -38,7 +38,7 @@ enableGitInfo = true
 
 [params.features]
   notebook           = false
-  now                = true   # Now: section on /about/, line on Home, note on /portfolio
+  now                = true   # Now: section on /about/, line on Home, note on /dossier
   nowExpanded        = false
   spotlight          = true
   shortcutHints      = true

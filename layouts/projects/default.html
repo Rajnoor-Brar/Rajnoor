@@ -10,7 +10,7 @@
      Layout: the article sits in a .sheet (css/style/75-sheet.css), a centred
      column whose left padding is the margin. The margin holds the contents
      panel (projectstyle/15-margin.css)
-     (a link back to the work page, the chapters of a multi-page project, and
+     (a link back to the Portfolio page, the chapters of a multi-page project, and
      "On this page" built at build time from the content's <h2 id> headings)
      and any sidenotes. Section numbers hang in the margin from CSS counters
      on the article's h2s (projectstyle/20-article.css), so content files
@@ -26,7 +26,7 @@
   <div class="sheet">
 
     <aside class="article-margin m" aria-label="Contents">
-      <p class="article-margin__back"><a href="/work/"><span aria-hidden="true">←</span> Work</a></p>
+      <p class="article-margin__back"><a href="/portfolio/"><span aria-hidden="true">←</span> Portfolio</a></p>
 
       {{ if $ctx.isPartOfMultipageProject }}
       <nav class="article-margin__list" aria-label="Chapters in this project">

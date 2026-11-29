@@ -90,7 +90,7 @@ tokens:
     light: "#00000073"
     dark: "#00000073"
 
-# Language-band accent colours (credential badges on /work/). Consumed only by
+# Language-band accent colours (credential badges on /portfolio/). Consumed only by
 # projectstyle/40-credentials.css, one per fluency band 1–5 — see data/labels.yaml › language_bands.
 # Each tints the glassy band pill's text, semi-transparent fill, and faint glow.
 # light = darker (reads on the light pill); dark = lighter (reads on the dark pill).

@@ -145,7 +145,7 @@
   });
 })();
 
-// ── Work page, credentials: skill-meter proficiency pill ───────────────────────────────
+// ── Portfolio page, credentials: skill-meter proficiency pill ───────────────────────────────
 // Replaces the meter's native tooltip with the site notification pill.
 //  • fine pointer (desktop): hover shows the pill, holds while hovering,
 //    dismisses on mouseleave/blur.

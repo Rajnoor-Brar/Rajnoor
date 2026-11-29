@@ -62,4 +62,4 @@ Remove what phases C–F make dead (Credentials and Now pages, page-console code
 - The new 8-bit CPU article was written on `redesign` and is not committed yet (another session). It uses the article format this branch keeps, so it can be brought over once committed. (Issues I-39.)
 
 ## Status (2026-11-30)
-Phases A–H done and committed on `classic`, not pushed. Decisions taken on the way: Notes N-43 to N-50. Open: Issues I-37 to I-42.
+Phases A–H done and committed on `classic`, not pushed. Decisions taken on the way: Notes N-43 to N-52 (N-51: Work is now Portfolio, the CV is the Dossier). Open: Issues I-37 to I-41.

@@ -4,7 +4,7 @@ title: "Ellipsoidal Channel"
 active_nav: "projects"
 pageScript: "/js/projectScript.js"
 pageStyle: "/css/projectstyle.css"
-url: "/work/ellipsoidal-channel/"
+url: "/portfolio/ellipsoidal-channel/"
 aliases:
   - /projects/ellipsoidal-channel/
 

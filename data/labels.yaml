@@ -1,4 +1,4 @@
-# Proficiency vocabularies for the credential badges on /work/.
+# Proficiency vocabularies for the credential badges on /portfolio/.
 # Single source for the level→word maps; index = level − 1.
 
 # Skill-badge meter: level 1–10 → word shown in the hover/tap pill.
@@ -7,6 +7,6 @@
 skill_levels: ["Learner", "Novice", "Familiar", "Competent", "Proficient", "Practitioner", "Advanced", "Expert", "Master", "Luminary"]
 
 # Language-badge band: level 1–5 → fluency word shown in the tag pill.
-# Consumed by layouts/partials/credBadge.html and /portfolio. Each band's accent colour comes
+# Consumed by layouts/partials/credBadge.html and /dossier. Each band's accent colour comes
 # from data/colors.yaml › language_bands (band 5 is gold).
 language_bands: ["Basic", "Conversational", "Proficient", "Fluent", "Native"]
