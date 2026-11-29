@@ -27,7 +27,7 @@
     <meta name="author" content="Rajnoor Brar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "scrollArc": {{ site.Params.features.scrollArc }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
+    <meta name="rj-features" content='{ "notebook": {{ site.Params.features.notebook }}, "nowPage": {{ site.Params.features.nowPage }}, "spotlight": {{ site.Params.features.spotlight }}, "shortcutHints": {{ site.Params.features.shortcutHints }} }'>
 
     {{/* og:image — every page gets a build-time branded title card
          (see partials/og-image.html). */}}
@@ -67,7 +67,7 @@
     {{ if or $isNow $isNotebook }}{{ $families = $families | append "Quicksand:wght@300..700" }}{{ end }}
     {{ if or $isProject $isNotebook }}{{ $families = $families | append "Inconsolata:wght@400..700" "Instrument+Serif:ital@0;1" "Slabo+27px" }}{{ end }}
     <link href="{{ printf "https://fonts.googleapis.com/css2?family=%s&display=swap" (delimit $families "&family=") | safeURL }}" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode{{ if $isProject }},format_size,image{{ end }},light_mode&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,1&icon_names=brightness_4,brightness_5,dark_mode,light_mode&display=block" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,100..600,0..1&icon_names=keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,question_mark,shift&display=block" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon/keety_head.svg">
@@ -256,10 +256,6 @@
       </div>
     </div>
     {{ partial "assets/js.html" (dict "src" "js/spotlight.js" "defer" true) }}
-    {{ end }}
-
-    {{ if site.Params.features.scrollArc }}
-    {{ partial "assets/js.html" (dict "src" "js/scrollArc.js" "defer" true) }}
     {{ end }}
 
     {{ if site.Params.features.shortcutHints }}

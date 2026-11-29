@@ -4,8 +4,7 @@
    The visual size of these controls (~36 px) is intentional, so we don't
    resize them; instead we extend the hit area via an invisible ::before
    pseudo. Pointer-events fall through to the parent button. */
-.pg-head__item, .action-item, .corner-picker__dot { position: relative; }
-.pg-head__item::before,
+.action-item, .corner-picker__dot { position: relative; }
 .action-item::before,
 .corner-picker__dot::before {
   content: "";

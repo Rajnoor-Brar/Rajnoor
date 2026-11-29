@@ -22,8 +22,8 @@
   function resolveMode(fromPath, toPath, fromNav, toNav, trigger, popDir) {
     const fromGallery = fromPath === '/work/' || fromPath === '/work';
     const toGallery   = toPath   === '/work/' || toPath   === '/work';
-    const fromArt = seg(fromPath)[0] === 'projects' && seg(fromPath).length >= 2;
-    const toArt   = seg(toPath)[0]   === 'projects' && seg(toPath).length   >= 2;
+    const fromArt = seg(fromPath)[0] === 'work' && seg(fromPath).length >= 2;
+    const toArt   = seg(toPath)[0]   === 'work' && seg(toPath).length   >= 2;
 
     // B — gallery is the left-most project on the horizontal rail: a clean
     // swipe, same as moving between articles.
@@ -32,12 +32,12 @@
 
     // C — article ↔ article: horizontal slide, direction from the trigger.
     if (fromArt && toArt) {
-      const q = trigger && trigger.closest('.project-nav-quad__btn');
-      if (q) return /--(?:outer|inner)-prev/.test(q.className) ? 'right' : 'left';
-      const strip = trigger && trigger.closest('.pg-chapter-strip-list');
-      if (strip) {
-        const items = [...strip.querySelectorAll('.pg-chapter-strip__item')];
-        const ai = items.findIndex(li => li.classList.contains('active'));
+      if (trigger && trigger.closest('.article-nav__prev')) return 'right';
+      if (trigger && trigger.closest('.article-nav__next')) return 'left';
+      const list = trigger && trigger.closest('.article-margin__list ul');
+      if (list) {
+        const items = [...list.querySelectorAll('li')];
+        const ai = items.findIndex(li => li.querySelector('[aria-current]'));
         const ci = items.findIndex(li => li.contains(trigger));
         return ci < ai ? 'right' : 'left';
       }
@@ -262,8 +262,6 @@
     });
 
     // Post-nav housekeeping (runs while animations play)
-    syncPageConsoleCorner();
-    if (typeof window.__initScrollArc === 'function') window.__initScrollArc();
     if (typeof window.__initImages === 'function') window.__initImages(content);
 
     if (pushState) {

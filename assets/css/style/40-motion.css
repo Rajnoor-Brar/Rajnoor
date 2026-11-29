@@ -75,13 +75,10 @@
    • Vertical (up/down) + fade animate the WHOLE #page-content with transform —
      used between top-level pages, which carry no persistent landmarks.
    • Horizontal (left/right, the projects rail) animates only the inner
-     .page-body (transform translateX). The breadcrumb-row and #page-console
-     live OUTSIDE .page-body, so they stay fixed in place as persistent
-     landmarks while the article body slides — and because .page-body holds no
-     position:fixed descendants, transform is safe (no stacking-context capture
-     of #page-console). The breadcrumb gets only a gentle opacity dip so its
-     label can change between gallery ("Projects") and article ("Projects ›
-     Title") without a hard pop, while never moving. */
+     .page-body (transform translateX). The top spacer (and the gallery's
+     breadcrumb row) live OUTSIDE .page-body, so they stay in place while the
+     body slides; .page-body holds no position:fixed descendants, so the
+     transform captures nothing. */
 
 /* Fade / vertical — whole #page-content */
 @keyframes nav-out-fade { to   { opacity: 0; } }

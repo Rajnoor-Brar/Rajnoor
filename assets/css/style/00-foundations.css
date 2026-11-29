@@ -66,8 +66,7 @@ body {
 
 #command-console-tray.hide,
 #navigation-panel.hide,
-#action-panel.hide,
-#pg-toc-panel.hide { display: none; }
+#action-panel.hide { display: none; }
 
 :focus-visible {
   outline: 2px solid var(--my-theme-accent);

@@ -1,0 +1,158 @@
+/* ── Article sheet: a text column with a margin on its left ─────────────────
+   Markup: layouts/projects/default.html.
+
+   .article-sheet   the centred column; its left padding is the margin
+   .m               anything that lives in the margin: floated into that
+                    padding at the line it is written on (the contents panel,
+                    sidenotes)
+   .article-margin  the contents panel: back link, chapters, "On this page"
+
+   Inside the sheet every font role points at Spectral (code stays
+   Inconsolata); the pill and the rest of the site keep their own fonts.
+   Below lg the margin folds: the panel sits above the article and sidenotes
+   drop under their line. */
+
+.article-sheet {
+  --sheet-margin: 11rem;
+  --sheet-gutter: 2.5rem;
+  --sheet-measure: 38rem;
+  --sheet-pad: 1.5rem;
+
+  --my-font-article: var(--my-font-title);
+  --my-font-article-alt: var(--my-font-title);
+  --my-font-subtitle: var(--my-font-title);
+  --my-font-subtitle-alt: var(--my-font-title);
+  --my-font-ui: var(--my-font-title);
+
+  position: relative;
+  max-width: calc(var(--sheet-margin) + var(--sheet-gutter) + var(--sheet-measure) + 2 * var(--sheet-pad));
+  margin: 0 auto;
+  padding: 3rem var(--sheet-pad) 5rem calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter));
+  font-family: var(--my-font-title);
+  color: var(--bs-body-color);
+}
+
+/* Floats in the margin must not hang out of the sheet's bottom edge. */
+.article-sheet::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* The margin rule */
+.article-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter) / 2);
+  width: 1px;
+  background: var(--my-border-color);
+}
+
+.article-sheet .m {
+  float: left;
+  clear: left;
+  width: var(--sheet-margin);
+  margin: 0 0 0 calc(-1 * (var(--sheet-margin) + var(--sheet-gutter)));
+  text-align: right;
+}
+
+/* ── Contents panel ───────────────────────────────────────────────────────── */
+
+.article-margin {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--my-gray-2);
+  padding-top: 0.35rem;   /* level with the title's cap height */
+}
+
+.article-margin p { margin: 0; }
+
+.article-margin ul,
+.article-margin ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: inherit;
+}
+.article-margin li + li { margin-top: 0.3rem; }
+
+.article-margin__list { margin-top: 1.4rem; }
+
+.article-margin__label {
+  font-style: italic;
+  color: var(--my-gray-1);
+  margin-bottom: 0.35rem;
+}
+
+.article-margin a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-fast) ease;
+}
+.article-margin a:hover { text-decoration-color: var(--my-black); }
+.article-margin [aria-current] { color: var(--my-black); font-style: italic; }
+
+.article-margin__num {
+  color: var(--my-gray-1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Sidenote: a typeset note beside its sentence (shortcodes/sidenote.html).
+      It is also .m, so it floats into the margin at the line it is written on. */
+.sidenote {
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--my-gray-2);
+  padding-top: 0.3rem;
+}
+
+/* ── Below lg: the margin folds into the page ─────────────────────────────── */
+
+@media (max-width: 991.98px) {
+  .article-sheet {
+    max-width: calc(var(--sheet-measure) + 2 * var(--sheet-pad));
+    padding: 1.5rem var(--sheet-pad) 3rem;
+  }
+  .article-sheet::before { display: none; }
+
+  .article-sheet .m {
+    float: none;
+    width: auto;
+    margin: 0;
+    text-align: left;
+  }
+
+  /* Folded: contents above the article, under a hairline */
+  .article-margin {
+    padding: 0 0 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--my-border-color);
+  }
+  /* A wrapped run instead of a column, so it stays short above the title */
+  .article-margin__list { margin-top: 0.75rem; }
+  .article-margin__label { margin-bottom: 0.2rem; }
+  .article-margin ul,
+  .article-margin ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+  }
+  .article-margin li + li { margin-top: 0; }
+  .article-margin a { display: inline-block; padding-block: 0.15rem; }   /* taller tap target */
+
+  /* Folded: the note drops under its line, with a rule on its left */
+  .sidenote {
+    display: block;
+    margin: 0.75rem 0;
+    padding: 0 0 0 0.8rem;
+    border-left: 1px solid var(--my-gray-1);
+    font-size: 0.9375rem;
+  }
+}

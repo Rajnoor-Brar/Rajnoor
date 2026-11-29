@@ -41,5 +41,4 @@ enableGitInfo = true
   nowPage            = true
   nowExpanded        = false
   spotlight          = true
-  scrollArc          = true
   shortcutHints      = true

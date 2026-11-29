@@ -87,7 +87,6 @@ function requestShift(toCode) {
     shiftSignature(fromCode, toCode);
   }
 }
-document.addEventListener('rj:signature-moved', (e) => syncPageConsoleCorner(e.detail));
 
 function shiftCommand(button) {
   if (button === 'initialise') {
@@ -104,67 +103,5 @@ function shiftCommand(button) {
     commandConsoleEl.classList.add(nowVert, nowHorz);
     updateTopSpacer(nowVert);
     updateCornerPicker(cornerCode(nowVert, nowHorz));
-    syncPageConsoleCorner({ vert: nowVert, horz: nowHorz });
-  }
-}
-
-// Mirror the command-console corner classes onto #page-console (same vert, opposite horz)
-// and apply the persisted contracted state. Called on initial load and after every
-// SPA navigation (since #page-console is now injected by the page template).
-function syncPageConsoleCorner(to) {
-  const pc = document.getElementById('page-console');
-  if (!pc) return;
-  const vert = to?.vert || localStorage.getItem('navVert') || 'top';
-  const horz = to?.horz || localStorage.getItem('navHorz') || 'left';
-  const mirror = horz === 'left' ? 'right' : 'left';
-  pc.classList.remove('top', 'bottom', 'left', 'right');
-  pc.classList.add(vert, mirror);
-  // Contract state is stored per form factor (the expanded console overlaps
-  // article text on phones, so a desktop "expanded" choice must not carry
-  // over). Mobile defaults to contracted when nothing is stored.
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  const stored = localStorage.getItem(
-    isMobile ? 'rj_page_console_contracted_sm' : 'rj_page_console_contracted'
-  );
-  const shouldContract = stored === '1' || (stored === null && isMobile);
-  const btn = document.getElementById('page-console-toggle');
-  if (shouldContract) {
-    pc.classList.add('contracted');
-  } else {
-    pc.classList.remove('contracted');
-  }
-  setPageConsoleToggleState(btn, pc.classList.contains('contracted'));
-
-  // ── Chapter-strip-panel collapsed-state init ─────────────────────────
-  // Adaptive default: mobile (≤768px) starts collapsed, desktop expanded.
-  // User override persisted to localStorage under `rj_chapter_strip_collapsed`.
-  // Mirrors the page-console contracted-state pattern above.
-  const strip = document.getElementById('pg-chapter-strip-panel');
-  if (strip) {
-    const stripStored = localStorage.getItem('rj_chapter_strip_collapsed');
-    const stripCollapsed =
-      stripStored === '1' || (stripStored === null && isMobile);
-    if (stripCollapsed) {
-      strip.classList.add('collapsed');
-      const stripBtn = document.getElementById('pg-chapter-strip-toggle');
-      if (stripBtn) {
-        stripBtn.setAttribute('aria-expanded', 'false');
-        stripBtn.setAttribute('aria-label', 'Expand chapter strip');
-      }
-    }
-    // Bind click handler (idempotent — replace any prior listener after SPA nav)
-    const stripBtn = document.getElementById('pg-chapter-strip-toggle');
-    if (stripBtn && !stripBtn.dataset.rjBound) {
-      stripBtn.dataset.rjBound = '1';
-      stripBtn.addEventListener('click', () => {
-        const collapsed = strip.classList.toggle('collapsed');
-        stripBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        stripBtn.setAttribute(
-          'aria-label',
-          collapsed ? 'Expand chapter strip' : 'Collapse chapter strip'
-        );
-        localStorage.setItem('rj_chapter_strip_collapsed', collapsed ? '1' : '0');
-      });
-    }
   }
 }

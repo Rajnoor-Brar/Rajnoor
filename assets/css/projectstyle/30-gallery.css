@@ -1,3 +1,53 @@
+/* ── Project card (entire card surface is the link) ─────────────────────── */
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    /* White surface + soft hairline lift (mirrors the credentials cards), so the
+       card reads as a distinct object against the page background. overflow:hidden
+       clips the media image to the rounded top corners. */
+    background-color: var(--my-white);
+    border: 1px solid var(--my-border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-panel);
+    transition: transform var(--motion-fast) ease, box-shadow var(--motion-base) ease;
+}
+/* Lift (transform + shadow) comes from the central .card:hover/:focus-visible
+   rule in 40-motion.css; this keeps only the anchor-specific resets. */
+.project-card:hover,
+.project-card:focus-visible {
+    text-decoration: none;
+    color: inherit;
+}
+.project-card .card-title {
+    background: transparent;
+    color: var(--my-black);
+    font-family: var(--my-font-title);
+    margin: 0 0 0.4em 0;
+    transition: color var(--motion-fast) ease;
+}
+.project-card:hover .card-title {
+    color: var(--my-black);
+}
+
+/* Flex-center + overflow + img object-fit come from the .icon-frame utility;
+   this keeps the bespoke aspect-ratio and hairline divider. */
+.project-card__media {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    padding: 0;
+    margin:0;
+    border-bottom: 1px solid var(--my-border-color);
+}
+
+.project-card__media .card-img-top {
+    border-radius: 0;
+    margin: 0;
+}
+
+
 /* ── Gallery page — filter toggle, filter panel, project groups, filter chips ─── */
 
 

@@ -5,15 +5,16 @@ active_nav: "projects"
 pageScript: "/js/projectScript.js"
 pageStyle: "/css/projectstyle.css"
 url: "/work/ellipsoidal-channel/"
-aliases: [/projects/ellipsoidal-channel/]
+aliases:
+  - /projects/ellipsoidal-channel/
 
 description: "Plot an ellipsoidal channel in MATLAB"
 math: true
 code: true
 
-longTitle: "Plotting an ellipsoidal channel surface using two directrices as foci of ellipsoids and an axis length in MATLAB"
-subtitle: "A detailed analysis of Theory and Code"
-author: "Rajnoor Brar"
+subtitle: "Plotting an ellipsoidal channel surface using two directrices as foci of ellipsoids and an axis length in MATLAB"
+# Pinned: the last change to the text. Later commits only changed layout.
+lastmod: 2026-06-04
 language: "matlab"
 ---
 
@@ -258,27 +259,27 @@ The line passing through the focal points is the Major Axis, and the line perpen
 
 Let $OA = a$ be the semi-major axis, $OB = b$ be the semi-minor axis, and $OC = c$ be the focal distance from the center. Useful relations include:
 
-$a = \frac{k}{2}$
+$$a = \frac{k}{2}$$
 
-$a^{2} = b^{2} + c^{2}$
+$$a^{2} = b^{2} + c^{2}$$
 
 The vector equation of an ellipse is given by:
 
-$\vec{r} = a \cdot \cos(\theta)\ \hat{i} + b \cdot \sin(\theta)\ \hat{j} + \vec{O}$
+$$\vec{r} = a \cdot \cos(\theta)\ \hat{i} + b \cdot \sin(\theta)\ \hat{j} + \vec{O}$$
 
 More generally, using any pair of mutually perpendicular unit vectors:
 
-$\vec{r} = a \cdot \cos(\theta)\ \hat{a} + b \cdot \sin(\theta)\ \hat{b} + \vec{O}$
+$$\vec{r} = a \cdot \cos(\theta)\ \hat{a} + b \cdot \sin(\theta)\ \hat{b} + \vec{O}$$
 
 Representing a point $x\hat{i} + y\hat{j} + z\hat{k}$ as a matrix:
 
-$\begin{bmatrix}r_{x} & r_{y} & r_{z}\end{bmatrix} = a\begin{bmatrix}\cos(\theta)a_{x} & \cos(\theta)a_{y} & \cos(\theta)a_{z}\end{bmatrix} + b\begin{bmatrix}\sin(\theta)b_{x} & \sin(\theta)b_{y} & \sin(\theta)b_{z}\end{bmatrix}$
+$$\begin{bmatrix}r_{x} & r_{y} & r_{z}\end{bmatrix} = a\begin{bmatrix}\cos(\theta)a_{x} & \cos(\theta)a_{y} & \cos(\theta)a_{z}\end{bmatrix} + b\begin{bmatrix}\sin(\theta)b_{x} & \sin(\theta)b_{y} & \sin(\theta)b_{z}\end{bmatrix}$$
 
 ### The Compromise
 
 Channel Directrix is the curve that passes through the centers of all ellipses.
 
-$D = \frac{F_{1} + F_{2}}{2}$
+$$D = \frac{F_{1} + F_{2}}{2}$$
 
 Each ellipse must satisfy:
 
@@ -292,9 +293,9 @@ Let $\hat{n}$ be a unit tangent vector to the Directrix. Then:
 
 $$\hat{a} = \frac{1}{2}\frac{\begin{bmatrix} F_{x}^{2} - F_{x}^{1} & F_{y}^{2} - F_{y}^{1} & F_{z}^{2} - F_{z}^{1} \end{bmatrix}}{\sqrt{(F_{x}^{2} - F_{x}^{1})^{2} + (F_{y}^{2} - F_{y}^{1})^{2} + (F_{z}^{2} - F_{z}^{1})^{2}}}$$
 
-$\hat{b} = \hat{n} \times \hat{a}$
+$$\hat{b} = \hat{n} \times \hat{a}$$
 
-$\hat{a} = \hat{b} \times \hat{n}$
+$$\hat{a} = \hat{b} \times \hat{n}$$
 
 Thus, the minor axis is always perpendicular to the tangent of the directrix.
 
@@ -425,4 +426,4 @@ shadow_yz.FaceAlpha = 0.15;
 
 **Bibliography:** (References: mathworks_polyfit, mathworks_polyder, mathworks_polyval, mathworks_norm, mathworks_surf, mathworks_surface_properties)
 
-**Note:** All figures except the first are generated using MATLAB and GeoGebra. Complete code is available at <a href="https://github.com/Rajnoor-Brar/Ellipsoidal-Channel" target="_blank" rel="noopener noreferrer" class="btn my-btn-icon btn-outline-dark mb-2"><i class="bi bi-github"></i></a>.
+**Note:** All figures except the first are generated using MATLAB and GeoGebra. Complete code is available at <a href="https://github.com/Rajnoor-Brar/Ellipsoidal-Channel" target="_blank" rel="noopener noreferrer">github.com/Rajnoor-Brar/Ellipsoidal-Channel</a>.

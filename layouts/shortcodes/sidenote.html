@@ -1,0 +1,11 @@
+{{/* A typeset note in the margin, beside the sentence it annotates.
+
+       Some claim.{{< sidenote >}}The qualification, source or aside.{{< /sidenote >}}
+
+     Write it straight after the sentence, inside the paragraph. On wide
+     screens it floats into the margin at that line; below lg it drops inline
+     under the line with a rule on its left (css/style/75-sheet.css, .m and
+     .sidenote). Inline HTML and Markdown emphasis are allowed; block elements
+     (paragraphs, lists) are not, because the note sits inside a paragraph.
+     No number or marker is added: the note sits level with its sentence. */}}
+<span class="sidenote m" role="note">{{ .Inner | .Page.RenderString }}</span>

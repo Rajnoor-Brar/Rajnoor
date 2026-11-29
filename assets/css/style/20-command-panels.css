@@ -22,8 +22,7 @@
 }
 
 /* Shared frosted surface for the expanding command-console panels
-   (#navigation-panel + #action-panel). Parallel to .page-panel on the
-   page-console; the resting #signature-panel keeps its own surface inline so
+   (#navigation-panel + #action-panel). The resting #signature-panel keeps its own surface inline so
    the per-corner transform-origin rules below don't bleed onto it. */
 .command-panel{
   border-radius: var(--panel-radius);

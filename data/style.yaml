@@ -85,8 +85,8 @@ shadows:
     value: '0 0 10px 0 var(--my-shadow-color)'
   - size: lg
     value: '0 12px 48px var(--my-shadow-color)'
-  # Structural surface shadow for frosted panels (command-console family,
-  # page-panel, chapter strip). Uses the border colour, not the elevation
+  # Structural surface shadow for frosted panels (command-console
+  # family). Uses the border colour, not the elevation
   # shadow colour — it reads as a hairline lift, not a drop shadow.
   - size: panel
     value: 'var(--my-border-color) 0px 3px 6px'

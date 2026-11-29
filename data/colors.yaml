@@ -39,6 +39,11 @@ tokens:
     light: "#f5f5f5"
     dark: "#222"
 
+  # Light mat behind plots and thumbnails drawn on white: dark mode only.
+  - name: my-mat
+    light: "transparent"
+    dark: "#eeeeea"
+
   - name: my-gray-1
     light: "#777"
     dark: "#ccc"
