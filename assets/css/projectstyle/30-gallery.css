@@ -3,10 +3,10 @@
     text-decoration: none;
     color: inherit;
     cursor: pointer;
-    /* Inset like the publication cards (--cred-card-pad, data/style.yaml ›
-       credentials): the image is a rounded panel inside the card, not a
-       full-bleed top. White surface + soft hairline lift as on those cards. */
-    padding: var(--cred-card-pad);
+    padding: 0;
+    /* White surface + soft hairline lift (mirrors the credentials cards), so the
+       card reads as a distinct object against the page background. overflow:hidden
+       clips the media image to the rounded top corners. */
     background-color: var(--my-white);
     border: 1px solid var(--my-border-color);
     border-radius: var(--radius-md);
@@ -39,8 +39,7 @@
     width: 100%;
     padding: 0;
     margin:0;
-    border-radius: 0.5rem;   /* the publication cover's rounding */
-    overflow: hidden;
+    border-bottom: 1px solid var(--my-border-color);
 }
 
 .project-card__media .card-img-top {
@@ -169,6 +168,11 @@
     --project-cols: 1;
     gap: var(--project-gap);
     justify-content: flex-start;
+    /* The same inset from the section's edges as the credential cards below:
+       two 45%-wide cards with a --cred-card-gap between them leave
+       (100% - 90% - gap) / 2 on each side. None on phones, where that is
+       negative and the credential cards are full width too. */
+    padding-inline: max(0px, 5% - var(--cred-card-gap) / 2);
 }
 .project-row .project-card-wrap {
     flex: 0 0 calc((100% - (var(--project-cols) - 1) * var(--project-gap)) / var(--project-cols));
@@ -178,8 +182,7 @@
 @media (min-width: 1200px) { .portfolio-section__row.project-row { --project-cols: 3; } }
 
 /* Narrower cards: slightly smaller type */
-/* Text lines up with the image edges; the card's own padding is the inset. */
-.project-row .card-body { padding: 0.85rem 0 0; }
+.project-row .card-body { padding: 0.85rem; }
 .project-row .card-title { font-size: 1.1rem; }
 .project-row .card-text { font-size: 0.875rem; line-height: 1.45; }
 .project-card-wrap.hidden {

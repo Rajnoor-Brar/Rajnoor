@@ -147,6 +147,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-57** · 2026-11-30 · **Project cards are inset like the publication cards; the new skills have logos.** `.project-card` takes the publications' `--cred-card-pad` (0.9rem, `data/style.yaml › credentials`): the image is a panel with 0.5rem corners inside the card instead of a full-bleed top with a divider, and the title and text line up with its edges. Skill logos from the projects' own sites (Pythia, Sherpa, ROOT; Rivet from its repository), made 256px square PNGs with transparency like the others: Sherpa cropped to its mountains (the lettering is illegible at 20px) with a dark-theme variant whose black wedges are light; Rivet's white photo background cut away.
 
+**N-58** · 2026-11-30 · **The project row is inset, not the cards.** Reverses the card half of N-57 (a misreading: the padding was meant for the row). Cards are full-bleed again; the row takes `padding-inline: max(0px, 5% - var(--cred-card-gap) / 2)`, the inset the credential cards get from being two 45%-wide cards with a 3rem gap, so both kinds of card start at the same distance from the section's rule at every width (0 on phones, 7px at 1024px, 20px at 1440px, 36px at 1920px). Cost: three-across cards are about 9px narrower (218px at 1200px, 266px at 1440px).
+
 ---
 
 ## Conventions
