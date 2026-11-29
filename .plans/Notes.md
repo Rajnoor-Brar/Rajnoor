@@ -149,6 +149,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-58** · 2026-11-30 · **The project row is inset, not the cards.** Reverses the card half of N-57 (a misreading: the padding was meant for the row). Cards are full-bleed again; the row takes `padding-inline: max(0px, 5% - var(--cred-card-gap) / 2)`, the inset the credential cards get from being two 45%-wide cards with a 3rem gap, so both kinds of card start at the same distance from the section's rule at every width (0 on phones, 7px at 1024px, 20px at 1440px, 36px at 1920px). Cost: three-across cards are about 9px narrower (218px at 1200px, 266px at 1440px).
 
+**N-59** · 2026-11-30 · **ROOT's icon is the flat black logo** (`ROOT_black.png` from root.cern), with an inverted white copy for the dark theme (`skl_root_black.png` / `skl_root_white.png`), replacing the shadowed white disc of N-57.
+
 ---
 
 ## Conventions
