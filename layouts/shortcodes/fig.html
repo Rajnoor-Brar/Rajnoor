@@ -25,11 +25,14 @@
           {{- $alt = index $alts $index -}}
         {{- end -}}
         <span class="figure__image figure__image--{{ $size }}">
+          {{- /* sizes: the text column of .sheet--wide (75-sheet.css): 608px up to
+               about 1350px, then 8/12 of the window less the 288px of
+               padding, margin and gutter. */ -}}
           {{- partial "img.html" (dict
                 "src" $imgSrc
                 "alt" (trim $alt " \n\r\t")
                 "widths" (slice 480 800 1200)
-                "sizes" "(max-width: 991px) 92vw, 608px") -}}
+                "sizes" "(max-width: 991px) 92vw, (max-width: 1350px) 608px, calc(66.67vw - 288px)") -}}
         </span>
       {{- end -}}
     {{- end }}

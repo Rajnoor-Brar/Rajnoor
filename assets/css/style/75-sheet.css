@@ -26,8 +26,11 @@
   --my-font-subtitle-alt: var(--my-font-title);
   --my-font-ui: var(--my-font-title);
 
+  /* The narrowest the sheet gets on a wide screen: margin + gutter + measure. */
+  --sheet-base: calc(var(--sheet-margin) + var(--sheet-gutter) + var(--sheet-measure) + 2 * var(--sheet-pad));
+
   position: relative;
-  max-width: calc(var(--sheet-margin) + var(--sheet-gutter) + var(--sheet-measure) + 2 * var(--sheet-pad));
+  max-width: var(--sheet-base);
   margin: 0 auto;
   padding: 3rem var(--sheet-pad) 5rem calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter));
   font-family: var(--my-font-title);
@@ -87,6 +90,27 @@
   color: var(--my-gray-2);
   padding-top: 0.2rem;   /* drops the label onto the first text baseline */
   margin: 0;
+}
+
+/* ── Wider sheets, from lg ───────────────────────────────────────────────────
+   The /portfolio column is col-lg-8 (8/12 of the window) and its cards sit
+   2.25rem inside it (12px column padding + 1.5rem section padding).
+   .sheet--wide   articles: as wide as that column, with the same inset, so the
+                  margin's left edge and the text's right edge line up with the
+                  cards. Never narrower than --sheet-base: below about 1310px
+                  the column is narrower than the old sheet, and the sheet keeps
+                  its old width there.
+   .sheet--mid    /dossier: halfway between --sheet-base and the column.
+   The text column takes up whatever the margin and gutter leave. Print rules
+   set max-width: none, so neither touches paper. */
+@media (min-width: 992px) {
+  .sheet--wide {
+    --sheet-pad: 2.25rem;
+    max-width: max(var(--sheet-base), 100% * 8 / 12);
+  }
+  .sheet--mid {
+    max-width: max(var(--sheet-base), (var(--sheet-base) + 100% * 8 / 12) / 2);
+  }
 }
 
 /* ── Below lg: the margin folds into the page ─────────────────────────────── */

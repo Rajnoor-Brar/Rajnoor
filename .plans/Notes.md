@@ -141,6 +141,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-54** · 2026-11-30 · **Lambda is a test fixture, built only in the `fixtures` environment.** Its `_index` carries `cascade: [{build: {render: never, list: never}, target: {environment: "{production,development}"}}]`; on Hugo 0.154 the cascade applies to the `_index` itself as well as its chapters, so one block gates all three pages. Replaces the unconditional `build: never` of 2026-11-13: the pages were unreachable, so nothing checked that multi-page projects still worked. `hugo server -e fixtures` serves the site with Lambda at `/portfolio/lambda/`.
 
+**N-55** · 2026-11-30 · **Articles are as wide as the Portfolio column; the Dossier is halfway.** From lg, `.sheet--wide` (articles) is `max(old sheet, 8/12 of the window)` with a 2.25rem inset, so the margin's left edge and the text's right edge line up with the Portfolio cards (at 1440px: 276 to 1164px, text 672px instead of 608px). `.sheet--mid` (Dossier) is halfway between the old sheet and that column (916px at 1440px, unchanged below about 1310px). Below about 1310px the Portfolio column is narrower than the old sheet, so articles keep their old width there rather than shrink. No cap: at 1920px article text is 992px, about 120 characters a line. Print is untouched (print rules set `max-width: none`). The `fig` shortcode's `sizes` now follows the text column.
+
 ---
 
 ## Conventions
