@@ -3,10 +3,10 @@
     text-decoration: none;
     color: inherit;
     cursor: pointer;
-    padding: 0;
-    /* White surface + soft hairline lift (mirrors the credentials cards), so the
-       card reads as a distinct object against the page background. overflow:hidden
-       clips the media image to the rounded top corners. */
+    /* Inset like the publication cards (--cred-card-pad, data/style.yaml ›
+       credentials): the image is a rounded panel inside the card, not a
+       full-bleed top. White surface + soft hairline lift as on those cards. */
+    padding: var(--cred-card-pad);
     background-color: var(--my-white);
     border: 1px solid var(--my-border-color);
     border-radius: var(--radius-md);
@@ -39,7 +39,8 @@
     width: 100%;
     padding: 0;
     margin:0;
-    border-bottom: 1px solid var(--my-border-color);
+    border-radius: 0.5rem;   /* the publication cover's rounding */
+    overflow: hidden;
 }
 
 .project-card__media .card-img-top {
@@ -177,7 +178,8 @@
 @media (min-width: 1200px) { .portfolio-section__row.project-row { --project-cols: 3; } }
 
 /* Narrower cards: slightly smaller type */
-.project-row .card-body { padding: 0.85rem; }
+/* Text lines up with the image edges; the card's own padding is the inset. */
+.project-row .card-body { padding: 0.85rem 0 0; }
 .project-row .card-title { font-size: 1.1rem; }
 .project-row .card-text { font-size: 0.875rem; line-height: 1.45; }
 .project-card-wrap.hidden {

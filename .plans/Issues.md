@@ -44,7 +44,7 @@ This file came over from `redesign`. Some entries below describe that branch, no
 
 ### I-43 · Brookhaven: credit and skill levels · open
 - **Co-author:** the report's Acknowledgement (left out of the page, N-56) calls it the work of "both of us group members", but no partner is named anywhere, and the page reads as one person's work. If there was a partner, name them, for example in the subtitle or a line under the title.
-- **Skill levels:** Pythia 4, Rivet 4, Sherpa 3, ROOT 3 (of 10) were set without asking. ROOT has no `used_in`: its one project, Lambda, is unpublished. No logos: icons are optional, and none were downloaded.
+- **Skill levels:** Pythia 4, Rivet 4, Sherpa 3, ROOT 3 (of 10) were set without asking. ROOT has no `used_in`: its one project, Lambda, is unpublished. Logos added 2026-11-30 (N-57).
 - **Closes when:** both are confirmed or corrected.
 
 ### I-42 · Credential section headings outrank the gallery's · closed 2026-11-30
