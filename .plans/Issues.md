@@ -42,7 +42,12 @@ This file came over from `redesign`. Some entries below describe that branch, no
 - **What:** Instrument Serif and Slabo 27px load on every Work and article page (`$isProject` in `baseof.html`), but articles now use Spectral only; the gallery on `/work/` still needs them. Also unused before this branch: font roles `my-font-hero`, `-nav`, `-button`, `-form`, `-caption`.
 - **Closes when:** the font request is split by page (gallery vs article) and the unused roles are deleted. Small win; no visible change.
 
-### I-44 · Now is six months old · open
+### I-45 · Now is switched off · open
+- **What:** `features.now = false` in `hugo.toml` (2026-11-30), which closes I-44. The Now section on /portfolio, the line on Home and the margin note on /dossier are compiled out; `data/now.yaml`, `partials/now-section.html`, `36-now.css` and `shortcodes/nowList.html` stay in the tree. `/now/` still redirects to `/portfolio/#now`, which now lands at the top of /portfolio.
+- **Closes when:** Now is turned back on with current items and date in `data/now.yaml`, or deleted for good with its partial, stylesheet, shortcode, data file and the `/now/` redirect.
+
+### I-44 · Now is six months old · closed 2026-11-30
+- **Closed by:** I-45 (Now switched off).
 - **What:** `data/now.yaml › updated` is "May 2026" and the two items (learning ML and Rust, exploring High Energy Physics) predate the Brookhaven report. It now opens /portfolio, so a stale date is the first thing a reader sees there.
 - **Closes when:** the items and the date are brought up to date (or the section is switched off with `features.now = false`).
 

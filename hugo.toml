@@ -44,7 +44,7 @@ enableGitInfo = true
 
 [params.features]
   notebook           = false
-  now                = true   # Now: section on /portfolio/, line on Home, note on /dossier
+  now                = false   # Now: section on /portfolio/, line on Home, note on /dossier
   nowExpanded        = false
   spotlight          = true
   shortcutHints      = true
