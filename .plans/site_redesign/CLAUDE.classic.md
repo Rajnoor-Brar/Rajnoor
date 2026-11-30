@@ -1,6 +1,6 @@
-# CLAUDE.md (branch `classic`)
+# CLAUDE.md (the working site, on `main`)
 
-`CLAUDE.md` is git-ignored in this repository, so this tracked copy travels with the branch. When this branch becomes the working site, copy it to the repository root as `CLAUDE.md` (the root copy in the main checkout describes the `redesign` branch).
+`CLAUDE.md` is git-ignored in this repository, so this tracked copy is the source: after changing it, copy it to the repository root as `CLAUDE.md`. Revision 3 (branch `classic`) was merged into `main` on 2026-11-30; `redesign` (revision 2) is recorded in `main`'s history but its files were not taken (Notes N-67).
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -23,9 +23,9 @@ The dev server does not always re-run asset templates after a `data/*.yaml` chan
 
 Design records live in `.plans/`: `Notes.md` (decisions, N-nn), `Issues.md` (open work, I-nn), `site_redesign/revision_3.md` (this branch's plan). Read them before reversing a decision.
 
-## What this branch is
+## What this site is
 
-The old site's structure and layouts (signature pill on every page, old Home hero, project gallery, credential cards, old About), with selected parts of the redesign: the article format with a margin contents panel, `/dossier`, `/portfolio/` addresses, Now inside About, and the non-visual fixes (Notes N-42 onward).
+The old site's structure and layouts (signature pill on every page, old Home hero, project gallery, credential cards, old About), with selected parts of the redesign: the article format with a margin contents panel, `/dossier`, `/portfolio/` addresses, Now (switched off, Issues I-45), and the non-visual fixes (Notes N-42 onward).
 
 ## Site structure
 

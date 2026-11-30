@@ -34,9 +34,8 @@ This file came over from `redesign`. Some entries below describe that branch, no
 - **What:** `content/projects/8-bit-cpu.html`, its images in `assets/resources/CPU_8_bit/` and its `data/projects.yaml` entry exist only as uncommitted files in the main checkout (branch `redesign`, another session's work). They use the article format this branch keeps, so they port as they are, plus a `portfolio:` flag.
 - **Closes when:** that work is committed, then brought over here.
 
-### I-40 · `CLAUDE.md` describes the other branch · open
-- **What:** `CLAUDE.md` is git-ignored. The copy in the main checkout describes `redesign`. This branch's version is tracked as `.plans/site_redesign/CLAUDE.classic.md` (a copy sits at this worktree's root).
-- **Closes when:** the branch you keep is settled and its version is copied to the root `CLAUDE.md` in the main checkout.
+### I-40 · `CLAUDE.md` describes the other branch · closed 2026-11-30
+- **Closed by:** classic merged into `main` (N-67); `.plans/site_redesign/CLAUDE.classic.md` copied to the root `CLAUDE.md` in the main checkout.
 
 ### I-41 · Article pages load fonts they no longer use · open
 - **What:** Instrument Serif and Slabo 27px load on every Work and article page (`$isProject` in `baseof.html`), but articles now use Spectral only; the gallery on `/work/` still needs them. Also unused before this branch: font roles `my-font-hero`, `-nav`, `-button`, `-form`, `-caption`.
