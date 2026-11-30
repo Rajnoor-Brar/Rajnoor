@@ -169,6 +169,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-68** · 2026-11-30 · **The article's paper is a card; smaller subtitle.** Replaces N-62's flat paper: the text column is now a white card with the project cards' hairline border, 12px corners (`--radius-md`) and `--shadow-panel`. From lg it is the sheet's `::before` (which draws the margin rule on unpapered sheets), spanning from the rule's place to 1.25rem inside the sheet's right edge, so the text has the same 1.25rem inset on both sides, full height, behind the text via `isolation: isolate` and `z-index: -1`. The margin, its contents panel and the hanging section numbers stay on the page background, outside the card. Below lg the whole folded sheet is the card; on phones it runs edge to edge, without side borders, corners or shadow. Subtitles are 80 % of their old size: 1.1rem (was 1.375rem), 0.96rem below lg (was 1.2rem).
 
+**N-69** · 2026-11-30 · **Subtitle: space above, slight indent.** 0.75rem between the title and the subtitle, and the subtitle indented 0.25rem. The space needs `.article .title-block__sub`: the subtitle is a `<p>`, and `.article p { margin: 0 0 0.9rem }` outranked the old `margin: 0.4rem 0 0`, so the title and subtitle had been touching. The subtitle's bottom margin is still that rule's 0.9rem. `.title-block__meta`'s own margin is overridden the same way and is left as it renders.
+
 ---
 
 ## Conventions

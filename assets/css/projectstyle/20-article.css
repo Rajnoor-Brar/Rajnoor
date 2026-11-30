@@ -33,8 +33,11 @@
     font-size: 1.1rem;
     font-style: italic;
     line-height: 1.35;
-    margin: 0.4rem 0 0;
+    padding-left: 0.25rem;   /* a slight indent under the title */
 }
+/* .article prefix: the subtitle is a <p>, and `.article p` (below) would
+   otherwise zero its top margin. Its bottom margin stays that rule's. */
+.article .title-block__sub { margin-top: 0.75rem; }
 
 .title-block__meta {
     font-size: 0.9375rem;
