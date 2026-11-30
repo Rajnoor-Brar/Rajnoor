@@ -53,6 +53,19 @@ projects:
     cardTitle: "Brookhaven"
     cardText: "Jet photoproduction with Pythia 8 and Sherpa 3, tested against ZEUS data at HERA before predicting for the Electron-Ion Collider"
 
+  - slug: 8-bit-cpu
+    path: /projects/8-bit-cpu
+    show: true
+    dossier: true
+    weight: 5
+    group: experimentation
+    tags: ["Digital logic", "74-series", "Logisim", "Python", "Compiler"]
+    cardImage: "/resources/CPU_8_bit/card_light.svg"
+    cardImage_light: "/resources/CPU_8_bit/card_light.svg"
+    cardImage_dark: "/resources/CPU_8_bit/card_dark.svg"
+    cardTitle: "8-bit CPU"
+    cardText: "An accumulator CPU in 52 logic chips, whose three-field opcode makes bus contention impossible, verified at every clock half-step before wiring"
+
   - slug: ellipsoidal-channel
     path: /projects/Ellipsoidal_Channel
     show: true

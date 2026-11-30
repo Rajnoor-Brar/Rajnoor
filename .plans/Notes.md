@@ -161,6 +161,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-64** · 2026-11-30 · **The contents panel grows leftward so entries keep to one line.** From lg the panel is wider than the 11rem margin column by the empty page beside the sheet (half the window less the sheet, plus the sheet's padding, less 1rem), at most 10rem; its right edge, and with it the number column, stays where it was. Every entry on Brookhaven and Heimdall fits on one line from 1200px; at 992px there is about 70px of room and Heimdall's longest heading still wraps.
 
+**N-65** · 2026-11-30 · **8-bit CPU article from the report.** `content/projects/8-bit-cpu.md` is the text of `CPU_8_bit/report/report-body.tex` (the Nov 14 report body), in the Brookhaven conventions: Markdown, nine numbered h2 sections, captioned tables, `\tag{n}` equations, references. Dropped as print-only or empty: the report-structure paragraph, every figure placeholder and every "realised circuit and results" placeholder (no bench results exist yet). Corrected while porting: coordination is 19 ICs, not 18; the ALU is 40 % (21 of 52), not 42 % of 50; eq. (8)'s reason now names the 74163's synchronous load (the report still gave the 74193-era "PC clocked by S1"); four datasheet references for parts the design does not use (74LS138, 74LS151, 74LS377, AS6C1008) removed. The opcode diagram and the card SVGs come from the redesign branch's draft of this page. Listed with `dossier: true`, weight 5 in Experimentation. The later report in `report/8_Bit/` (Nov 21) has real schematics, photos and a construction section; not used.
+
 ---
 
 ## Conventions

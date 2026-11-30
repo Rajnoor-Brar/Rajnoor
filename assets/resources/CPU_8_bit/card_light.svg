@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="8-bit CPU: the opcode byte split into source, destination and condition fields, each driving a decoder">
+  <!-- Colours are the site's light tokens: my-white #fff, my-black #111, my-gray-1 #777, my-theme-accent #0047AB.
+       card_dark.svg is this file with the dark tokens. -->
+  <rect width="800" height="600" fill="#ffffff"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <!-- opcode byte -->
+    <rect x="80" y="110" width="640" height="96" fill="none" stroke="#111111" stroke-width="3.5"/>
+    <path d="M160 110 V206 M240 110 V206 M400 110 V206 M480 110 V206 M640 110 V206" stroke="#777777" stroke-width="2"/>
+    <path d="M320 110 V206 M560 110 V206" stroke="#111111" stroke-width="5"/>
+    <g font-size="44" fill="#111111">
+      <text x="120" y="174">1</text><text x="200" y="174">0</text><text x="280" y="174">0</text>
+      <text x="360" y="174">0</text><text x="440" y="174">0</text><text x="520" y="174">1</text>
+      <text x="600" y="174">0</text><text x="680" y="174">0</text>
+    </g>
+    <g font-size="26" fill="#777777">
+      <text x="200" y="86">src</text><text x="440" y="86">dst</text><text x="640" y="86">cond</text>
+    </g>
+    <!-- decoders -->
+    <path d="M200 206 V270 M440 206 V270 M640 206 V270" stroke="#111111" stroke-width="3"/>
+    <rect x="110" y="270" width="180" height="64" rx="12" fill="none" stroke="#0047AB" stroke-width="3.5"/>
+    <rect x="350" y="270" width="180" height="64" rx="12" fill="none" stroke="#0047AB" stroke-width="3.5"/>
+    <rect x="570" y="270" width="140" height="64" rx="12" fill="none" stroke="#111111" stroke-width="3"/>
+    <g font-size="26">
+      <text x="200" y="311" fill="#0047AB">1 of 8</text>
+      <text x="440" y="311" fill="#0047AB">1 of 8</text>
+      <text x="640" y="311" fill="#111111">1 of 4</text>
+    </g>
+    <!-- the bus -->
+    <path d="M200 334 V430 M440 334 V430" stroke="#777777" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M80 430 H720" stroke="#111111" stroke-width="10"/>
+    <g font-size="24" fill="#777777">
+      <text x="200" y="486">one driver</text>
+      <text x="440" y="486">one consumer</text>
+    </g>
+  </g>
+</svg>
