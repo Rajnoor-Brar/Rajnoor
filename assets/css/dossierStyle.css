@@ -17,8 +17,7 @@
   margin: 0 0 0.4rem;
 }
 
-.cv-head__meta,
-.cv-quiet {
+.cv-head__meta {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--my-gray-2);
@@ -84,7 +83,6 @@
 
 .cv-ref__me { font-weight: 600; color: var(--my-black); }
 .cv-ref__doi { white-space: nowrap; color: var(--my-gray-2); }
-.cv-refs + .cv-quiet { margin-top: 0.9rem; }
 
 /* ── Records: degrees, exams, certificates ────────────────────────────────── */
 
@@ -207,7 +205,6 @@
   .cv-pairs dt { color: black; }
 
   .cv-head__meta,
-  .cv-quiet,
   .cv-entry__text,
   .cv-record__sub,
   .cv-ref__doi,
@@ -220,7 +217,6 @@
   .cv-head { margin-bottom: 5mm; }
   .cv-head__name { font-size: 22pt; }
   .cv-head__meta,
-  .cv-quiet,
   .cv-record__sub { font-size: 8.5pt; }
 
   .cv-entry__title { font-size: 10.5pt; line-height: 1.45; }
@@ -247,8 +243,7 @@
   }
 
   .cv-entry + .cv-entry,
-  .cv-ref + .cv-ref,
-  .cv-refs + .cv-quiet { margin-top: 2.5mm; }
+  .cv-ref + .cv-ref { margin-top: 2.5mm; }
   .cv-record + .cv-record { margin-top: 2mm; }
   .cv-pairs__row { grid-template-columns: 24mm 1fr; }
 

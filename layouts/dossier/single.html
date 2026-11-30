@@ -121,13 +121,6 @@
       </li>
       {{ end }}
     </ol>
-            {{- $meParts := split $me "," -}}
-            {{ if and $me (eq (len $meParts) 2) }}
-              {{- $meName := printf "%s %s" (trim (index $meParts 1) " ") (trim (index $meParts 0) " ") -}}
-              {{ if ne $meName $pf.name }}
-    <p class="cv-quiet">I publish as {{ $meName }}.</p>
-              {{ end }}
-            {{ end }}
 
           {{ else if eq $type "certificate" }}
     <ul class="cv-records">

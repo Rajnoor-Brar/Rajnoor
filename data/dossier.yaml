@@ -14,8 +14,7 @@ affiliation: "Indian Institute of Technology Mandi"
 # says (the page is built from data files, which carry no dates of their own).
 revised: 2026-11-30
 
-# The name as it is printed on your papers. It is set in bold in author lists
-# and explained in one line under them, because it differs from `name`.
+# The name as it is printed on your papers, set in bold in author lists.
 publishes_as: "Singh, Rajnoor"
 
 # DRAFT: written for you to replace (.plans/Issues.md I-19).

@@ -171,6 +171,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-69** · 2026-11-30 · **Subtitle: space above, slight indent.** 0.75rem between the title and the subtitle, and the subtitle indented 0.25rem. The space needs `.article .title-block__sub`: the subtitle is a `<p>`, and `.article p { margin: 0 0 0.9rem }` outranked the old `margin: 0.4rem 0 0`, so the title and subtitle had been touching. The subtitle's bottom margin is still that rule's 0.9rem. `.title-block__meta`'s own margin is overridden the same way and is left as it renders.
 
+**N-70** · 2026-11-30 · **/dossier drops "I publish as Rajnoor Singh."** The line under the publications, printed when `publishes_as` differs from the page's name, is removed. `publishes_as` still bolds the name in each author list. The `.cv-quiet` rules it was the last user of are deleted from `dossierStyle.css`.
+
 ---
 
 ## Conventions
