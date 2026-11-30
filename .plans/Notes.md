@@ -167,6 +167,8 @@ Leftover keys in visitors' browsers (`rj_doc_font_size`, `rj_doc_figure_width`, 
 
 **N-67** · 2026-11-30 · **Revision 3 is the site; branches consolidated into `main`.** `main` was fast-forwarded to `classic`, then `redesign` (revision 2) was merged with `-s ours`: its eleven commits are in `main`'s history, but none of its file changes, since classic replaced it and a real merge would undo classic in almost every file. `sidequest` and `sleek` were already contained in `main`. The `redesign` branch's uncommitted 8-bit CPU draft is in a GitHub Desktop stash (`!!GitHub_Desktop<redesign>`), untouched; the article in `main` (N-66) supersedes it. Nothing pushed: pushing `main` deploys.
 
+**N-68** · 2026-11-30 · **The article's paper is a card; smaller subtitle.** Replaces N-62's flat paper: the text column is now a white card with the project cards' hairline border, 12px corners (`--radius-md`) and `--shadow-panel`. From lg it is the sheet's `::before` (which draws the margin rule on unpapered sheets), spanning from the rule's place to 1.25rem inside the sheet's right edge, so the text has the same 1.25rem inset on both sides, full height, behind the text via `isolation: isolate` and `z-index: -1`. The margin, its contents panel and the hanging section numbers stay on the page background, outside the card. Below lg the whole folded sheet is the card; on phones it runs edge to edge, without side borders, corners or shadow. Subtitles are 80 % of their old size: 1.1rem (was 1.375rem), 0.96rem below lg (was 1.2rem).
+
 ---
 
 ## Conventions

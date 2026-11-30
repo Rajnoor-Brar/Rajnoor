@@ -113,17 +113,41 @@
   }
 }
 
-/* ── Paper: the text column on white ─────────────────────────────────────────
-   .sheet--paper (articles) paints --my-white from the margin rule to the
-   sheet's right edge, full height; the margin stays on the page background.
-   Folded below lg, the whole sheet is the paper. */
+/* ── Paper: the text column as a card ────────────────────────────────────────
+   .sheet--paper (articles) draws the text column as a white card, like the
+   gallery's project cards: hairline border, rounded corners, panel shadow.
+   From lg the card is the sheet's ::before (which otherwise draws the margin
+   rule), from the rule's place to the sheet's right edge less the same 1.25rem
+   inset, full height; z-index -1 inside the isolated sheet puts it behind the
+   text. The margin, with its contents panel and hanging section numbers,
+   stays on the page background. Folded below lg, the whole sheet is the
+   card; on phones it runs edge to edge, so it drops the corners and shadow. */
 .sheet--paper {
-  background: linear-gradient(to right,
-    transparent calc(var(--sheet-pad) + var(--sheet-margin) + var(--sheet-gutter) / 2),
-    var(--my-white) 0);
+  isolation: isolate;
+}
+.sheet--paper::before {
+  right: calc(var(--sheet-pad) - var(--sheet-gutter) / 2);
+  width: auto;
+  z-index: -1;
+  background: var(--my-white);
+  border: 1px solid var(--my-border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
 }
 @media (max-width: 991.98px) {
-  .sheet--paper { background: var(--my-white); }
+  .sheet--paper {
+    background: var(--my-white);
+    border: 1px solid var(--my-border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-panel);
+  }
+}
+@media (max-width: 575.98px) {
+  .sheet--paper {
+    border-inline: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 /* ── Below lg: the margin folds into the page ─────────────────────────────── */
