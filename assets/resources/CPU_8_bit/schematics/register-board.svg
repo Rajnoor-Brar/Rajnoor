@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<defs><style>
+.w{stroke:#1a1a1a;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bus{stroke:#1f4e8c;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#1a1a1a;stroke-width:1.1;fill:none}
+.chip{fill:#f6f2e8;stroke:#1a1a1a;stroke-width:1.8}
+.board{fill:#fbfaf6;stroke:#999;stroke-width:1.3;stroke-dasharray:7 4}
+.grp{fill:none;stroke:#888;stroke-width:1.2;stroke-dasharray:6 4}
+.gate{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.seg_on{fill:#d7261e;stroke:none}
+.seg_off{fill:#eeeeee;stroke:none}
+.dot{fill:#1a1a1a}
+text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}
+.t{font-size:13px}
+.s{font-size:11px}
+.title{font-size:19px;font-weight:bold}
+.part{font-size:14px;font-weight:bold}
+.role{font-size:12px;fill:#444}
+.note{font-size:12px;font-style:italic;fill:#555}
+.net{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c}
+.netb{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c;font-weight:bold}
+.warn{font-size:12px;fill:#b3261e;font-weight:bold}
+</style><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="600" y="30" text-anchor="middle">Register board: accumulator, B register and flags</text>
+<polyline class="bus" points="60,70 1140,70"/>
+<text class="netb" x="1140" y="60" text-anchor="end">DATA BUS</text>
+<rect class="chip" x="110" y="150" width="170" height="150" rx="3"/>
+<text class="part" x="195" y="219" text-anchor="middle">74574</text>
+<text class="role" x="195" y="235" text-anchor="middle">A (accumulator)</text>
+<polyline class="bus" points="86,187.5 110,187.5"/>
+<text class="s" x="116" y="191.5" text-anchor="start">D[7:0]</text>
+<polyline class="w" points="86,225 110,225"/>
+<text class="s" x="116" y="229" text-anchor="start">CLK</text>
+<polyline class="w" points="86,262.5 110,262.5"/>
+<text class="s" x="116" y="266.5" text-anchor="start">/OE</text>
+<polyline class="bus" points="280,225 304,225"/>
+<text class="s" x="274" y="229" text-anchor="end">Q[7:0]</text>
+<polyline class="bus" points="80,70 80,187.5 86,187.5"/>
+<polyline class="bus" points="304,225 320,225 320,70"/>
+<text class="net" x="81" y="229" text-anchor="end">A_CK</text>
+<text class="net" x="81" y="266.5" text-anchor="end">A_OUT_L</text>
+<text class="note" x="195" y="325" text-anchor="middle">edge-triggered, so it may</text>
+<text class="note" x="195" y="340" text-anchor="middle">load from and drive the same bus</text>
+<rect class="chip" x="420" y="150" width="170" height="150" rx="3"/>
+<text class="part" x="505" y="219" text-anchor="middle">74273</text>
+<text class="role" x="505" y="235" text-anchor="middle">B register</text>
+<polyline class="bus" points="396,187.5 420,187.5"/>
+<text class="s" x="426" y="191.5" text-anchor="start">D[7:0]</text>
+<polyline class="w" points="396,225 420,225"/>
+<text class="s" x="426" y="229" text-anchor="start">CLK</text>
+<polyline class="w" points="396,262.5 420,262.5"/>
+<text class="s" x="426" y="266.5" text-anchor="start">/MR</text>
+<polyline class="bus" points="590,225 614,225"/>
+<text class="s" x="584" y="229" text-anchor="end">Q[7:0]</text>
+<polyline class="bus" points="390,70 390,187.5 396,187.5"/>
+<text class="net" x="391" y="229" text-anchor="end">B_CK</text>
+<polyline class="w" points="396,262.5 384,262.5 384,252.5"/>
+<polyline class="w" points="376,252.5 392,252.5"/>
+<text class="s" x="384" y="247.5" text-anchor="middle">+5V</text>
+<text class="netb" x="619" y="229" text-anchor="start">B[7:0]</text>
+<text class="note" x="619" y="245" text-anchor="start">to the ALU only</text>
+<rect class="grp" x="60" y="390" width="700" height="290" rx="3"/>
+<text class="note" x="70" y="408" text-anchor="start">flag logic: CD4078 + two sections of a 7402</text>
+<rect class="chip" x="110" y="450" width="140" height="110" rx="3"/>
+<text class="part" x="180" y="499" text-anchor="middle">CD4078</text>
+<text class="role" x="180" y="515" text-anchor="middle">8-input NOR</text>
+<polyline class="bus" points="86,505 110,505"/>
+<text class="s" x="116" y="509" text-anchor="start">D[7:0]</text>
+<polyline class="w" points="250,505 274,505"/>
+<text class="s" x="244" y="509" text-anchor="end">J</text>
+<text class="netb" x="81" y="509" text-anchor="end">BUS[7:0]</text>
+<polyline class="w" points="274,505 330,505"/>
+<text class="netb" x="335" y="509" text-anchor="start">Z</text>
+<text class="note" x="180" y="600" text-anchor="middle">all eight bits, bit 7 included:</text>
+<text class="note" x="180" y="615" text-anchor="middle">Z = 1 only for 0x00</text>
+<path class="gate" d="M470 470 Q482 490 470 510 Q500 510 518 490 Q500 470 470 470 Z"/>
+<circle class="gate" cx="522" cy="490" r="4"/>
+<polyline class="w" points="454,483.333 475.333,483.333"/>
+<polyline class="w" points="454,496.667 475.333,496.667"/>
+<polyline class="w" points="526,490 542,490"/>
+<text class="net" x="449" y="487.333" text-anchor="end">BUS7</text>
+<text class="net" x="449" y="500.667" text-anchor="end">Z</text>
+<text class="netb" x="547" y="494" text-anchor="start">P</text>
+<path class="gate" d="M470 570 Q482 590 470 610 Q500 610 518 590 Q500 570 470 570 Z"/>
+<circle class="gate" cx="522" cy="590" r="4"/>
+<polyline class="w" points="454,583.333 475.333,583.333"/>
+<polyline class="w" points="454,596.667 475.333,596.667"/>
+<polyline class="w" points="526,590 542,590"/>
+<text class="net" x="449" y="587.333" text-anchor="end">P</text>
+<text class="net" x="449" y="600.667" text-anchor="end">Z</text>
+<text class="netb" x="547" y="594" text-anchor="start">N</text>
+<text class="note" x="560" y="650" text-anchor="middle">P = NOR(BUS7, Z),  N = NOR(P, Z)</text>
+<rect class="chip" x="870" y="400" width="170" height="220" rx="3"/>
+<text class="part" x="955" y="504" text-anchor="middle">74173</text>
+<text class="role" x="955" y="520" text-anchor="middle">flag register</text>
+<polyline class="w" points="846,436.667 870,436.667"/>
+<text class="s" x="876" y="440.667" text-anchor="start">D0</text>
+<polyline class="w" points="846,473.333 870,473.333"/>
+<text class="s" x="876" y="477.333" text-anchor="start">D1</text>
+<polyline class="w" points="846,510 870,510"/>
+<text class="s" x="876" y="514" text-anchor="start">D2</text>
+<polyline class="w" points="846,546.667 870,546.667"/>
+<text class="s" x="876" y="550.667" text-anchor="start">CP</text>
+<polyline class="w" points="846,583.333 870,583.333"/>
+<text class="s" x="876" y="587.333" text-anchor="start">/E1</text>
+<polyline class="w" points="1040,455 1064,455"/>
+<text class="s" x="1034" y="459" text-anchor="end">Q0</text>
+<polyline class="w" points="1040,510 1064,510"/>
+<text class="s" x="1034" y="514" text-anchor="end">Q1</text>
+<polyline class="w" points="1040,565 1064,565"/>
+<text class="s" x="1034" y="569" text-anchor="end">Q2</text>
+<polyline class="w" points="955,620 955,644"/>
+<text class="s" x="955" y="614" text-anchor="middle">/E2,/OE,MR</text>
+<text class="net" x="841" y="440.667" text-anchor="end">Z</text>
+<text class="net" x="841" y="477.333" text-anchor="end">P</text>
+<text class="net" x="841" y="514" text-anchor="end">N</text>
+<text class="net" x="841" y="550.667" text-anchor="end">RCLK</text>
+<text class="net" x="841" y="587.333" text-anchor="end">FLAG_INP_L</text>
+<polyline class="w" points="946,644 964,644"/>
+<polyline class="w" points="949,648 961,648"/>
+<polyline class="w" points="952,652 958,652"/>
+<text class="netb" x="1069" y="459" text-anchor="start">Z</text>
+<text class="netb" x="1069" y="514" text-anchor="start">P</text>
+<text class="netb" x="1069" y="569" text-anchor="start">N</text>
+<text class="note" x="1040" y="660" text-anchor="middle">to the jump-condition mux</text>
+<text class="note" x="1040" y="380" text-anchor="middle">FLAG_INP_L = A_INP_L</text>
+<text class="note" x="600" y="693" text-anchor="middle">exactly one of Z, P, N is 1 for every byte (0x80 = -128 gives N)</text>
+</svg>

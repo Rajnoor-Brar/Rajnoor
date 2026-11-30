@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700">
+<defs><style>
+.w{stroke:#1a1a1a;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bus{stroke:#1f4e8c;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#1a1a1a;stroke-width:1.1;fill:none}
+.chip{fill:#f6f2e8;stroke:#1a1a1a;stroke-width:1.8}
+.board{fill:#fbfaf6;stroke:#999;stroke-width:1.3;stroke-dasharray:7 4}
+.grp{fill:none;stroke:#888;stroke-width:1.2;stroke-dasharray:6 4}
+.gate{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.seg_on{fill:#d7261e;stroke:none}
+.seg_off{fill:#eeeeee;stroke:none}
+.dot{fill:#1a1a1a}
+text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}
+.t{font-size:13px}
+.s{font-size:11px}
+.title{font-size:19px;font-weight:bold}
+.part{font-size:14px;font-weight:bold}
+.role{font-size:12px;fill:#444}
+.note{font-size:12px;font-style:italic;fill:#555}
+.net{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c}
+.netb{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c;font-weight:bold}
+.warn{font-size:12px;fill:#b3261e;font-weight:bold}
+</style><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="590" y="30" text-anchor="middle">8-bit CPU: single-bus datapath</text>
+<polyline class="bus" points="50,400 1130,400"/>
+<text class="netb" x="1130" y="388" text-anchor="end">8-bit DATA BUS</text>
+<rect class="chip" x="60" y="70" width="130" height="56" rx="3"/>
+<text class="part" x="125" y="95" text-anchor="middle">Clock</text>
+<text class="role" x="125" y="112" text-anchor="middle">555 / step</text>
+<rect class="chip" x="240" y="70" width="150" height="56" rx="3"/>
+<text class="part" x="315" y="95" text-anchor="middle">State counter</text>
+<text class="role" x="315" y="112" text-anchor="middle">00 01 11 10</text>
+<rect class="chip" x="440" y="70" width="160" height="56" rx="3"/>
+<text class="part" x="520" y="95" text-anchor="middle">Control unit</text>
+<text class="role" x="520" y="112" text-anchor="middle">2x 74155, 74153</text>
+<rect class="chip" x="660" y="70" width="150" height="56" rx="3"/>
+<text class="part" x="735" y="95" text-anchor="middle">Opcode register</text>
+<text class="role" x="735" y="112" text-anchor="middle">74273</text>
+<rect class="chip" x="860" y="70" width="140" height="56" rx="3"/>
+<text class="part" x="930" y="95" text-anchor="middle">Program EEPROM</text>
+<text class="role" x="930" y="112" text-anchor="middle">AT28C64B</text>
+<rect class="chip" x="860" y="200" width="140" height="56" rx="3"/>
+<text class="part" x="930" y="225" text-anchor="middle">Program counter</text>
+<text class="role" x="930" y="242" text-anchor="middle">2x 74163</text>
+<rect class="chip" x="660" y="200" width="150" height="56" rx="3"/>
+<text class="part" x="735" y="225" text-anchor="middle">Operand register</text>
+<text class="role" x="735" y="242" text-anchor="middle">74574</text>
+<polyline class="w" points="190,98 240,98" marker-end="url(#ah)"/>
+<polyline class="w" points="390,98 440,98" marker-end="url(#ah)"/>
+<polyline class="w" points="660,98 600,98" marker-end="url(#ah)"/>
+<polyline class="w" points="860,98 810,98" marker-end="url(#ah)"/>
+<polyline class="w" points="930,200 930,126" marker-end="url(#ah)"/>
+<text class="s" x="938" y="168" text-anchor="start">address {S0, PC}</text>
+<polyline class="w" points="900,126 900,160 760,160 760,200" marker-end="url(#ah)"/>
+<text class="s" x="820" y="154" text-anchor="middle">operand byte</text>
+<polyline class="w" points="810,228 860,228" marker-end="url(#ah)"/>
+<text class="s" x="835" y="222" text-anchor="middle">jump</text>
+<text class="s" x="700" y="145" text-anchor="start">opcode byte</text>
+<polyline class="w" points="520,126 520,165"/>
+<text class="note" x="520" y="182" text-anchor="middle">one SOURCE (bus driver)  +  one DESTINATION (loader)</text>
+<text class="note" x="520" y="198" text-anchor="middle">enabled per instruction, in the execute state only</text>
+<rect class="chip" x="70" y="290" width="130" height="56" rx="3"/>
+<text class="part" x="135" y="315" text-anchor="middle">A register</text>
+<text class="role" x="135" y="332" text-anchor="middle">74574</text>
+<polyline class="bus" points="135,346 135,400"/>
+<text class="s" x="146" y="375" text-anchor="start">load / drive</text>
+<rect class="chip" x="250" y="290" width="150" height="56" rx="3"/>
+<text class="part" x="325" y="315" text-anchor="middle">Operand buffer</text>
+<text class="role" x="325" y="332" text-anchor="middle">74541</text>
+<polyline class="bus" points="325,346 325,400" marker-end="url(#ah)"/>
+<polyline class="w" points="735,256 735,275 325,275 325,290" marker-end="url(#ah)"/>
+<rect class="chip" x="450" y="290" width="130" height="56" rx="3"/>
+<text class="part" x="515" y="315" text-anchor="middle">RAM</text>
+<text class="role" x="515" y="332" text-anchor="middle">256 bytes used</text>
+<polyline class="bus" points="515,346 515,400"/>
+<text class="s" x="526" y="375" text-anchor="start">read / write</text>
+<polyline class="w" points="700,256 700,268 560,268 560,290" marker-end="url(#ah)"/>
+<text class="s" x="600" y="263" text-anchor="start">address</text>
+<rect class="grp" x="60" y="450" width="640" height="150" rx="3"/>
+<text class="note" x="380" y="620" text-anchor="middle">ALU: all five computed at once, each into its own latch</text>
+<rect class="chip" x="80" y="490" width="100" height="50" rx="3"/>
+<text class="part" x="130" y="512" text-anchor="middle">ADD latch</text>
+<text class="role" x="130" y="529" text-anchor="middle">74574</text>
+<polyline class="w" points="110,400 110,490" marker-end="url(#ah)"/>
+<polyline class="w" points="150,490 150,400" marker-end="url(#ah)"/>
+<polyline class="w" points="130,575 130,540" marker-end="url(#ah)"/>
+<rect class="chip" x="202" y="490" width="100" height="50" rx="3"/>
+<text class="part" x="252" y="512" text-anchor="middle">AND latch</text>
+<text class="role" x="252" y="529" text-anchor="middle">74574</text>
+<polyline class="w" points="232,400 232,490" marker-end="url(#ah)"/>
+<polyline class="w" points="272,490 272,400" marker-end="url(#ah)"/>
+<polyline class="w" points="252,575 252,540" marker-end="url(#ah)"/>
+<rect class="chip" x="324" y="490" width="100" height="50" rx="3"/>
+<text class="part" x="374" y="512" text-anchor="middle">OR latch</text>
+<text class="role" x="374" y="529" text-anchor="middle">74574</text>
+<polyline class="w" points="354,400 354,490" marker-end="url(#ah)"/>
+<polyline class="w" points="394,490 394,400" marker-end="url(#ah)"/>
+<polyline class="w" points="374,575 374,540" marker-end="url(#ah)"/>
+<rect class="chip" x="446" y="490" width="100" height="50" rx="3"/>
+<text class="part" x="496" y="512" text-anchor="middle">XOR latch</text>
+<text class="role" x="496" y="529" text-anchor="middle">74574</text>
+<polyline class="w" points="476,400 476,490" marker-end="url(#ah)"/>
+<polyline class="w" points="516,490 516,400" marker-end="url(#ah)"/>
+<polyline class="w" points="496,575 496,540" marker-end="url(#ah)"/>
+<rect class="chip" x="568" y="490" width="100" height="50" rx="3"/>
+<text class="part" x="618" y="512" text-anchor="middle">SHR latch</text>
+<text class="role" x="618" y="529" text-anchor="middle">74574</text>
+<polyline class="w" points="598,400 598,490" marker-end="url(#ah)"/>
+<polyline class="w" points="638,490 638,400" marker-end="url(#ah)"/>
+<polyline class="w" points="618,575 618,540" marker-end="url(#ah)"/>
+<polyline class="w" points="130,575 620,575"/>
+<rect class="chip" x="740" y="520" width="110" height="56" rx="3"/>
+<text class="part" x="795" y="545" text-anchor="middle">B register</text>
+<text class="role" x="795" y="562" text-anchor="middle">74273</text>
+<polyline class="bus" points="795,400 795,520" marker-end="url(#ah)"/>
+<polyline class="w" points="740,548 700,548 700,575 620,575"/>
+<text class="s" x="660" y="592" text-anchor="start">B</text>
+<rect class="chip" x="880" y="450" width="120" height="56" rx="3"/>
+<text class="part" x="940" y="475" text-anchor="middle">Output reg</text>
+<text class="role" x="940" y="492" text-anchor="middle">74574</text>
+<polyline class="bus" points="940,400 940,450" marker-end="url(#ah)"/>
+<rect class="chip" x="880" y="560" width="120" height="50" rx="3"/>
+<text class="part" x="940" y="582" text-anchor="middle">Display</text>
+<text class="role" x="940" y="599" text-anchor="middle">3x 7448, octal</text>
+<polyline class="w" points="940,506 940,560" marker-end="url(#ah)"/>
+<rect class="chip" x="1030" y="450" width="110" height="56" rx="3"/>
+<text class="part" x="1085" y="475" text-anchor="middle">Flags</text>
+<text class="role" x="1085" y="492" text-anchor="middle">Z P N, 74173</text>
+<polyline class="bus" points="1085,400 1085,450" marker-end="url(#ah)"/>
+<polyline class="w" points="1140,478 1160,478 1160,40 520,40 520,70" marker-end="url(#ah)"/>
+<text class="s" x="1150" y="300" text-anchor="end">Z P N to jump logic</text>
+<text class="note" x="590" y="670" text-anchor="middle">Thick blue = 8-bit bus;  arrows = direction of data.</text>
+</svg>

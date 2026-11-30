@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs><style>
+.w{stroke:#1a1a1a;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bus{stroke:#1f4e8c;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#1a1a1a;stroke-width:1.1;fill:none}
+.chip{fill:#f6f2e8;stroke:#1a1a1a;stroke-width:1.8}
+.board{fill:#fbfaf6;stroke:#999;stroke-width:1.3;stroke-dasharray:7 4}
+.grp{fill:none;stroke:#888;stroke-width:1.2;stroke-dasharray:6 4}
+.gate{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.seg_on{fill:#d7261e;stroke:none}
+.seg_off{fill:#eeeeee;stroke:none}
+.dot{fill:#1a1a1a}
+text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}
+.t{font-size:13px}
+.s{font-size:11px}
+.title{font-size:19px;font-weight:bold}
+.part{font-size:14px;font-weight:bold}
+.role{font-size:12px;fill:#444}
+.note{font-size:12px;font-style:italic;fill:#555}
+.net{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c}
+.netb{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c;font-weight:bold}
+.warn{font-size:12px;fill:#b3261e;font-weight:bold}
+</style><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="600" y="30" text-anchor="middle">ALU 2 and the shift-right unit</text>
+<text class="part" x="230" y="80" text-anchor="middle">AND  (2x 7408)</text>
+<path class="gate" d="M210 120 H234 A20 20 0 0 1 234 160 H210 Z"/>
+<polyline class="w" points="194,133.333 210,133.333"/>
+<polyline class="w" points="194,146.667 210,146.667"/>
+<polyline class="w" points="254,140 270,140"/>
+<text class="net" x="189" y="137.333" text-anchor="end">Ai</text>
+<text class="net" x="189" y="150.667" text-anchor="end">Bi</text>
+<text class="part" x="290" y="150" text-anchor="start">x 8</text>
+<rect class="chip" x="140" y="240" width="180" height="100" rx="3"/>
+<text class="part" x="230" y="284" text-anchor="middle">74574</text>
+<text class="role" x="230" y="300" text-anchor="middle">AND latch</text>
+<polyline class="w" points="116,273.333 140,273.333"/>
+<text class="s" x="146" y="277.333" text-anchor="start">CLK</text>
+<polyline class="w" points="116,306.667 140,306.667"/>
+<text class="s" x="146" y="310.667" text-anchor="start">/OE</text>
+<polyline class="bus" points="230,216 230,240"/>
+<text class="s" x="230" y="254" text-anchor="middle">D[7:0]</text>
+<polyline class="bus" points="230,340 230,364"/>
+<text class="s" x="230" y="334" text-anchor="middle">Q[7:0]</text>
+<polyline class="bus" points="270,140 280,140 280,200 230,200 230,216"/>
+<text class="net" x="111" y="277.333" text-anchor="end">ALU_CK</text>
+<text class="net" x="111" y="310.667" text-anchor="end">AND_OUT_L</text>
+<polyline class="bus" points="230,364 230,520"/>
+<text class="part" x="500" y="80" text-anchor="middle">OR  (2x 7432)</text>
+<path class="gate" d="M480 120 Q492 140 480 160 Q510 160 528 140 Q510 120 480 120 Z"/>
+<polyline class="w" points="464,133.333 485.333,133.333"/>
+<polyline class="w" points="464,146.667 485.333,146.667"/>
+<polyline class="w" points="528,140 544,140"/>
+<text class="net" x="459" y="137.333" text-anchor="end">Ai</text>
+<text class="net" x="459" y="150.667" text-anchor="end">Bi</text>
+<text class="part" x="560" y="150" text-anchor="start">x 8</text>
+<rect class="chip" x="410" y="240" width="180" height="100" rx="3"/>
+<text class="part" x="500" y="284" text-anchor="middle">74574</text>
+<text class="role" x="500" y="300" text-anchor="middle">OR latch</text>
+<polyline class="w" points="386,273.333 410,273.333"/>
+<text class="s" x="416" y="277.333" text-anchor="start">CLK</text>
+<polyline class="w" points="386,306.667 410,306.667"/>
+<text class="s" x="416" y="310.667" text-anchor="start">/OE</text>
+<polyline class="bus" points="500,216 500,240"/>
+<text class="s" x="500" y="254" text-anchor="middle">D[7:0]</text>
+<polyline class="bus" points="500,340 500,364"/>
+<text class="s" x="500" y="334" text-anchor="middle">Q[7:0]</text>
+<polyline class="bus" points="544,140 554,140 554,200 500,200 500,216"/>
+<text class="net" x="381" y="277.333" text-anchor="end">ALU_CK</text>
+<text class="net" x="381" y="310.667" text-anchor="end">OR_OUT_L</text>
+<polyline class="bus" points="500,364 500,520"/>
+<text class="part" x="770" y="80" text-anchor="middle">XOR  (2x 7486)</text>
+<path class="gate" d="M750 120 Q762 140 750 160 Q780 160 798 140 Q780 120 750 120 Z"/>
+<path class="w" d="M743 120 Q755 140 743 160"/>
+<polyline class="w" points="727,133.333 755.333,133.333"/>
+<polyline class="w" points="727,146.667 755.333,146.667"/>
+<polyline class="w" points="798,140 814,140"/>
+<text class="net" x="722" y="137.333" text-anchor="end">Ai</text>
+<text class="net" x="722" y="150.667" text-anchor="end">Bi</text>
+<text class="part" x="830" y="150" text-anchor="start">x 8</text>
+<rect class="chip" x="680" y="240" width="180" height="100" rx="3"/>
+<text class="part" x="770" y="284" text-anchor="middle">74574</text>
+<text class="role" x="770" y="300" text-anchor="middle">XOR latch</text>
+<polyline class="w" points="656,273.333 680,273.333"/>
+<text class="s" x="686" y="277.333" text-anchor="start">CLK</text>
+<polyline class="w" points="656,306.667 680,306.667"/>
+<text class="s" x="686" y="310.667" text-anchor="start">/OE</text>
+<polyline class="bus" points="770,216 770,240"/>
+<text class="s" x="770" y="254" text-anchor="middle">D[7:0]</text>
+<polyline class="bus" points="770,340 770,364"/>
+<text class="s" x="770" y="334" text-anchor="middle">Q[7:0]</text>
+<polyline class="bus" points="814,140 824,140 824,200 770,200 770,216"/>
+<text class="net" x="651" y="277.333" text-anchor="end">ALU_CK</text>
+<text class="net" x="651" y="310.667" text-anchor="end">XOR_OUT_L</text>
+<polyline class="bus" points="770,364 770,520"/>
+<text class="part" x="1040" y="80" text-anchor="middle">SHIFT RIGHT  (wiring)</text>
+<text class="s" x="990" y="109" text-anchor="end">BUS1</text>
+<polyline class="thin" points="996,105 1080,105"/>
+<text class="s" x="1086" y="109" text-anchor="start">D0</text>
+<text class="s" x="990" y="122" text-anchor="end">BUS2</text>
+<polyline class="thin" points="996,118 1080,118"/>
+<text class="s" x="1086" y="122" text-anchor="start">D1</text>
+<text class="s" x="990" y="135" text-anchor="end">BUS3</text>
+<polyline class="thin" points="996,131 1080,131"/>
+<text class="s" x="1086" y="135" text-anchor="start">D2</text>
+<text class="s" x="990" y="148" text-anchor="end">BUS4</text>
+<polyline class="thin" points="996,144 1080,144"/>
+<text class="s" x="1086" y="148" text-anchor="start">D3</text>
+<text class="s" x="990" y="161" text-anchor="end">BUS5</text>
+<polyline class="thin" points="996,157 1080,157"/>
+<text class="s" x="1086" y="161" text-anchor="start">D4</text>
+<text class="s" x="990" y="174" text-anchor="end">BUS6</text>
+<polyline class="thin" points="996,170 1080,170"/>
+<text class="s" x="1086" y="174" text-anchor="start">D5</text>
+<text class="s" x="990" y="187" text-anchor="end">BUS7</text>
+<polyline class="thin" points="996,183 1080,183"/>
+<text class="s" x="1086" y="187" text-anchor="start">D6</text>
+<text class="s" x="990" y="200" text-anchor="end">0</text>
+<polyline class="thin" points="996,196 1080,196"/>
+<text class="s" x="1086" y="200" text-anchor="start">D7</text>
+<rect class="chip" x="950" y="240" width="180" height="100" rx="3"/>
+<text class="part" x="1040" y="284" text-anchor="middle">74574</text>
+<text class="role" x="1040" y="300" text-anchor="middle">SHR latch</text>
+<polyline class="w" points="926,273.333 950,273.333"/>
+<text class="s" x="956" y="277.333" text-anchor="start">CLK</text>
+<polyline class="w" points="926,306.667 950,306.667"/>
+<text class="s" x="956" y="310.667" text-anchor="start">/OE</text>
+<polyline class="bus" points="1040,216 1040,240"/>
+<text class="s" x="1040" y="254" text-anchor="middle">D[7:0]</text>
+<polyline class="bus" points="1040,340 1040,364"/>
+<text class="s" x="1040" y="334" text-anchor="middle">Q[7:0]</text>
+<polyline class="bus" points="1040,215 1040,216"/>
+<text class="net" x="921" y="277.333" text-anchor="end">ALU_CK</text>
+<text class="net" x="921" y="310.667" text-anchor="end">SHR_OUT_L</text>
+<polyline class="bus" points="1040,364 1040,520"/>
+<polyline class="bus" points="60,520 1160,520"/>
+<text class="netb" x="1160" y="510" text-anchor="end">DATA BUS</text>
+<text class="note" x="600" y="565" text-anchor="middle">All units compute at once from A (on the bus in state 01) and B; ALU_CK = RCLK . /S1 latches them; the source decoder picks one latch to drive the bus.</text>
+</svg>

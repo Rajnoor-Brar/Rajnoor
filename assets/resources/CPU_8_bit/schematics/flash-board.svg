@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs><style>
+.w{stroke:#1a1a1a;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bus{stroke:#1f4e8c;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#1a1a1a;stroke-width:1.1;fill:none}
+.chip{fill:#f6f2e8;stroke:#1a1a1a;stroke-width:1.8}
+.board{fill:#fbfaf6;stroke:#999;stroke-width:1.3;stroke-dasharray:7 4}
+.grp{fill:none;stroke:#888;stroke-width:1.2;stroke-dasharray:6 4}
+.gate{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.seg_on{fill:#d7261e;stroke:none}
+.seg_off{fill:#eeeeee;stroke:none}
+.dot{fill:#1a1a1a}
+text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}
+.t{font-size:13px}
+.s{font-size:11px}
+.title{font-size:19px;font-weight:bold}
+.part{font-size:14px;font-weight:bold}
+.role{font-size:12px;fill:#444}
+.note{font-size:12px;font-style:italic;fill:#555}
+.net{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c}
+.netb{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c;font-weight:bold}
+.warn{font-size:12px;fill:#b3261e;font-weight:bold}
+</style><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="600" y="30" text-anchor="middle">Flash board: Arduino EEPROM programmer</text>
+<rect class="chip" x="60" y="90" width="170" height="380" rx="3"/>
+<text class="part" x="145" y="110" text-anchor="middle">Arduino Uno</text>
+<polyline class="w" points="230,132.222 254,132.222"/>
+<text class="s" x="224" y="136.222" text-anchor="end">D11 SER</text>
+<polyline class="w" points="230,174.444 254,174.444"/>
+<text class="s" x="224" y="178.444" text-anchor="end">D13 SRCLK</text>
+<polyline class="w" points="230,216.667 254,216.667"/>
+<text class="s" x="224" y="220.667" text-anchor="end">A0 RCLK</text>
+<polyline class="w" points="230,258.889 254,258.889"/>
+<text class="s" x="224" y="262.889" text-anchor="end">A3 data /OE</text>
+<polyline class="w" points="230,301.111 254,301.111"/>
+<text class="s" x="224" y="305.111" text-anchor="end">A2 A8</text>
+<polyline class="w" points="230,343.333 254,343.333"/>
+<text class="s" x="224" y="347.333" text-anchor="end">A1 /OE</text>
+<polyline class="w" points="230,385.556 254,385.556"/>
+<text class="s" x="224" y="389.556" text-anchor="end">D10 /WE</text>
+<polyline class="w" points="230,427.778 254,427.778"/>
+<text class="s" x="224" y="431.778" text-anchor="end">A4 HLT in</text>
+<rect class="chip" x="440" y="80" width="190" height="170" rx="3"/>
+<text class="part" x="535" y="159" text-anchor="middle">74HC595 #1</text>
+<text class="role" x="535" y="175" text-anchor="middle">data</text>
+<polyline class="w" points="416,114 440,114"/>
+<text class="s" x="446" y="118" text-anchor="start">SER</text>
+<polyline class="w" points="416,148 440,148"/>
+<text class="s" x="446" y="152" text-anchor="start">SRCLK</text>
+<polyline class="w" points="416,182 440,182"/>
+<text class="s" x="446" y="186" text-anchor="start">RCLK</text>
+<polyline class="w" points="416,216 440,216"/>
+<text class="s" x="446" y="220" text-anchor="start">/OE</text>
+<polyline class="bus" points="630,136.667 654,136.667"/>
+<text class="s" x="624" y="140.667" text-anchor="end">Q[7:0]</text>
+<polyline class="w" points="630,193.333 654,193.333"/>
+<text class="s" x="624" y="197.333" text-anchor="end">QH'</text>
+<rect class="chip" x="440" y="330" width="190" height="170" rx="3"/>
+<text class="part" x="535" y="409" text-anchor="middle">74HC595 #2</text>
+<text class="role" x="535" y="425" text-anchor="middle">address</text>
+<polyline class="w" points="416,364 440,364"/>
+<text class="s" x="446" y="368" text-anchor="start">SER</text>
+<polyline class="w" points="416,398 440,398"/>
+<text class="s" x="446" y="402" text-anchor="start">SRCLK</text>
+<polyline class="w" points="416,432 440,432"/>
+<text class="s" x="446" y="436" text-anchor="start">RCLK</text>
+<polyline class="w" points="416,466 440,466"/>
+<text class="s" x="446" y="470" text-anchor="start">/OE</text>
+<polyline class="bus" points="630,415 654,415"/>
+<text class="s" x="624" y="419" text-anchor="end">Q[7:0]</text>
+<text class="net" x="259" y="136.222" text-anchor="start">SER</text>
+<text class="net" x="259" y="178.444" text-anchor="start">SRCLK</text>
+<text class="net" x="259" y="220.667" text-anchor="start">RCLK</text>
+<text class="net" x="259" y="262.889" text-anchor="start">DOE_L</text>
+<text class="net" x="411" y="118" text-anchor="end">SER</text>
+<text class="net" x="411" y="152" text-anchor="end">SRCLK</text>
+<text class="net" x="411" y="186" text-anchor="end">RCLK</text>
+<text class="net" x="411" y="220" text-anchor="end">DOE_L</text>
+<text class="net" x="411" y="402" text-anchor="end">SRCLK</text>
+<text class="net" x="411" y="436" text-anchor="end">RCLK</text>
+<polyline class="w" points="654,193.333 670,193.333 670,290 400,290 400,364 416,364"/>
+<polyline class="w" points="416,466 404,466 404,474"/>
+<polyline class="w" points="395,474 413,474"/>
+<polyline class="w" points="398,478 410,478"/>
+<polyline class="w" points="401,482 407,482"/>
+<rect class="chip" x="880" y="100" width="190" height="420" rx="3"/>
+<text class="part" x="975" y="304" text-anchor="middle">AT28C64B</text>
+<text class="role" x="975" y="320" text-anchor="middle">EEPROM</text>
+<polyline class="bus" points="856,160 880,160"/>
+<text class="s" x="886" y="164" text-anchor="start">I/O[7:0]</text>
+<polyline class="bus" points="856,220 880,220"/>
+<text class="s" x="886" y="224" text-anchor="start">A[7:0]</text>
+<polyline class="w" points="856,280 880,280"/>
+<text class="s" x="886" y="284" text-anchor="start">A8</text>
+<polyline class="w" points="856,340 880,340"/>
+<text class="s" x="886" y="344" text-anchor="start">/OE</text>
+<polyline class="w" points="856,400 880,400"/>
+<text class="s" x="886" y="404" text-anchor="start">/WE</text>
+<polyline class="w" points="856,460 880,460"/>
+<text class="s" x="886" y="464" text-anchor="start">A9-A12,/CE</text>
+<polyline class="bus" points="654,136.667 730,136.667"/>
+<polyline class="w" points="730,136.667 742,136.667 745,143.667 751,129.667 757,143.667 763,129.667 769,143.667 775,129.667 778,136.667 790,136.667"/>
+<text class="s" x="760" y="124.667" text-anchor="middle">8 x 330R</text>
+<polyline class="bus" points="790,136.667 815,136.667 815,160 856,160"/>
+<polyline class="bus" points="654,415 700,415 700,220 856,220"/>
+<text class="net" x="259" y="305.111" text-anchor="start">A8</text>
+<text class="net" x="259" y="347.333" text-anchor="start">/OE</text>
+<text class="net" x="259" y="389.556" text-anchor="start">WE_L</text>
+<text class="net" x="851" y="284" text-anchor="end">A8</text>
+<text class="net" x="851" y="344" text-anchor="end">OE_L</text>
+<text class="net" x="851" y="404" text-anchor="end">WE_L</text>
+<circle class="dot" cx="806" cy="400" r="3.2"/>
+<polyline class="w" points="806,350 806,360 813,362.5 799,367.5 813,372.5 799,377.5 813,382.5 799,387.5 806,390 806,400"/>
+<text class="s" x="818" y="379" text-anchor="start">10k</text>
+<polyline class="w" points="798,350 814,350"/>
+<text class="s" x="806" y="345" text-anchor="middle">+5V</text>
+<polyline class="w" points="856,460 844,460 844,468"/>
+<polyline class="w" points="835,468 853,468"/>
+<polyline class="w" points="838,472 850,472"/>
+<polyline class="w" points="841,476 847,476"/>
+<text class="net" x="259" y="431.778" text-anchor="start">HLT</text>
+<text class="note" x="60" y="500" text-anchor="start">A4 = CPU halt line, or +5V on the bench</text>
+<text class="note" x="600" y="560" text-anchor="middle">Uno shifts 16 bits (address first), pulses RCLK: address and data change together; then one /WE pulse per byte, 64-byte pages.</text>
+<text class="note" x="600" y="580" text-anchor="middle">Serial monitor 115200: prints state, every byte written, then stops.</text>
+</svg>

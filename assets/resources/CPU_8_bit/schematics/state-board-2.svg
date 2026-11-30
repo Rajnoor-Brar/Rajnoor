@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="650" viewBox="0 0 1180 650">
+<defs><style>
+.w{stroke:#1a1a1a;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bus{stroke:#1f4e8c;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#1a1a1a;stroke-width:1.1;fill:none}
+.chip{fill:#f6f2e8;stroke:#1a1a1a;stroke-width:1.8}
+.board{fill:#fbfaf6;stroke:#999;stroke-width:1.3;stroke-dasharray:7 4}
+.grp{fill:none;stroke:#888;stroke-width:1.2;stroke-dasharray:6 4}
+.gate{fill:#ffffff;stroke:#1a1a1a;stroke-width:1.6;stroke-linejoin:round}
+.seg_on{fill:#d7261e;stroke:none}
+.seg_off{fill:#eeeeee;stroke:none}
+.dot{fill:#1a1a1a}
+text{font-family:Helvetica,Arial,sans-serif;fill:#1a1a1a}
+.t{font-size:13px}
+.s{font-size:11px}
+.title{font-size:19px;font-weight:bold}
+.part{font-size:14px;font-weight:bold}
+.role{font-size:12px;fill:#444}
+.note{font-size:12px;font-style:italic;fill:#555}
+.net{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c}
+.netb{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#1f4e8c;font-weight:bold}
+.warn{font-size:12px;fill:#b3261e;font-weight:bold}
+</style><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="590" y="30" text-anchor="middle">State board 2: opcode register, program counter, data RAM</text>
+<rect class="chip" x="170" y="70" width="170" height="130" rx="3"/>
+<text class="part" x="255" y="129" text-anchor="middle">74273</text>
+<text class="role" x="255" y="145" text-anchor="middle">opcode register</text>
+<polyline class="bus" points="146,102.5 170,102.5"/>
+<text class="s" x="176" y="106.5" text-anchor="start">D[7:0]</text>
+<polyline class="w" points="146,135 170,135"/>
+<text class="s" x="176" y="139" text-anchor="start">CLK</text>
+<polyline class="w" points="146,167.5 170,167.5"/>
+<text class="s" x="176" y="171.5" text-anchor="start">/MR</text>
+<polyline class="bus" points="340,135 364,135"/>
+<text class="s" x="334" y="139" text-anchor="end">Q[7:0]</text>
+<text class="netb" x="141" y="106.5" text-anchor="end">EEP[7:0]</text>
+<text class="net" x="141" y="139" text-anchor="end">OPCODE_CK</text>
+<polyline class="w" points="146,167.5 132,167.5 132,157.5"/>
+<polyline class="w" points="124,157.5 140,157.5"/>
+<text class="s" x="132" y="152.5" text-anchor="middle">+5V</text>
+<text class="netb" x="369" y="139" text-anchor="start">OPCODE[7:0]</text>
+<text class="note" x="369" y="155" text-anchor="start">to the control board</text>
+<rect class="chip" x="170" y="290" width="170" height="260" rx="3"/>
+<text class="part" x="255" y="414" text-anchor="middle">74163</text>
+<text class="role" x="255" y="430" text-anchor="middle">PC low nibble</text>
+<polyline class="bus" points="146,327.143 170,327.143"/>
+<text class="s" x="176" y="331.143" text-anchor="start">D[3:0]</text>
+<polyline class="w" points="146,364.286 170,364.286"/>
+<text class="s" x="176" y="368.286" text-anchor="start">CP</text>
+<polyline class="w" points="146,401.429 170,401.429"/>
+<text class="s" x="176" y="405.429" text-anchor="start">/SR</text>
+<polyline class="w" points="146,438.571 170,438.571"/>
+<text class="s" x="176" y="442.571" text-anchor="start">/PE</text>
+<polyline class="w" points="146,475.714 170,475.714"/>
+<text class="s" x="176" y="479.714" text-anchor="start">CEP</text>
+<polyline class="w" points="146,512.857 170,512.857"/>
+<text class="s" x="176" y="516.857" text-anchor="start">CET</text>
+<polyline class="bus" points="340,376.667 364,376.667"/>
+<text class="s" x="334" y="380.667" text-anchor="end">Q[3:0]</text>
+<polyline class="w" points="340,463.333 364,463.333"/>
+<text class="s" x="334" y="467.333" text-anchor="end">TC</text>
+<rect class="chip" x="560" y="290" width="170" height="260" rx="3"/>
+<text class="part" x="645" y="414" text-anchor="middle">74163</text>
+<text class="role" x="645" y="430" text-anchor="middle">PC high nibble</text>
+<polyline class="bus" points="536,327.143 560,327.143"/>
+<text class="s" x="566" y="331.143" text-anchor="start">D[3:0]</text>
+<polyline class="w" points="536,364.286 560,364.286"/>
+<text class="s" x="566" y="368.286" text-anchor="start">CP</text>
+<polyline class="w" points="536,401.429 560,401.429"/>
+<text class="s" x="566" y="405.429" text-anchor="start">/SR</text>
+<polyline class="w" points="536,438.571 560,438.571"/>
+<text class="s" x="566" y="442.571" text-anchor="start">/PE</text>
+<polyline class="w" points="536,475.714 560,475.714"/>
+<text class="s" x="566" y="479.714" text-anchor="start">CEP</text>
+<polyline class="w" points="536,512.857 560,512.857"/>
+<text class="s" x="566" y="516.857" text-anchor="start">CET</text>
+<polyline class="bus" points="730,376.667 754,376.667"/>
+<text class="s" x="724" y="380.667" text-anchor="end">Q[3:0]</text>
+<polyline class="w" points="730,463.333 754,463.333"/>
+<text class="s" x="724" y="467.333" text-anchor="end">TC</text>
+<text class="netb" x="141" y="331.143" text-anchor="end">OPD[3:0]</text>
+<text class="net" x="141" y="368.286" text-anchor="end">CLK</text>
+<text class="net" x="141" y="405.429" text-anchor="end">RESET_L</text>
+<text class="net" x="141" y="442.571" text-anchor="end">PC_INP_L</text>
+<text class="net" x="141" y="479.714" text-anchor="end">EXEC</text>
+<text class="netb" x="531" y="331.143" text-anchor="end">OPD[7:4]</text>
+<text class="net" x="531" y="368.286" text-anchor="end">CLK</text>
+<text class="net" x="531" y="405.429" text-anchor="end">RESET_L</text>
+<text class="net" x="531" y="442.571" text-anchor="end">PC_INP_L</text>
+<text class="net" x="531" y="479.714" text-anchor="end">EXEC</text>
+<text class="net" x="141" y="516.857" text-anchor="end">EXEC</text>
+<text class="netb" x="369" y="380.667" text-anchor="start">PC[3:0]</text>
+<text class="netb" x="759" y="380.667" text-anchor="start">PC[7:4]</text>
+<polyline class="w" points="364,463.333 420,463.333 420,590 500,590 500,512.857 536,512.857"/>
+<text class="s" x="460" y="605" text-anchor="middle">carry: TC -&gt; CET</text>
+<text class="note" x="759" y="467.333" text-anchor="start">(unused)</text>
+<text class="note" x="450" y="260" text-anchor="middle">one clock edge (end of execute): clear &gt; load &gt; count</text>
+<rect class="chip" x="910" y="290" width="170" height="260" rx="3"/>
+<text class="part" x="995" y="414" text-anchor="middle">SRAM</text>
+<text class="role" x="995" y="430" text-anchor="middle">8K x 8</text>
+<polyline class="bus" points="886,327.143 910,327.143"/>
+<text class="s" x="916" y="331.143" text-anchor="start">A[7:0]</text>
+<polyline class="w" points="886,364.286 910,364.286"/>
+<text class="s" x="916" y="368.286" text-anchor="start">A8-A12</text>
+<polyline class="w" points="886,401.429 910,401.429"/>
+<text class="s" x="916" y="405.429" text-anchor="start">/CE1</text>
+<polyline class="w" points="886,438.571 910,438.571"/>
+<text class="s" x="916" y="442.571" text-anchor="start">CE2</text>
+<polyline class="w" points="886,475.714 910,475.714"/>
+<text class="s" x="916" y="479.714" text-anchor="start">/OE</text>
+<polyline class="w" points="886,512.857 910,512.857"/>
+<text class="s" x="916" y="516.857" text-anchor="start">/WE</text>
+<polyline class="bus" points="1080,420 1104,420"/>
+<text class="s" x="1074" y="424" text-anchor="end">D[7:0]</text>
+<text class="netb" x="881" y="331.143" text-anchor="end">OPD[7:0]</text>
+<polyline class="w" points="886,364.286 874,364.286 874,372.286"/>
+<polyline class="w" points="865,372.286 883,372.286"/>
+<polyline class="w" points="868,376.286 880,376.286"/>
+<polyline class="w" points="871,380.286 877,380.286"/>
+<polyline class="w" points="886,401.429 874,401.429 874,409.429"/>
+<polyline class="w" points="865,409.429 883,409.429"/>
+<polyline class="w" points="868,413.429 880,413.429"/>
+<polyline class="w" points="871,417.429 877,417.429"/>
+<text class="net" x="881" y="442.571" text-anchor="end">S1</text>
+<text class="net" x="881" y="479.714" text-anchor="end">RAM_OUT_L</text>
+<text class="net" x="881" y="516.857" text-anchor="end">RAM_INP_L</text>
+<text class="netb" x="1104" y="414" text-anchor="middle">BUS</text>
+<text class="note" x="995" y="575" text-anchor="middle">A8-A12 grounded: 256 bytes used</text>
+</svg>

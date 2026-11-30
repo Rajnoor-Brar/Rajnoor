@@ -64,7 +64,7 @@ projects:
     cardImage_light: "/resources/CPU_8_bit/card_light.svg"
     cardImage_dark: "/resources/CPU_8_bit/card_dark.svg"
     cardTitle: "8-bit CPU"
-    cardText: "An accumulator CPU in 52 logic chips, whose three-field opcode makes bus contention impossible, verified at every clock half-step before wiring"
+    cardText: "An accumulator CPU in 51 logic chips whose three-field opcode makes bus contention impossible: verified in simulation, held back on the bench by its power supply"
 
   - slug: ellipsoidal-channel
     path: /projects/Ellipsoidal_Channel
